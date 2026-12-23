@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Mọi dịch vụ 0đ: Supabase Free, Cloudflare Pages Free, tên miền `*.pages.dev`.
-- Node `>=24` (`ts-fsrs` 6 yêu cầu; máy đang có 24.18.0).
+- Node `>=24.2.0` (`ts-fsrs` 6 cần 24, `import.meta.main` trong `scripts/` cần 24.2; máy đang có 24.18.0).
 - Chữ trên giao diện là tiếng Việt, dùng đúng từ trong `GLOSSARY.md`; tên trong code dùng tên tiếng Anh ở đó.
 - Giới hạn: 50 bộ riêng, 3.000 thẻ tự tạo mỗi người học; từ 100, nghĩa 300, phiên âm 100, ví dụ 500 ký tự; 10 thẻ mới mỗi ngày.
 - Thẻ hẹn lại trong vòng 20 phút quay lại cuối buổi học.

@@ -113,7 +113,7 @@ nav a[aria-current] { font-weight: 600; text-decoration: underline; text-decorat
   font: inherit;
 }
 
-.card, .flashcard {
+.flashcard {
   margin: 0 0 1rem;
   padding: 1rem;
   border: 1px solid var(--line);

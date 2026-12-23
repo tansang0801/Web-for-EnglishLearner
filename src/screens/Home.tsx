@@ -1,10 +1,11 @@
 import { Link } from 'react-router'
 import { localDay } from '../session.ts'
 import { homeSummary } from '../store.ts'
-import { useLoad } from '../useLoad.tsx'
+import { useLoad, useReloadOnReturn } from '../useLoad.tsx'
 
 export function Home() {
-  const { data, view, reloadError } = useLoad(() => homeSummary(localDay(new Date())), [])
+  const { data, view, reloadError, reload } = useLoad(() => homeSummary(localDay(new Date())), [])
+  useReloadOnReturn(reload)
   if (view) return view
   const { streak, levels, due, fresh, decks } = data!
   const biggest = Math.max(...levels, 1) // 1 để mọi mức bằng 0 không chia cho 0
@@ -27,7 +28,7 @@ export function Home() {
             ))}
           </ul>
           {decks.length === 0 ? null : due + fresh === 0 ? (
-            <p>Hôm nay không còn thẻ nào</p>
+            <p>Hiện không còn thẻ nào cần học.</p>
           ) : (
             <>
               <p>{due} thẻ đến hạn · {fresh} thẻ mới</p>
@@ -37,6 +38,7 @@ export function Home() {
               </div>
             </>
           )}
+          {decks.length > 0 && <p className="muted">Mỗi ngày học tối đa 10 thẻ mới.</p>}
         </>
       )}
       {decks.length > 0 && (

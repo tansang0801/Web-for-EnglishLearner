@@ -33,7 +33,8 @@ const page = () => document.querySelector('main')!
 const saves = () => vi.mocked(store.saveReview).mock.calls
 const OFFLINE = new store.StoreError('Chưa kết nối được.')
 const STALE = 'Thẻ này đã được ôn ở nơi khác, nên web lấy tiến độ mới và đi tiếp.'
-const LOST = 'Lượt ôn vừa rồi chưa lưu được. Thẻ sẽ hiện lại ở buổi học sau.'
+const LOST = 'Lượt ôn vừa rồi có thể chưa lưu được. Nếu chưa, thẻ sẽ hiện lại ở buổi học sau.'
+const SILENT = 'Chưa phát được âm thanh trên thiết bị này.'
 
 function held<T>() {
   let done!: (value: T) => void
@@ -52,6 +53,10 @@ function stubVoices(...langs: string[]) {
   vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; constructor(public text: string) {} })
   return synth
 }
+type Voice = { onstart(): void; onerror(event: { error: string }): void }
+const voice = (synth: { speak: any }, call = 0): Voice => synth.speak.mock.calls[call][0]
+const mp3 = () => new Response('mp3', { headers: { 'content-type': 'audio/mpeg' } })
+const serveSample = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', vi.fn(answer))
 function stubAudio(play: () => Promise<void>) {
   const made: { src: string; pause: ReturnType<typeof vi.fn> }[] = []
   vi.stubGlobal('Audio', class { play = play; pause = vi.fn(); constructor(public src: string) { made.push(this) } })
@@ -64,6 +69,9 @@ const alerted = vi.fn()
 beforeEach(() => {
   // jsdom không có hai hàm này.
   Element.prototype.scrollIntoView = function (options) { scrolled(this.textContent, options) }
+  URL.createObjectURL = vi.fn(() => 'blob:sample')
+  URL.revokeObjectURL = vi.fn()
+  serveSample(async () => mp3())
   vi.stubGlobal('alert', alerted)
   vi.mocked(store.onLearnerChange).mockImplementation(cb => { cb({ id: 'u1', email: 'an@example.com' }); return () => {} })
   vi.mocked(store.saveReview).mockResolvedValue('saved')
@@ -161,6 +169,21 @@ test('stale: báo và đi tiếp; thẻ còn lâu mới đến hạn thì rời 
   await click(/^Nhớ/)
   expect(screen.queryByText(STALE)).toBeNull()
   expect(screen.getByRole('heading', { name: 'Xong buổi học' })).toBeTruthy()
+})
+
+test('stale do thiết bị khác ôn cùng lúc: trùng số lượt ôn nhưng khác ngày đến hạn thì lấy tiến độ đã lưu', async () => {
+  const card = learned('achieve')
+  const other = review(card.progress, 'again', new Date()) // cùng là lượt thứ hai, máy kia chọn Quên
+  await open('flip', [card])
+  vi.mocked(store.saveReview).mockResolvedValueOnce('stale')
+  vi.mocked(store.loadProgress).mockResolvedValue(other)
+  await click('Lật thẻ')
+  await click(/^Dễ/)
+  expect(saves()[0][2].reviews).toBe(other.reviews)
+  expect(screen.getByText(STALE)).toBeTruthy()
+  await click('Lật thẻ')
+  await click(/^Dễ/)
+  expect(saves()[1][1]).toBe(other)
 })
 
 test('stale: thẻ sắp đến hạn quay lại với tiến độ vừa tải', async () => {
@@ -324,7 +347,9 @@ test('hết thẻ và không có thẻ nào', async () => {
   expect(screen.getByRole('link', { name: 'Về trang chính' }).getAttribute('href')).toBe('/')
   cleanup()
   await open('flip', [])
-  expect(screen.getByRole('heading', { name: 'Hôm nay không còn thẻ nào' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Hiện không còn thẻ nào cần học.' })).toBeTruthy()
+  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới.')).toBeTruthy()
+  expect(page().textContent).toContain('Thẻ đã học sẽ quay lại khi đến hạn.')
   expect(page().querySelector('a')!.getAttribute('href')).toBe('/decks')
 })
 
@@ -334,13 +359,106 @@ test('nghe bộ mẫu: phát file, bấm lại thì dừng bản cũ và không 
   const plays = [new Promise<void>((_, reject) => { abort = reject }), Promise.resolve()]
   const made = stubAudio(() => plays.shift()!)
   await open('flip', [learned('achieve')])
+  expect(fetch).toHaveBeenCalledExactlyOnceWith('/audio/id-achieve.mp3', expect.anything())
   expect(made).toHaveLength(0) // không tự phát
+  fireEvent.click(button('Nghe'))
+  expect(made).toHaveLength(1) // phát ngay trong lần bấm, không chờ gì: iPhone chặn tiếng phát muộn
   await click('Nghe')
-  await click('Nghe')
-  expect(made.map(a => a.src)).toEqual(['/audio/id-achieve.mp3', '/audio/id-achieve.mp3'])
+  expect(made.map(a => a.src)).toEqual(['blob:sample', 'blob:sample'])
   expect(made[0].pause).toHaveBeenCalled()
   await act(async () => abort(new Error('AbortError')))
   expect(synth.speak).not.toHaveBeenCalled()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
+test.each([
+  ['không có file, máy chủ trả trang HTML', async () => new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } })],
+  ['máy chủ báo lỗi', async () => new Response('', { status: 500, headers: { 'content-type': 'audio/mpeg' } })],
+  ['mất mạng', () => Promise.reject(new TypeError('Failed to fetch'))],
+])('nghe bộ mẫu, %s: giọng trình duyệt đọc ngay trong lần bấm', async (_why, answer) => {
+  serveSample(answer)
+  const made = stubAudio(() => Promise.resolve())
+  const synth = stubVoices('en-US')
+  await open('flip', [learned('achieve')])
+  fireEvent.click(button('Nghe'))
+  expect(synth.speak).toHaveBeenCalledTimes(1)
+  expect(voice(synth)).toMatchObject({ text: 'achieve', lang: 'en-US' })
+  expect(made).toHaveLength(0)
+  expect(URL.createObjectURL).not.toHaveBeenCalled()
+})
+
+test('nghe bộ mẫu lúc file còn đang tải: phát thẳng từ đường dẫn ngay trong lần bấm', async () => {
+  const loading = held<Response>()
+  serveSample(() => loading.promise)
+  const made = stubAudio(() => Promise.resolve())
+  await open('flip', [learned('achieve')])
+  fireEvent.click(button('Nghe'))
+  expect(made[0].src).toBe('/audio/id-achieve.mp3')
+  await act(async () => loading.done(mp3()))
+  await click('Nghe')
+  expect(made[1].src).toBe('blob:sample')
+})
+
+test('file phát âm mẫu tải từ lúc thẻ gõ từ hiện ra, và được giải phóng khi thẻ đi', async () => {
+  const late = held<Response>()
+  await open('type', [learned('achieve'), learned('dog')])
+  expect(fetch).toHaveBeenCalledTimes(1)
+  expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull()
+  await answer('achieve')
+  expect(fetch).toHaveBeenCalledTimes(1)
+  expect(URL.revokeObjectURL).not.toHaveBeenCalled()
+  serveSample(() => late.promise)
+  await click('Tiếp tục')
+  expect(URL.revokeObjectURL).toHaveBeenCalledExactlyOnceWith('blob:sample')
+  cleanup()
+  await act(async () => late.done(mp3()))
+  expect(URL.createObjectURL).toHaveBeenCalledTimes(1) // tải xong sau khi thẻ đã đi thì không giữ lại
+})
+
+test('nghe: không cách nào bắt đầu phát thì sau vài giây báo, không im lặng', async () => {
+  const synth = stubVoices('en-US')
+  const made = stubAudio(() => new Promise(() => {}))
+  await open('flip', [learned('achieve')])
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  await click('Nghe')
+  await act(async () => { await vi.advanceTimersByTimeAsync(4000) })
+  expect(made[0].pause).toHaveBeenCalled() // không để hai tiếng chồng nhau nếu file phát muộn
+  expect(synth.speak).toHaveBeenCalledTimes(1)
+  expect(screen.queryByRole('alert')).toBeNull()
+  await act(async () => { await vi.advanceTimersByTimeAsync(4000) })
+  expect(screen.getByRole('alert').textContent).toBe(SILENT)
+})
+
+test('nghe: giọng đã bắt đầu đọc thì không báo dù đọc lâu; đang đọc mà hỏng thì báo', async () => {
+  const synth = stubVoices('en-US')
+  await open('flip', [learned('achieve', { isSample: false })])
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  await click('Nghe')
+  voice(synth).onstart()
+  await act(async () => { await vi.advanceTimersByTimeAsync(20_000) })
+  expect(screen.queryByRole('alert')).toBeNull()
+  await act(async () => voice(synth).onerror({ error: 'synthesis-failed' }))
+  expect(screen.getByRole('alert').textContent).toBe(SILENT)
+})
+
+test('nghe: bấm lại hoặc qua thẻ khác là chủ động dừng, không phải lỗi', async () => {
+  const synth = stubVoices('en-US')
+  await open('flip', [learned('achieve', { isSample: false }), learned('dog', { isSample: false })])
+  await click('Lật thẻ')
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  await click('Nghe')
+  await act(async () => { await vi.advanceTimersByTimeAsync(3000) })
+  await click('Nghe')
+  voice(synth, 1).onstart()
+  synth.cancel.mockClear()
+  await act(async () => { await vi.advanceTimersByTimeAsync(3000) }) // quá hạn của lần bấm đầu
+  expect(synth.cancel).not.toHaveBeenCalled()
+  await act(async () => voice(synth).onerror({ error: 'canceled' }))
+  expect(screen.queryByRole('alert')).toBeNull()
+  await click('Nghe')
+  await click(/^Nhớ/)
+  await act(async () => { await vi.advanceTimersByTimeAsync(10_000) })
+  expect(screen.getByText('dog')).toBeTruthy()
   expect(screen.queryByRole('alert')).toBeNull()
 })
 
@@ -393,6 +511,32 @@ test('thoát lúc đang lưu rồi lưu lỗi: báo một lần', async () => {
   expect(alerted).not.toHaveBeenCalled()
   await act(async () => saving.fail(OFFLINE))
   expect(alerted).toHaveBeenCalledExactlyOnceWith(LOST)
+})
+
+test('hết phiên lúc đang lưu: trang giới thiệu sẽ nói, không bật thêm hộp thoại', async () => {
+  const saving = held<'saved'>()
+  await open('flip', [learned('achieve')])
+  vi.mocked(store.saveReview).mockReturnValueOnce(saving.promise)
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  await act(async () => { fireEvent.click(screen.getByRole('link', { name: 'Thoát buổi học' })) })
+  await act(async () => saving.fail(new store.StoreError('Phiên đăng nhập đã hết.', { code: 'signed_out' })))
+  expect(alerted).not.toHaveBeenCalled()
+})
+
+test('mở lại tab: màn hình hết thẻ tải lại, lỗi thì báo; đang học thì không tải lại', async () => {
+  await open('flip', [])
+  const back = () => act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+  vi.mocked(store.sessionCards).mockRejectedValueOnce(OFFLINE)
+  await back()
+  expect(screen.getByRole('alert').textContent).toContain('Chưa kết nối được.')
+  expect(screen.getByRole('heading', { name: 'Hiện không còn thẻ nào cần học.' })).toBeTruthy()
+  vi.mocked(store.sessionCards).mockResolvedValue([learned('achieve')])
+  await back()
+  expect(screen.getByText('achieve')).toBeTruthy()
+  expect(store.sessionCards).toHaveBeenCalledTimes(3)
+  await back()
+  expect(store.sessionCards).toHaveBeenCalledTimes(3)
 })
 
 test.each(['saved', 'stale'] as const)('thoát lúc đang lưu rồi nhận %s: không báo gì', async result => {

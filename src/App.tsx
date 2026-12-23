@@ -16,6 +16,10 @@ export function App() {
   return <ErrorBoundary><BrowserRouter><Shell /></BrowserRouter></ErrorBoundary>
 }
 
+const titled = (name: string, screen: ReactNode) => <><title>{`${name} · Học từ vựng`}</title>{screen}</>
+const study = (name: string, mode: 'flip' | 'type') =>
+  titled(name, <Suspense fallback={<Loading />}><Study mode={mode} /></Suspense>)
+
 function Shell() {
   const [learner, setLearner] = useState<Learner | null>() // undefined: chưa biết đã đăng nhập hay chưa
   const { pathname } = useLocation()
@@ -41,17 +45,17 @@ function Shell() {
         {/* key: đổi người học thì mọi màn hình tải lại từ đầu */}
         <Routes key={learner?.id}>
           {/* Màn hình xem được khi chưa đăng nhập đặt ở đây. */}
-          <Route path="/audio-credits" element={<AudioCredits />} />
+          <Route path="/audio-credits" element={titled('Nguồn âm thanh', <AudioCredits />)} />
           {learner ? (
             <>
               {/* Màn hình cần đăng nhập đặt ở đây. */}
-              <Route path="/" element={<Home />} />
-              <Route path="/account" element={<Account learner={learner} />} />
-              <Route path="/decks" element={<Decks />} />
+              <Route path="/" element={titled('Trang chính', <Home />)} />
+              <Route path="/account" element={titled('Tài khoản', <Account learner={learner} />)} />
+              <Route path="/decks" element={titled('Bộ từ', <Decks />)} />
               <Route path="/decks/:id" element={<DeckDetail />} />
-              <Route path="/study/flip" element={<Suspense fallback={<Loading />}><Study mode="flip" /></Suspense>} />
-              <Route path="/study/type" element={<Suspense fallback={<Loading />}><Study mode="type" /></Suspense>} />
-              <Route path="*" element={<NotFound />} />
+              <Route path="/study/flip" element={study('Lật thẻ', 'flip')} />
+              <Route path="/study/type" element={study('Gõ từ', 'type')} />
+              <Route path="*" element={titled('Không tìm thấy trang', <NotFound />)} />
             </>
           ) : (
             <Route path="*" element={learner === null ? <Landing /> : <Loading />} />

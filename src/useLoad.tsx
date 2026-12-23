@@ -49,6 +49,15 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   return { view: problem ?? <Loading />, reloadError: null, reload }
 }
 
+// Tab để qua đêm còn hiện dữ liệu của ngày cũ: mở lại thì tải lại.
+export function useReloadOnReturn(reload: () => void) {
+  useEffect(() => {
+    const changed = () => { if (document.visibilityState === 'visible') reload() }
+    document.addEventListener('visibilitychange', changed)
+    return () => document.removeEventListener('visibilitychange', changed)
+  })
+}
+
 export const Loading = () => <p className="message" role="status">Đang tải…</p>
 
 // Một thao tác ghi: khóa nút trong lúc chạy, giữ câu báo lỗi nếu hỏng.

@@ -56,6 +56,24 @@ test('getDeck: tải đủ 1.500 thẻ dù máy chủ chỉ trả 1.000 dòng m�
   expect(calls.at(-1)!.params.get('select')!.split(',')).toContain('position')
 })
 
+test('getDeck: giới hạn thời gian tính riêng cho từng trang, và trang nào treo cũng báo mất mạng', async () => {
+  const timers: AbortController[] = []
+  vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => { timers.push(new AbortController()); return timers.at(-1)!.signal })
+  const rows = Array.from({ length: 1000 }, (_, i) => ({ id: `c${i}`, ...card, position: i }))
+  const answers = [json([deckRow]), json(rows)]
+  let requests = 0
+  vi.stubGlobal('fetch', async () => {
+    requests++
+    timers.slice(0, -1).forEach(timer => timer.abort()) // hạn của các trang trước đã qua
+    return answers.shift() ?? new Promise(() => {})
+  })
+  const result = store.getDeck('d1').catch(e => e)
+  await vi.waitFor(() => expect(requests).toBe(3))
+  expect(timers).toHaveLength(3)
+  timers[2].abort()
+  expect(await result).toMatchObject({ message: 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.' })
+})
+
 test('getDeck: không có bộ từ hoặc mã trong URL không hợp lệ thì trả null', async () => {
   serve(() => json([]))
   expect(await store.getDeck('d1')).toBeNull()
@@ -88,7 +106,10 @@ test.each([['đang gửi', 3600], ['đang làm mới phiên', -10]])('kết nố
   saveSession(secondsLeft)
   const signals: (AbortSignal | null | undefined)[] = []
   vi.stubGlobal('fetch', (_url: string, init: RequestInit) => { signals.push(init.signal); return new Promise(() => {}) })
-  for (const send of [() => store.saveReview('c1', null, after, false, '2026-12-23'), () => store.loadProgress('c1')]) {
+  for (const send of [
+    () => store.saveReview('c1', null, after, false, '2026-12-23'), () => store.loadProgress('c1'),
+    () => store.homeSummary('2026-12-23'), () => store.sessionCards('2026-12-23'), () => store.listDecks(), () => store.getDeck('d1'),
+  ]) {
     const timer = new AbortController()
     const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(timer.signal)
     const result = send().catch(e => e)
@@ -215,6 +236,45 @@ test('còn phiên thì báo người học; phiên bị thu hồi giữa chừng
   expect(seen).toHaveBeenLastCalledWith(null)
   expect(localStorage.getItem('sb-demo-auth-token')).toBeNull()
   stop()
+})
+
+const ENDED = 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.'
+const refuse = ({ path }: Call) => path.includes('/auth/')
+  ? json({ code: 'refresh_token_not_found', message: 'Invalid Refresh Token' }, 400)
+  : json({ code: 'PGRST303', message: 'JWT expired' }, 401)
+async function signedIn() {
+  saveSession(3600)
+  const seen = vi.fn()
+  store.onLearnerChange(seen)
+  await vi.waitFor(() => expect(seen).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'u1' })))
+  return seen
+}
+
+test.each([['máy chủ từ chối', 3600], ['token vừa hết hạn', -10]])('hết phiên lúc lưu lượt ôn, %s: trang giới thiệu nói một lần', async (_when, secondsLeft) => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  serve(refuse)
+  const seen = await signedIn()
+  saveSession(secondsLeft)
+  let told: Promise<string | null> | undefined
+  seen.mockImplementation(learner => { if (!learner) told ??= store.signInProblem() }) // như trang giới thiệu: hỏi ngay khi hiện ra
+  await expect(store.saveReview('c1', null, after, false, '2026-12-23')).rejects.toMatchObject({ code: 'signed_out' })
+  expect(await told).toBe(`${ENDED} Lượt ôn vừa rồi có thể chưa lưu được.`)
+  expect(await store.signInProblem()).toBeNull()
+})
+
+test('hết phiên lúc tải trang: không nhắc tới lượt ôn', async () => {
+  serve(refuse)
+  await signedIn()
+  await expect(store.homeSummary('2026-12-23')).rejects.toMatchObject({ code: 'signed_out' })
+  expect(await store.signInProblem()).toBe(ENDED)
+})
+
+test.each(['signOut', 'deleteAccount'] as const)('%s: trang giới thiệu không báo gì', async leave => {
+  serve(() => json(null, 204))
+  const seen = await signedIn()
+  await store[leave]()
+  expect(seen).toHaveBeenLastCalledWith(null)
+  expect(await store.signInProblem()).toBeNull()
 })
 
 test('mất mạng lúc làm mới phiên thì không đăng xuất, trang giới thiệu nói rõ là do mạng', async () => {

@@ -121,3 +121,14 @@
 - Kiểm tra: `npx vitest run tests/samples.test.ts tests/scripts.test.ts`, `npm run audio`, `npm run load-samples`, `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 8 test fail, 33 pass; sau đó 41/41 pass. `npm run audio` không tải file nào, `public/audio` không đổi. `npm test` 13 file, 210 test pass; build không lỗi, không cảnh báo.
 - Chưa kiểm: `load-samples` chưa chạy với Supabase thật. Bước `audio` không phát hiện được nếu đổi thẻ sang một từ đã có dòng ghi nguồn (ví dụ tráo từ giữa hai thẻ); `load-samples` chỉ bắt được khi thẻ đã có trong database.
+
+## 2026-12-23: Sửa các điểm sau lần rà cuối
+
+- Làm:
+  - Âm thanh: tải sẵn file phát âm mẫu khi thẻ hiện ra và phát ngay trong lần bấm; file không tải được thì giọng trình duyệt đọc ngay trong lần bấm; bấm lúc đang tải thì phát thẳng từ đường dẫn; 4 giây chưa ra tiếng thì coi là hỏng, không còn cách nào khác thì báo "Chưa phát được âm thanh trên thiết bị này."
+  - Trang chính và màn hình hết thẻ tự tải lại khi mở lại tab, nói rõ mỗi ngày tối đa 10 thẻ mới; đang trong buổi học thì không tải lại.
+  - Hết phiên giữa chừng thì trang giới thiệu nói lý do một lần, kèm câu về lượt ôn nếu đang lưu dở; tự đăng xuất hoặc xóa tài khoản thì không báo.
+  - Tên tab theo màn hình; giới hạn 15 giây cho trang chính, buổi học, danh sách bộ và từng trang thẻ của một bộ; sửa câu báo lúc thoát; thêm test hai thiết bị cùng ôn một thẻ; dọn CSS thừa, đuôi `.ts` và số phiên bản Node trong kế hoạch.
+- Kiểm tra: `npx vitest run tests/Study.test.tsx tests/Home.test.tsx tests/app.test.tsx tests/store.test.ts`, `npm test`, `npm run build`; cố ý làm hỏng code theo 10 cách rồi chạy lại test.
+- Kết quả: trước khi sửa 23 test fail, 82 pass (test hai thiết bị pass sẵn vì code đã đúng). Cả 10 cách làm hỏng đều bị test phát hiện. `npm test` 13 file, 229 test pass; build không lỗi, không cảnh báo.
+- Chưa kiểm: chưa nghe trên iPhone hay Safari thật; chưa xem lại trên trình duyệt; chưa chạy với Supabase thật. Đăng xuất ở một tab thì tab khác đang mở hiện câu "Phiên đăng nhập đã hết", vì hai trường hợp không phân biệt được.

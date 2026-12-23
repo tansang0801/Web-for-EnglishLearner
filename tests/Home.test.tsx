@@ -38,6 +38,7 @@ test('có dữ liệu: chuỗi ngày, 5 mức, số thẻ hôm nay, hai nút h�
   expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
   ;['Mức 1: 12 thẻ', 'Mức 2: 8 thẻ', 'Mức 3: 21 thẻ', 'Mức 4: 34 thẻ', 'Mức 5: 45 thẻ'].forEach(t => expect(screen.getByText(t)).toBeTruthy())
   expect(screen.getByText('18 thẻ đến hạn · 10 thẻ mới')).toBeTruthy()
+  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới.')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Lật thẻ' }).getAttribute('href')).toBe('/study/flip')
   expect(screen.getByRole('link', { name: 'Gõ từ' }).getAttribute('href')).toBe('/study/type')
   expect(screen.getByRole('link', { name: 'Giao tiếp cơ bản' }).getAttribute('href')).toBe('/decks/d1')
@@ -60,7 +61,7 @@ test('chưa học bộ nào: lời dẫn và link tới /decks, không có nút 
   expect(screen.getByRole('link', { name: 'Xem bộ mẫu' }).getAttribute('href')).toBe('/decks')
   expect(screen.queryByRole('link', { name: 'Lật thẻ' })).toBeNull()
   expect(screen.queryByRole('link', { name: 'Gõ từ' })).toBeNull()
-  expect(screen.queryByText('Hôm nay không còn thẻ nào')).toBeNull()
+  expect(screen.queryByText('Hiện không còn thẻ nào cần học.')).toBeNull()
 })
 
 test('ngừng học hết các bộ nhưng còn tiến độ: vẫn thấy chuỗi và các mức', async () => {
@@ -77,7 +78,8 @@ test('chưa từng học: không có chuỗi và mức', async () => {
 
 test('hết thẻ hôm nay: báo, không có nút học, vẫn thấy chuỗi, mức và bộ', async () => {
   await home({ due: 0, fresh: 0 })
-  expect(screen.getByText('Hôm nay không còn thẻ nào')).toBeTruthy()
+  expect(screen.getByText('Hiện không còn thẻ nào cần học.')).toBeTruthy()
+  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới.')).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Lật thẻ' })).toBeNull()
   expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
   expect(screen.getByText('Mức 5: 45 thẻ')).toBeTruthy()
@@ -105,6 +107,21 @@ test('tải lỗi: báo và thử lại được', async () => {
   expect(screen.getByRole('alert').textContent).toContain('Chưa kết nối được.')
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Thử lại' })))
   expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
+})
+
+test('để tab qua đêm: mở lại thì tải theo ngày mới, lúc tab bị ẩn thì không tải', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T10:00:00Z') })
+  await home()
+  vi.setSystemTime(new Date('2026-12-24T01:00:00Z'))
+  vi.mocked(store.homeSummary).mockResolvedValue(summary({ streak: 6 }))
+  const shown = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+  await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+  expect(store.homeSummary).toHaveBeenCalledTimes(1)
+  shown.mockReturnValue('visible')
+  await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+  vi.useRealTimers()
+  expect(store.homeSummary).toHaveBeenLastCalledWith('2026-12-24')
+  expect(screen.getByText('Chuỗi: 6 ngày')).toBeTruthy()
 })
 
 // Tài khoản

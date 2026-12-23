@@ -89,6 +89,25 @@ test('đã đăng nhập: "/" là trang chính, "/account" là tài khoản', as
   expect(screen.getByText('an@example.com')).toBeTruthy()
 })
 
+test('tên tab theo màn hình; trang giới thiệu giữ tên của web', async () => {
+  document.head.innerHTML = '<title>Học từ vựng</title>' // như index.html
+  vi.mocked(store.getDeck).mockResolvedValue({ deck: { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true }, cards: [] })
+  vi.mocked(store.sessionCards).mockResolvedValue([])
+  vi.stubGlobal('fetch', async () => ({ json: async () => [] }))
+  for (const [path, title] of [
+    ['/', 'Trang chính'], ['/account', 'Tài khoản'], ['/decks', 'Bộ từ'], ['/decks/d1', 'Từ ở lớp'],
+    ['/study/flip', 'Lật thẻ'], ['/study/type', 'Gõ từ'], ['/khong-co', 'Không tìm thấy trang'], ['/audio-credits', 'Nguồn âm thanh'],
+  ]) {
+    history.replaceState(null, '', path)
+    render(<App />)
+    await act(async () => tell(learner))
+    await waitFor(() => expect(document.title).toBe(`${title} · Học từ vựng`))
+    await act(async () => tell(null))
+    expect(document.title).toBe(path === '/audio-credits' ? 'Nguồn âm thanh · Học từ vựng' : 'Học từ vựng')
+    cleanup()
+  }
+})
+
 test('thiếu biến môi trường: trang nêu tên biến', () => {
   vi.stubEnv('VITE_SUPABASE_URL', '')
   vi.mocked(store.onLearnerChange).mockRestore()

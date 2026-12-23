@@ -19,6 +19,7 @@ export function DeckDetail() {
   if (!data) {
     return (
       <>
+        <title>Không tìm thấy bộ từ · Học từ vựng</title>
         {reloadError}
         <h1>Không tìm thấy bộ từ</h1>
         <p><Link to="/decks">Về danh sách bộ từ</Link></p>
@@ -28,6 +29,7 @@ export function DeckDetail() {
   const { deck, cards } = data
   return (
     <>
+      <title>{`${deck.name} · Học từ vựng`}</title>
       {reloadError}
       <h1>{deck.name}</h1>
       <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {cards.length.toLocaleString('vi-VN')} thẻ</p>

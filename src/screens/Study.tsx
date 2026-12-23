@@ -1,11 +1,11 @@
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
 import { formatInterval, previewDue, type Progress, type Rating, review } from '../schedule.ts'
 import { advance, localDay, type SessionCard } from '../session.ts'
-import { speak, stopSpeaking, useHasEnglishVoice } from '../speech.ts'
+import { useHasEnglishVoice, useSpeak } from '../speech.ts'
 import { loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
-import { Alert, useAction, useLoad } from '../useLoad.tsx'
+import { Alert, useAction, useLoad, useReloadOnReturn } from '../useLoad.tsx'
 
 const LABELS: Record<Rating, string> = { again: 'Quên', hard: 'Khó', good: 'Nhớ', easy: 'Dễ' }
 const RATINGS = Object.keys(LABELS) as Rating[]
@@ -21,17 +21,23 @@ function useInView() {
 }
 
 export function Study({ mode }: { mode: 'flip' | 'type' }) {
-  const { data, view } = useLoad(() => sessionCards(localDay(new Date())), [mode])
+  const { data, view, reloadError, reload } = useLoad(() => sessionCards(localDay(new Date())), [mode])
   if (view) return view
-  if (!data!.length) {
-    return (
-      <>
-        <h1>Hôm nay không còn thẻ nào</h1>
-        <p>Thẻ sẽ quay lại khi đến hạn. Nếu chưa chọn bộ nào, <Link to="/decks">chọn bộ từ để học</Link>.</p>
-      </>
-    )
-  }
+  if (!data!.length) return <Empty reloadError={reloadError} reload={reload} />
   return <Session cards={data!} mode={mode} />
+}
+
+// Tách riêng để chỉ màn hình này tự tải lại, không bao giờ tải lại giữa buổi học.
+function Empty({ reloadError, reload }: { reloadError: ReactNode; reload(): void }) {
+  useReloadOnReturn(reload)
+  return (
+    <>
+      {reloadError}
+      <h1>Hiện không còn thẻ nào cần học.</h1>
+      <p>Mỗi ngày học tối đa 10 thẻ mới.</p>
+      <p>Thẻ đã học sẽ quay lại khi đến hạn. Nếu chưa chọn bộ nào, <Link to="/decks">chọn bộ từ để học</Link>.</p>
+    </>
+  )
 }
 
 function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' }) {
@@ -103,7 +109,10 @@ function Review({ card, typing, setNotice, next }: {
       try {
         const { after } = answer
         const result = await saveReview(card.id, card.progress, after, answer.rating === 'again', answer.day).catch(e => {
-          if (left.current) window.alert('Lượt ôn vừa rồi chưa lưu được. Thẻ sẽ hiện lại ở buổi học sau.')
+          // Hết phiên thì trang giới thiệu đã nói.
+          if (left.current && !(e instanceof StoreError && e.code === 'signed_out')) {
+            window.alert('Lượt ôn vừa rồi có thể chưa lưu được. Nếu chưa, thẻ sẽ hiện lại ở buổi học sau.')
+          }
           throw e
         })
         let progress: Progress | null = after
@@ -222,7 +231,7 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
             </>
           )}
         </div>
-        {answer && <Listen card={card} />}
+        <Listen card={card} hidden={!answer} />
       </div>
       {!answer && (
         <form onSubmit={submit}>
@@ -246,15 +255,16 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
   )
 }
 
-function Listen({ card }: { card: SessionCard }) {
+// hidden: chưa hiện nút nhưng đã tải sẵn file.
+function Listen({ card, hidden }: { card: SessionCard; hidden?: boolean }) {
   const hasVoice = useHasEnglishVoice()
   const [failed, setFailed] = useState(false)
-  useEffect(() => stopSpeaking, []) // không để tiếng của thẻ này đọc lên ở thẻ sau
-  if (!card.isSample && !hasVoice) return null
+  const speak = useSpeak(card)
+  if (hidden || (!card.isSample && !hasVoice)) return null
 
   function listen() {
     setFailed(false)
-    speak(card).catch(() => setFailed(true))
+    speak().catch(() => setFailed(true))
   }
 
   return (

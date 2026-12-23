@@ -11,7 +11,7 @@ export type HomeSummary = {
   decks: { id: string; name: string; isSample: boolean; waiting: number }[]
 }
 
-type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'not_enrolled' | 'unknown'
+type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'not_enrolled' | 'signed_out' | 'unknown'
 
 export class StoreError extends Error {
   code: ErrorCode
@@ -25,6 +25,7 @@ export class StoreError extends Error {
 }
 
 const OFFLINE = 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'
+const ENDED = 'Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.'
 const PAGE = 1000 // Supabase trả tối đa 1.000 dòng mỗi lần.
 
 let client: SupabaseClient | undefined
@@ -68,7 +69,7 @@ async function sessionError(cause: Failure): Promise<StoreError> {
   if (!error) return new StoreError('Phiên đăng nhập vừa được làm mới. Bấm thử lại.', { cause })
   if (isAuthRetryableFetchError(error)) return new StoreError(OFFLINE, { cause: error })
   await auth.signOut({ scope: 'local' })
-  return new StoreError('Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.', { cause: error })
+  return new StoreError(ENDED, { code: 'signed_out', cause: error })
 }
 
 async function run<T>(request: PromiseLike<{ data: T; error: Failure | null; status: number }>): Promise<T> {
@@ -105,9 +106,17 @@ const toDeck = (row: any): Deck => ({
 
 // Đăng nhập
 
+let signedIn = false // người học đang dùng web; tự đăng xuất thì về false trước khi phiên mất
+let saving = 0 // số lượt ôn đang gửi
+let ended: string | null = null // phiên mất giữa chừng: câu để trang giới thiệu nói một lần
+
 export function onLearnerChange(cb: (learner: Learner | null) => void): () => void {
-  const { data } = connect().auth.onAuthStateChange((_event, session) =>
-    cb(session && { id: session.user.id, email: session.user.email ?? '' }))
+  const { data } = connect().auth.onAuthStateChange((_event, session) => {
+    if (session) ended = null
+    else if (signedIn) ended = saving ? `${ENDED} Lượt ôn vừa rồi có thể chưa lưu được.` : ENDED
+    signedIn = !!session
+    cb(session && { id: session.user.id, email: session.user.email ?? '' })
+  })
   return () => data.subscription.unsubscribe()
 }
 
@@ -119,9 +128,12 @@ function cleanUrl(): string {
   return url.href
 }
 
-// Vì sao trang giới thiệu đang hiện, nếu là do lỗi: Google báo lỗi hay người học bấm hủy,
-// hoặc còn phiên nhưng mất mạng nên chưa làm mới được. Lỗi trong URL chỉ báo một lần.
+// Vì sao trang giới thiệu đang hiện, nếu là do lỗi: hết phiên giữa chừng, Google báo lỗi hay người học bấm hủy,
+// hoặc còn phiên nhưng mất mạng nên chưa làm mới được. Hết phiên và lỗi trong URL chỉ báo một lần.
 export async function signInProblem(): Promise<string | null> {
+  const lost = ended
+  ended = null
+  if (lost) return lost
   const { auth } = connect()
   const { error: failed } = await auth.initialize()
   const clean = cleanUrl()
@@ -140,6 +152,7 @@ export async function signIn(): Promise<void> {
 
 // Chỉ thiết bị này. Phiên trên máy bị xóa trước khi gọi mạng, nên mất mạng vẫn đăng xuất được.
 export async function signOut(): Promise<void> {
+  signedIn = false
   await connect().auth.signOut({ scope: 'local' })
 }
 
@@ -151,22 +164,29 @@ export async function deleteAccount(): Promise<void> {
 // Học
 
 export async function homeSummary(day: string): Promise<HomeSummary> {
-  const { decks, ...rest } = await run(connect().rpc('home_summary', { p_day: day }))
+  const { decks, ...rest } = await orTimeout(signal => run(connect().rpc('home_summary', { p_day: day }).abortSignal(signal)))
   return { ...rest, decks: decks.map(({ is_sample, ...deck }: any) => ({ ...deck, isSample: is_sample })) }
 }
 
 export async function sessionCards(day: string): Promise<SessionCard[]> {
-  const rows: any[] = await run(connect().rpc('session_cards', { p_day: day }))
+  const rows: any[] = await orTimeout(signal => run(connect().rpc('session_cards', { p_day: day }).abortSignal(signal)))
   return rows.map(({ is_sample, progress, ...card }) => ({ ...card, isSample: is_sample, progress: toProgress(progress) }))
 }
 
 export async function saveReview(
   cardId: string, before: Progress | null, after: Progress, forgot: boolean, day: string,
 ): Promise<'saved' | 'stale'> {
-  const saved = await orTimeout(signal => run(connect().rpc('save_review', {
-    p_card_id: cardId, p_expected_reviews: before?.reviews ?? 0, p_due_at: after.dueAt.toISOString(),
-    p_strength_days: after.strengthDays, p_fsrs: after.fsrs, p_forgot: forgot, p_day: day,
-  }).abortSignal(signal)))
+  const saved = await orTimeout(async signal => {
+    saving++
+    try {
+      return await run(connect().rpc('save_review', {
+        p_card_id: cardId, p_expected_reviews: before?.reviews ?? 0, p_due_at: after.dueAt.toISOString(),
+        p_strength_days: after.strengthDays, p_fsrs: after.fsrs, p_forgot: forgot, p_day: day,
+      }).abortSignal(signal))
+    } finally {
+      saving--
+    }
+  })
   return saved ? 'saved' : 'stale'
 }
 
@@ -178,20 +198,26 @@ export async function loadProgress(cardId: string): Promise<Progress | null> {
 // Bộ từ
 
 export async function listDecks(): Promise<Deck[]> {
-  return (await run(connect().from('decks').select(DECK_COLUMNS).order('created_at').order('id')))!.map(toDeck)
+  const rows = await orTimeout(signal => run(connect().from('decks').select(DECK_COLUMNS)
+    .order('created_at').order('id').abortSignal(signal)))
+  return rows!.map(toDeck)
 }
 
 export async function getDeck(id: string): Promise<{ deck: Deck; cards: Card[] } | null> {
   const db = connect()
-  const { data, error, status } = await db.from('decks').select(DECK_COLUMNS).eq('id', id).maybeSingle()
-  if (error && error.code !== '22P02') throw await toStoreError(error, status) // 22P02: mã trong URL không phải uuid
-  if (!data) return null
+  const row = await orTimeout(async signal => {
+    const { data, error, status } = await db.from('decks').select(DECK_COLUMNS).eq('id', id).abortSignal(signal).maybeSingle()
+    if (error && error.code !== '22P02') throw await toStoreError(error, status) // 22P02: mã trong URL không phải uuid
+    return data
+  })
+  if (!row) return null
   const cards: Card[] = []
   for (let page: Card[]; ; ) {
-    page = (await run(db.from('cards').select('id, word, meaning, ipa, example, position').eq('deck_id', id)
-      .order('position').order('id').range(cards.length, cards.length + PAGE - 1)))!
+    // Giới hạn thời gian tính cho từng trang, để mạng chậm vẫn tải hết được bộ lớn.
+    page = (await orTimeout(signal => run(db.from('cards').select('id, word, meaning, ipa, example, position').eq('deck_id', id)
+      .order('position').order('id').range(cards.length, cards.length + PAGE - 1).abortSignal(signal))))!
     cards.push(...page)
-    if (page.length < PAGE) return { deck: toDeck(data), cards }
+    if (page.length < PAGE) return { deck: toDeck(row), cards }
   }
 }
 

@@ -1,4 +1,4 @@
-import { normalizeWord } from './importList'
+import { normalizeWord } from './importList.ts'
 
 // Dấu kết hợp sau NFD, hoặc đ: dấu hiệu bộ gõ tiếng Việt đang bật.
 const hasVietnamese = (s: string) => /[\u0300-\u036f]|đ/i.test(s.normalize('NFD'))

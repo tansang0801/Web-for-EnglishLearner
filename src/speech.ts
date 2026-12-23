@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import type { SessionCard } from './session.ts'
 
 // Có trình duyệt không có giọng đọc.
 const synth = () => globalThis.speechSynthesis as SpeechSynthesis | undefined
@@ -17,32 +18,84 @@ function onVoicesChanged(changed: () => void) {
 
 export const useHasEnglishVoice = (): boolean => useSyncExternalStore(onVoicesChanged, () => !!englishLang())
 
+const START_MS = 4000 // quá chừng này mà chưa ra tiếng thì coi là hỏng
 let playing: HTMLAudioElement | undefined
+let turn = 0 // tăng mỗi lần dừng, để lần nghe cũ biết mình bị dừng chứ không phải hỏng
 
-export function stopSpeaking(): void {
+function stopSpeaking(): void {
+  turn++
   playing?.pause()
   playing = undefined
   synth()?.cancel()
 }
 
-// Ném lỗi khi không phát được bằng cách nào.
-export async function speak(card: { id: string; word: string; isSample: boolean }): Promise<void> {
-  stopSpeaking()
-  if (card.isSample) {
-    const audio = playing = new Audio(`/audio/${card.id}.mp3`)
-    try {
-      return await audio.play()
-    } catch {
-      if (playing !== audio) return // đã bị dừng, không phải hỏng
-    }
-  }
+function playFile(src: string): Promise<void> {
+  playing = new Audio(src)
+  return Promise.race([playing.play(), new Promise<never>((_resolve, reject) => {
+    setTimeout(() => reject(new Error('File không bắt đầu phát')), START_MS)
+  })])
+}
+
+function readAloud(word: string): Promise<void> {
   const lang = englishLang()
-  if (!lang) throw new Error('Không có giọng tiếng Anh')
-  await new Promise<void>((resolve, reject) => {
-    const speech = new SpeechSynthesisUtterance(card.word)
+  if (!lang) return Promise.reject(new Error('Không có giọng tiếng Anh'))
+  return new Promise((resolve, reject) => {
+    const speech = new SpeechSynthesisUtterance(word)
+    // iPhone có thể bỏ qua lệnh đọc mà không báo sự kiện nào.
+    const timer = setTimeout(() => reject(new Error('Giọng đọc không bắt đầu')), START_MS)
     speech.lang = lang
+    speech.onstart = () => clearTimeout(timer)
     speech.onend = () => resolve()
-    speech.onerror = ({ error }) => error === 'canceled' || error === 'interrupted' ? resolve() : reject(new Error(error))
+    speech.onerror = ({ error }) => reject(new Error(error))
     speechSynthesis.speak(speech)
   })
+}
+
+// Ném lỗi khi không phát được bằng cách nào. Không chờ gì trước lệnh phát đầu tiên: iPhone chỉ cho phát ngay trong lần bấm.
+async function speak(word: string, file: string | null): Promise<void> {
+  stopSpeaking()
+  const mine = turn
+  try {
+    await (file ? playFile(file).catch(() => {
+      if (mine !== turn) return
+      playing!.pause()
+      return readAloud(word)
+    }) : readAloud(word))
+  } catch (e) {
+    if (mine !== turn) return
+    stopSpeaking()
+    throw e
+  }
+}
+
+// Tải sẵn cả file phát âm mẫu khi thẻ hiện ra: Safari có thể không phát thẳng từ Cloudflare Pages, vì ở đó không tải được từng đoạn.
+export function useSpeak({ id, word, isSample }: SessionCard): () => Promise<void> {
+  const path = `/audio/${id}.mp3`
+  const file = useRef(isSample ? path : null) // chưa tải xong thì phát thẳng từ đường dẫn; null: dùng giọng trình duyệt
+
+  useEffect(() => {
+    if (!isSample) return stopSpeaking
+    const leaving = new AbortController()
+    let url: string | undefined
+    async function load() {
+      try {
+        const response = await fetch(path, { signal: leaving.signal })
+        // Thiếu file thì máy chủ trả trang HTML với mã 200.
+        if (!response.ok || !response.headers.get('content-type')?.startsWith('audio/')) throw new Error('Không có file âm thanh')
+        const blob = await response.blob()
+        if (!leaving.signal.aborted) file.current = url = URL.createObjectURL(blob)
+      } catch {
+        if (!leaving.signal.aborted) file.current = null
+      }
+    }
+    load()
+    return () => {
+      leaving.abort()
+      stopSpeaking() // không để tiếng của thẻ này đọc lên ở thẻ sau
+      if (url) URL.revokeObjectURL(url)
+      file.current = path
+    }
+  }, [])
+
+  return () => speak(word, file.current)
 }
