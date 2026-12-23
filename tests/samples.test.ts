@@ -1,0 +1,77 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { afterEach, expect, test } from 'vitest'
+import { checkAudio, readDecks } from '../scripts/samples.ts'
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
+
+test('file mẫu trong dự án: không lỗi, không trùng, id là UUID không trùng', () => {
+  const [deck, ...rest] = readDecks(ROOT)
+  expect(rest).toEqual([])
+  expect(deck!.cards).toHaveLength(50)
+  expect(deck!.cards.map(c => c.position)).toEqual([...Array(50).keys()])
+})
+
+test('mỗi thẻ có file MP3 lớn hơn 1 KB và một dòng ghi nguồn đủ 5 trường', () => {
+  expect(() => checkAudio(ROOT, readDecks(ROOT))).not.toThrow()
+})
+
+// Dưới đây: phần kiểm phải thật sự bắt được lỗi.
+
+const DECK = 'dddddddd-0000-4000-8000-000000000000'
+const ONE = '11111111-0000-4000-8000-000000000000'
+const TWO = '22222222-0000-4000-8000-000000000000'
+const HEADER = 'id\tword\tmeaning\tipa\texample'
+const credit = (word: string) =>
+  ({ word, author: 'A', license: 'CC0', licenseUrl: 'https://example.org/l', source: 'https://example.org/s' })
+const roots: string[] = []
+afterEach(() => roots.splice(0).forEach(r => rmSync(r, { recursive: true, force: true })))
+
+function fixture(rows: string[], { audio = 2000, credits = [credit('cat'), credit('dog')] as object[], header = HEADER } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'samples-'))
+  roots.push(root)
+  mkdirSync(join(root, 'samples'))
+  mkdirSync(join(root, 'public/audio'), { recursive: true })
+  writeFileSync(join(root, 'samples/decks.json'), JSON.stringify([{ id: DECK, name: 'Bộ', description: '', file: 'a.tsv' }]))
+  writeFileSync(join(root, 'samples/a.tsv'), [header, ...rows].join('\n') + '\n')
+  writeFileSync(join(root, 'public/audio/credits.json'), JSON.stringify(credits))
+  for (const id of [ONE, TWO]) writeFileSync(join(root, `public/audio/${id}.mp3`), Buffer.alloc(audio))
+  return root
+}
+const cat = `${ONE}\tcat\tcon mèo\t/kæt/\tA cat.`
+const dog = `${TWO}\tdog\tcon chó\t/dɔɡ/\tA dog.`
+
+test('đọc được file đúng, kể cả xuống dòng kiểu Windows', () => {
+  const root = fixture([cat + '\r', dog + '\r'])
+  expect(readDecks(root)[0]!.cards[1]).toEqual(
+    { id: TWO, word: 'dog', meaning: 'con chó', ipa: '/dɔɡ/', example: 'A dog.', position: 1 })
+  expect(() => checkAudio(root, readDecks(root))).not.toThrow()
+})
+
+test.each([
+  ['từ trùng', [cat, `${TWO}\tCat\tmèo`], /trùng.*Cat/i],
+  ['thiếu nghĩa', [cat, `${TWO}\tdog`], /dòng 3: Thiếu nghĩa/],
+  ['thừa cột', [`${cat}\tx`], /dòng 2: Nhiều hơn 4 cột/],
+  ['id không phải UUID', ['1\tcat\tcon mèo'], /UUID/],
+  ['id trùng', [cat, `${ONE}\tdog\tcon chó`], /id trùng/],
+  ['id thẻ trùng id bộ', [`${DECK}\tcat\tcon mèo`], /id trùng/],
+])('báo lỗi: %s', (_, rows, message) => {
+  expect(() => readDecks(fixture(rows))).toThrow(message)
+})
+
+test('báo lỗi khi dòng tiêu đề sai, để không bỏ mất thẻ đầu', () => {
+  expect(() => readDecks(fixture([dog], { header: cat }))).toThrow(/tiêu đề/)
+})
+
+test.each([
+  ['file MP3 quá nhỏ', { audio: 1024 }, /cat.*MP3/],
+  ['thiếu dòng ghi nguồn', { credits: [credit('cat')] }, /dog.*ghi nguồn/],
+  ['dòng ghi nguồn thiếu trường', { credits: [credit('cat'), { ...credit('dog'), author: '' }] }, /credits\.json/],
+  ['dòng ghi nguồn thừa trường', { credits: [credit('cat'), { ...credit('dog'), note: 'x' }] }, /credits\.json/],
+  ['địa chỉ giấy phép không phải https', { credits: [credit('cat'), { ...credit('dog'), licenseUrl: 'http://x.org' }] }, /credits\.json/],
+])('báo lỗi: %s', (_, options, message) => {
+  const root = fixture([cat, dog], options)
+  expect(() => checkAudio(root, readDecks(root))).toThrow(message)
+})
