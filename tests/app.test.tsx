@@ -80,6 +80,16 @@ test('chưa đăng nhập vẫn xem được trang nguồn âm thanh', async () 
   expect(screen.getByText('apple')).toBeTruthy()
 })
 
+// Google đòi trang giới thiệu có link tới trang này, và cả hai xem được khi chưa đăng nhập.
+test('chưa đăng nhập: trang giới thiệu dẫn tới trang quyền riêng tư', async () => {
+  history.replaceState(null, '', '/')
+  render(<App />)
+  await act(async () => tell(null))
+  fireEvent.click(screen.getByRole('link', { name: 'Quyền riêng tư' }))
+  expect(location.pathname).toBe('/privacy')
+  expect(screen.getByRole('heading', { level: 1, name: 'Quyền riêng tư' })).toBeTruthy()
+})
+
 test('đã đăng nhập: "/" là trang chính, "/account" là tài khoản', async () => {
   history.replaceState(null, '', '/')
   render(<App />)
@@ -97,13 +107,14 @@ test('tên tab theo màn hình; trang giới thiệu giữ tên của web', asyn
   for (const [path, title] of [
     ['/', 'Trang chính'], ['/account', 'Tài khoản'], ['/decks', 'Bộ từ'], ['/decks/d1', 'Từ ở lớp'],
     ['/study/flip', 'Lật thẻ'], ['/study/type', 'Gõ từ'], ['/khong-co', 'Không tìm thấy trang'], ['/audio-credits', 'Nguồn âm thanh'],
+    ['/privacy', 'Quyền riêng tư'],
   ]) {
     history.replaceState(null, '', path)
     render(<App />)
     await act(async () => tell(learner))
     await waitFor(() => expect(document.title).toBe(`${title} · Học từ vựng`))
     await act(async () => tell(null))
-    expect(document.title).toBe(path === '/audio-credits' ? 'Nguồn âm thanh · Học từ vựng' : 'Học từ vựng')
+    expect(document.title).toBe(['/audio-credits', '/privacy'].includes(path!) ? `${title} · Học từ vựng` : 'Học từ vựng')
     cleanup()
   }
 })

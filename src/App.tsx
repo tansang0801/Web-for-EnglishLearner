@@ -6,6 +6,7 @@ import { DeckDetail } from './screens/DeckDetail.tsx'
 import { Decks } from './screens/Decks.tsx'
 import { Home } from './screens/Home.tsx'
 import { Landing } from './screens/Landing.tsx'
+import { Privacy } from './screens/Privacy.tsx'
 import { type Learner, onLearnerChange, StoreError } from './store.ts'
 import { Loading } from './useLoad.tsx'
 
@@ -46,6 +47,7 @@ function Shell() {
         <Routes key={learner?.id}>
           {/* Màn hình xem được khi chưa đăng nhập đặt ở đây. */}
           <Route path="/audio-credits" element={titled('Nguồn âm thanh', <AudioCredits />)} />
+          <Route path="/privacy" element={titled('Quyền riêng tư', <Privacy />)} />
           {learner ? (
             <>
               {/* Màn hình cần đăng nhập đặt ở đây. */}
@@ -62,7 +64,10 @@ function Shell() {
           )}
         </Routes>
       </main>
-      <footer><Link to="/audio-credits">Nguồn âm thanh</Link></footer>
+      <footer>
+        <Link to="/privacy">Quyền riêng tư</Link>
+        <Link to="/audio-credits">Nguồn âm thanh</Link>
+      </footer>
     </>
   )
 }

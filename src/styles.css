@@ -68,6 +68,8 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 /* Phần chữ chỉ nhận tiêu điểm từ code, không phải nút để bấm. */
 [tabindex="-1"]:focus-visible { outline: none; }
 
+footer { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+
 .brand, nav a, footer a {
   display: inline-flex;
   align-items: center;

@@ -47,7 +47,7 @@ Biến bắt đầu bằng `VITE_` được đóng gói vào web, ai cũng xem �
 ## Cài lần đầu
 
 1. Tạo dự án Supabase gói Free, rồi điền `.env.local` như trên. Nhớ mật khẩu database đã đặt.
-2. Trong Google Cloud, tạo OAuth client loại **Web application** ([hướng dẫn](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)). Đối tượng người dùng chọn **External**, chuyển sang **In production**, chỉ xin quyền `openid`, email, profile. Ở **Authorized redirect URIs** dán địa chỉ callback mà Supabase hiện ở trang cấu hình Google.
+2. Trong Google Cloud, tạo OAuth client loại **Web application** ([hướng dẫn](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)). Đối tượng người dùng chọn **External**, chỉ xin quyền `openid`, email, profile. Ở **Authorized redirect URIs** dán địa chỉ callback mà Supabase hiện ở trang cấu hình Google.
 3. Trong Supabase, dán Client ID và Client Secret vào nhà cung cấp Google, bật đăng nhập Google, **tắt** đăng nhập bằng email.
 4. Đưa cấu trúc database lên. Lệnh thứ ba chỉ xem trước, chưa đổi gì:
 
@@ -68,6 +68,9 @@ npx wrangler pages project create hoc-tu-vung --production-branch main
 
 7. Đưa web lên (mục "Đưa web lên lại").
 8. Trong Supabase, thêm `https://<tên-dự-án>.pages.dev/**` và `http://localhost:5173/**` vào danh sách địa chỉ được chuyển hướng ([hướng dẫn](https://supabase.com/docs/guides/auth/redirect-urls)), đặt Site URL là địa chỉ `pages.dev`.
+9. Trong Google Auth Platform, mục **Branding**: trang chủ là `https://<tên-dự-án>.pages.dev`, chính sách quyền riêng tư là `https://<tên-dự-án>.pages.dev/privacy`. Rồi vào **Audience**, bấm **Publish app**. Trước bước này ứng dụng ở trạng thái Testing; theo [tài liệu Google](https://support.google.com/cloud/answer/15549945) (xem ngày 2026-12-24), chỉ xin ba quyền trên thì người ngoài danh sách thử vẫn đăng nhập được.
+
+Web đổi cách lưu hay dùng dữ liệu người học thì sửa cả trang `src/screens/Privacy.tsx`.
 
 Kiểu tải thẳng lên Cloudflare này sau không đổi sang tự động theo GitHub được; muốn đổi phải tạo dự án mới, địa chỉ web sẽ khác.
 

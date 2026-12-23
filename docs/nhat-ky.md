@@ -159,3 +159,12 @@
 - Kiểm tra: `npx vitest run tests/scripts.test.ts -t backup`, `npm test`, `npm run build`, `--help` của hai lệnh `wrangler pages`.
 - Kết quả: test tên file fail trước khi sửa, pass sau khi sửa. `npm test` 13 file, 241 test pass; build không lỗi, không cảnh báo.
 - Chưa kiểm: chưa chạy trên dịch vụ thật.
+
+## 2026-12-24: Trang quyền riêng tư
+
+- Lý do: Google đòi link trang chủ và chính sách quyền riêng tư mới cho ứng dụng đăng nhập sang In production.
+- Làm: thêm trang `/privacy` (xem được khi chưa đăng nhập), link ở chân mọi trang; README thêm bước điền hai link và bấm Publish app.
+- Kiểm tra: `npx vitest run tests/app.test.tsx`, `npm test`, `npm run build`; xem trên trình duyệt ở 375 px và máy tính, giao diện tối.
+- Kết quả: 2 test fail trước khi làm, pass sau khi làm; `npm test` 13 file, 242 test pass; build không lỗi. Không tràn ngang, không lỗi console.
+- Trên dịch vụ thật: dự án Supabase đã tạo, nhận cả hai khóa. Lúc kiểm tra, Supabase báo Google chưa bật và email còn bật.
+- Chưa kiểm: đăng nhập Google thật; Google có nhận địa chỉ `pages.dev` hay không.
