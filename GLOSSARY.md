@@ -1,0 +1,75 @@
+# Web học từ vựng
+
+Web giúp người Việt học từ vựng tiếng Anh bằng thẻ và lịch ôn ngắt quãng. File này chỉ định nghĩa thuật ngữ, để code, tài liệu và báo cáo gọi tên giống nhau.
+
+## Nội dung học
+
+**Bộ từ** (`deck`):
+Một nhóm **thẻ** cùng chủ đề. Mỗi bộ từ là **bộ mẫu** hoặc **bộ riêng**.
+_Tránh_: danh sách, khóa học, bài học
+
+**Bộ mẫu** (`sample deck`):
+**Bộ từ** do quản trị viên soạn, mọi **người học** đều xem được và không ai sửa được trên web.
+_Tránh_: bộ hệ thống, bộ công khai
+
+**Bộ riêng** (`personal deck`):
+**Bộ từ** do một **người học** tạo, chỉ người đó xem và sửa được.
+_Tránh_: bộ cá nhân, bộ của tôi
+
+**Thẻ** (`card`):
+Một từ hoặc cụm từ tiếng Anh cùng nghĩa, phiên âm và câu ví dụ, thuộc đúng một **bộ từ**.
+_Tránh_: từ, mục, flashcard
+
+**Phát âm mẫu** (`sample audio`):
+Bản ghi giọng người thật đọc từ của một **thẻ** trong **bộ mẫu**.
+_Tránh_: audio, giọng đọc máy
+
+## Việc học
+
+**Người học** (`learner`):
+Người đã đăng nhập và dùng web để học.
+_Tránh_: user, tài khoản, học viên
+
+**Đang học** (`enrolled`):
+Trạng thái một **bộ từ** được **người học** chọn đưa vào **buổi học**.
+_Tránh_: theo dõi, đăng ký
+
+**Tiến độ** (`progress`):
+Tình trạng nhớ của một **người học** với một **thẻ**, gồm cả **ngày đến hạn**.
+_Tránh_: điểm, trạng thái thẻ
+
+**Thẻ mới** (`new card`):
+**Thẻ** trong bộ **đang học** mà **người học** chưa có **tiến độ**.
+_Tránh_: thẻ chưa học
+
+**Ngày đến hạn** (`due`):
+Thời điểm một **thẻ** cần được ôn lại.
+_Tránh_: deadline, lịch
+
+**Lượt ôn** (`review`):
+Một lần **người học** trả lời một **thẻ** và có được **mức nhớ**.
+_Tránh_: lần học, câu trả lời
+
+**Mức nhớ** (`rating`):
+Kết quả của một **lượt ôn**: Quên, Khó, Nhớ hoặc Dễ.
+_Tránh_: điểm, đáp án
+
+**Độ thuộc** (`mastery level`):
+Mức từ 1 đến 5 cho biết một **thẻ** đã được nhớ bền tới đâu, suy ra từ **tiến độ**.
+_Tránh_: mức nhớ, cấp độ
+
+**Lật thẻ** (`flip mode`):
+Cách học xem từ, tự nhớ nghĩa, lật **thẻ** rồi chọn **mức nhớ**.
+_Tránh_: flashcard mode
+
+**Gõ từ** (`typing mode`):
+Cách học xem nghĩa rồi gõ từ tiếng Anh, web tự suy ra **mức nhớ**.
+_Tránh_: chính tả, kiểm tra
+
+**Buổi học** (`session`):
+Chuỗi **lượt ôn** liên tiếp, gồm **thẻ** đến hạn và **thẻ mới** trong hạn mức ngày.
+_Tránh_: bài kiểm tra, lesson
+
+**Chuỗi ngày** (`streak`):
+Số ngày liên tiếp có ít nhất một **lượt ôn**.
+_Tránh_: điểm danh
