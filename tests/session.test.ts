@@ -14,6 +14,7 @@ test('thẻ hẹn lại trong 20 phút quay lại cuối buổi học', () => {
   expect(ids(advance([a, b], dueIn(21), now))).toEqual(['b'])
   expect(ids(advance([a, b], null, now))).toEqual(['b'])
   expect(ids(advance([a], dueIn(1), now))).toEqual(['a'])
+  expect(advance([], dueIn(1), now)).toEqual([])
 })
 
 test('localDay theo giờ thiết bị', () => {

@@ -16,7 +16,10 @@ function revive(fsrs: unknown): FsrsCard {
 }
 
 export function review(progress: Progress | null, rating: Rating, now: Date): Progress {
-  const { card } = scheduler.review({ card: progress ? revive(progress.fsrs) : scheduler.newCard({ now }), grade: GRADES[rating], now })
+  const before = progress ? revive(progress.fsrs) : scheduler.newCard({ now })
+  // Đồng hồ thiết bị khác có thể chạy nhanh hơn; thư viện ném lỗi nếu now ở ngày UTC trước lượt ôn cuối.
+  const at = before.lastReviewAt && before.lastReviewAt > now ? before.lastReviewAt : now
+  const { card } = scheduler.review({ card: before, grade: GRADES[rating], now: at })
   return { reviews: (progress?.reviews ?? 0) + 1, dueAt: card.dueAt, strengthDays: card.stability, fsrs: card }
 }
 

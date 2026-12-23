@@ -24,3 +24,9 @@
 - Làm: `parseList` gỡ ô trong ngoặc kép có xuống dòng (giữ đúng số dòng báo lỗi), bỏ ô trống cuối dòng; `hint` chuẩn hóa NFC; siết test `cardError`.
 - Kiểm tra: `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 4 test fail; sau khi sửa tất cả test pass, build không lỗi, không cảnh báo.
+
+## 2026-12-23: Task 3, sửa sau review vòng 1
+
+- Làm: `review` không còn đưa cho thư viện thời điểm sớm hơn lượt ôn cuối (hai thiết bị lệch giờ quanh 00:00 UTC làm `ts-fsrs` ném lỗi); `advance` với hàng đợi rỗng trả về rỗng; thêm test `previewDue` cho thẻ chưa có tiến độ.
+- Kiểm tra: `npx vitest run tests/schedule.test.ts tests/session.test.ts`, `npm test`, `npm run build`.
+- Kết quả: trước khi sửa 3 test fail (2 lỗi `elapsedDays must be finite and non-negative`, 1 hàng đợi có thẻ giả), 7 pass; sau khi sửa 10/10 test của Task 3 pass, `npm test` 4 file, 20 test pass, build không lỗi, không cảnh báo.

@@ -29,6 +29,20 @@ test('con số trên nút đúng bằng kết quả khi bấm', () => {
   for (const rating of ['again', 'hard', 'good', 'easy'] as const) {
     expect(previewDue(p, p.dueAt)[rating]).toEqual(review(p, rating, p.dueAt).dueAt)
   }
+  const fresh = previewDue(null, now)
+  expect(fresh.again).toEqual(new Date('2026-12-23T10:01:00Z'))
+  expect(fresh.good).toEqual(new Date('2026-12-23T10:10:00Z'))
+})
+
+test.each([
+  ['lệch 2 giây qua 00:00 UTC', '2026-12-23T00:00:01Z', '2026-12-22T23:59:59Z'],
+  ['lượt ôn trước nằm ở 30 ngày sau', '2027-01-22T10:00:00Z', '2026-12-23T10:00:00Z'],
+])('đồng hồ hai thiết bị lệch nhau: %s', (_, last, current) => {
+  const p = review(null, 'good', new Date(last))
+  for (const rating of ['again', 'hard', 'good', 'easy'] as const) {
+    expect(review(p, rating, new Date(current)).dueAt.getTime()).toBeGreaterThanOrEqual(Date.parse(last))
+    expect(previewDue(p, new Date(current))[rating].getTime()).toBeGreaterThanOrEqual(Date.parse(last))
+  }
 })
 
 test('strengthDays là số ngày tới khi khả năng nhớ còn 90%, fsrs đủ nhỏ để lưu', async () => {

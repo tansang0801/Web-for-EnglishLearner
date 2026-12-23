@@ -7,7 +7,7 @@ const REQUEUE_MS = 20 * 60_000
 
 export function advance(queue: SessionCard[], progress: Progress | null, now: Date): SessionCard[] {
   const [current, ...rest] = queue
-  return progress && progress.dueAt.getTime() - now.getTime() <= REQUEUE_MS ? [...rest, { ...current, progress }] : rest
+  return current && progress && progress.dueAt.getTime() - now.getTime() <= REQUEUE_MS ? [...rest, { ...current, progress }] : rest
 }
 
 export function localDay(now: Date): string {
