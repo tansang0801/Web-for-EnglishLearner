@@ -41,23 +41,38 @@ test('có dữ liệu: chuỗi ngày, 5 mức, số thẻ hôm nay, hai nút h�
   expect(screen.getByRole('link', { name: 'Lật thẻ' }).getAttribute('href')).toBe('/study/flip')
   expect(screen.getByRole('link', { name: 'Gõ từ' }).getAttribute('href')).toBe('/study/type')
   expect(screen.getByRole('link', { name: 'Giao tiếp cơ bản' }).getAttribute('href')).toBe('/decks/d1')
-  expect(screen.getByText('Bộ mẫu · 12 thẻ')).toBeTruthy()
-  expect(screen.getByText('Bộ riêng · 16 thẻ')).toBeTruthy()
+  expect(screen.getByText('Bộ mẫu · 12 thẻ cần học hôm nay')).toBeTruthy()
+  expect(screen.getByText('Bộ riêng · 16 thẻ cần học hôm nay')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Tạo bộ từ' }).getAttribute('href')).toBe('/decks')
   expect(screen.getByRole('link', { name: 'Xem bộ mẫu' }).getAttribute('href')).toBe('/decks')
 })
 
-test('tải bằng ngày trên thiết bị', async () => {
+test('tải bằng ngày trên thiết bị (Asia/Saigon)', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T18:00:00Z') })
   await home()
-  expect(store.homeSummary).toHaveBeenCalledWith(expect.stringMatching(/^\d{4}-\d\d-\d\d$/))
+  vi.useRealTimers()
+  expect(store.homeSummary).toHaveBeenCalledWith('2026-12-24')
 })
 
 test('chưa học bộ nào: lời dẫn và link tới /decks, không có nút học', async () => {
   await home({ decks: [], due: 0, fresh: 0 })
+  expect(screen.getByText('Bạn đang không học bộ nào. Chọn một bộ để bắt đầu.')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Xem bộ mẫu' }).getAttribute('href')).toBe('/decks')
   expect(screen.queryByRole('link', { name: 'Lật thẻ' })).toBeNull()
   expect(screen.queryByRole('link', { name: 'Gõ từ' })).toBeNull()
   expect(screen.queryByText('Hôm nay không còn thẻ nào')).toBeNull()
+})
+
+test('ngừng học hết các bộ nhưng còn tiến độ: vẫn thấy chuỗi và các mức', async () => {
+  await home({ decks: [], due: 0, fresh: 0 })
+  expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
+  expect(screen.getByText('Mức 5: 45 thẻ')).toBeTruthy()
+})
+
+test('chưa từng học: không có chuỗi và mức', async () => {
+  await home({ decks: [], due: 0, fresh: 0, streak: 0, levels: [0, 0, 0, 0, 0] })
+  expect(screen.queryByText(/^Chuỗi/)).toBeNull()
+  expect(screen.queryByText(/^Mức/)).toBeNull()
 })
 
 test('hết thẻ hôm nay: báo, không có nút học, vẫn thấy chuỗi, mức và bộ', async () => {
@@ -74,7 +89,7 @@ test('mọi mức bằng 0: vẫn hiện đủ, không lỗi chia cho 0', async 
   expect(screen.getAllByText(/^Mức \d: 0 thẻ$/)).toHaveLength(5)
   const bars = document.querySelectorAll<HTMLElement>('.bar > span')
   expect(bars).toHaveLength(5)
-  bars.forEach(b => expect(b.style.width).not.toMatch(/NaN|Infinity/))
+  bars.forEach(b => expect(b.style.width).toBe('0%'))
 })
 
 test('thanh theo mức lớn nhất', async () => {
@@ -179,4 +194,12 @@ test('nguồn âm thanh: JSON không phải danh sách thì báo lỗi, không s
   serveCredits(async () => ({ error: 'not found' }))
   await show(<AudioCredits />)
   expect(screen.getByRole('alert')).toBeTruthy()
+})
+
+test('hai bộ trùng từ vẫn hiện đủ hai dòng', async () => {
+  serveCredits(async () => [credit, { ...credit, source: 'https://example.org/b.ogg' }])
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+  await show(<AudioCredits />)
+  expect(screen.getAllByText('apple')).toHaveLength(2)
+  expect(error).not.toHaveBeenCalled()
 })

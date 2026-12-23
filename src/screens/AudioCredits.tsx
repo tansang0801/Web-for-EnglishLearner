@@ -22,8 +22,8 @@ export function AudioCredits() {
       <h1>Nguồn âm thanh</h1>
       <p>Giấy phép yêu cầu ghi rõ người đọc và nguồn của từng file phát âm.</p>
       <ul className="list">
-        {data!.map(c => (
-          <li key={c.word}>
+        {data!.map((c, i) => (
+          <li key={i}>
             <p><strong>{c.word}</strong> · {c.author}</p>
             <p className="muted"><Out href={c.licenseUrl}>{c.license}</Out> · <Out href={c.source}>{host(c.source)}</Out></p>
           </li>

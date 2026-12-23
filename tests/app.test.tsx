@@ -15,12 +15,14 @@ beforeEach(() => {
   vi.mocked(store.signInProblem).mockResolvedValue(null)
   vi.mocked(store.signIn).mockResolvedValue()
   vi.mocked(store.listDecks).mockResolvedValue([])
+  vi.mocked(store.homeSummary).mockResolvedValue({ streak: 3, levels: [1, 0, 0, 0, 0], due: 0, fresh: 0, decks: [] })
   history.replaceState(null, '', '/decks')
 })
 afterEach(() => {
   cleanup()
   vi.resetAllMocks()
   vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
 })
 
 const button = () => screen.queryByRole('button', { name: 'Tiếp tục với Google' })
@@ -67,6 +69,24 @@ test('mở trang mới thì lên đầu trang, bấm Quay lại thì không', as
   await act(async () => history.back())
   await waitFor(() => expect(screen.getByRole('link', { name: 'Bộ từ' }).getAttribute('aria-current')).toBe('page'))
   expect(page.scrollTop).toBe(300)
+})
+
+test('chưa đăng nhập vẫn xem được trang nguồn âm thanh', async () => {
+  vi.stubGlobal('fetch', async () => ({ json: async () => [{ word: 'apple', author: 'An', license: 'CC0', licenseUrl: '', source: '' }] }))
+  history.replaceState(null, '', '/audio-credits')
+  render(<App />)
+  await act(async () => tell(null))
+  expect(screen.getByRole('heading', { name: 'Nguồn âm thanh' })).toBeTruthy()
+  expect(screen.getByText('apple')).toBeTruthy()
+})
+
+test('đã đăng nhập: "/" là trang chính, "/account" là tài khoản', async () => {
+  history.replaceState(null, '', '/')
+  render(<App />)
+  await act(async () => tell(learner))
+  expect(screen.getByText('Chuỗi: 3 ngày')).toBeTruthy()
+  fireEvent.click(screen.getByRole('link', { name: 'Tài khoản' }))
+  expect(screen.getByText('an@example.com')).toBeTruthy()
 })
 
 test('thiếu biến môi trường: trang nêu tên biến', () => {

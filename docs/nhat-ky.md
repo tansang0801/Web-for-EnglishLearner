@@ -100,3 +100,9 @@
 - Kiểm tra: `npx vitest run tests/Home.test.tsx`, `npm test`, `npm run build`.
 - Kết quả: trước khi có code file test fail vì thiếu module; sau đó 16/16 pass. `npm test` 11 file, 164 test pass; build không lỗi, không cảnh báo.
 - Chưa kiểm: chưa xem giao diện trên trình duyệt (kể cả màn 375 px); `/audio/credits.json` chưa có (Task 9), nên trang nguồn âm thanh hiện lỗi tải kèm "Thử lại" cho tới lúc đó; chưa chạy với Supabase thật.
+
+## 2026-12-23: Task 8, sửa sau review vòng 1
+
+- Làm: dòng bộ đang học ghi "N thẻ cần học hôm nay"; ngừng học hết bộ vẫn hiện chuỗi và các mức nếu còn tiến độ; khóa dòng nguồn âm thanh theo vị trí; test chia cho 0 kiểm đúng `0%`, test ngày giả đồng hồ, thêm test `<App />` cho `/`, `/account`, `/audio-credits`; `Study.test.tsx` giả `homeSummary`.
+- Kiểm tra: `npx vitest run tests/Home.test.tsx tests/app.test.tsx tests/Study.test.tsx`, `npm test`, `npm run build`; bỏ thử phần chống chia cho 0 và khóa trùng, test fail như mong đợi.
+- Kết quả: 3 file trên pass; `npm test` 200 pass, 2 fail do việc dở của Task 9 (`samples.test.ts`, `scripts.test.ts`); build không lỗi.

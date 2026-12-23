@@ -68,6 +68,7 @@ beforeEach(() => {
   vi.mocked(store.onLearnerChange).mockImplementation(cb => { cb({ id: 'u1', email: 'an@example.com' }); return () => {} })
   vi.mocked(store.saveReview).mockResolvedValue('saved')
   vi.mocked(store.loadProgress).mockResolvedValue(null)
+  vi.mocked(store.homeSummary).mockResolvedValue({ streak: 0, levels: [0, 0, 0, 0, 0], due: 0, fresh: 0, decks: [] }) // thoát buổi học về trang chính
 })
 afterEach(() => {
   cleanup()

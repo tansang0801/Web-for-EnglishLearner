@@ -12,9 +12,9 @@ export function Home() {
     <>
       <h1>Trang chính</h1>
       {reloadError}
-      {decks.length === 0 ? (
-        <p>Bạn chưa học bộ nào. Chọn một bộ mẫu để bắt đầu.</p>
-      ) : (
+      {decks.length === 0 && <p>Bạn đang không học bộ nào. Chọn một bộ để bắt đầu.</p>}
+      {/* Ngừng học vẫn giữ tiến độ, nên chuỗi và các mức vẫn hiện. */}
+      {(decks.length > 0 || levels.some(Boolean)) && (
         <>
           <p>Chuỗi: {streak} ngày</p>
           <h2>Độ thuộc</h2>
@@ -26,7 +26,7 @@ export function Home() {
               </li>
             ))}
           </ul>
-          {due + fresh === 0 ? (
+          {decks.length === 0 ? null : due + fresh === 0 ? (
             <p>Hôm nay không còn thẻ nào</p>
           ) : (
             <>
@@ -37,12 +37,16 @@ export function Home() {
               </div>
             </>
           )}
+        </>
+      )}
+      {decks.length > 0 && (
+        <>
           <h2>Đang học</h2>
           <ul className="list">
             {decks.map(deck => (
               <li key={deck.id}>
                 <p><Link to={`/decks/${deck.id}`}>{deck.name}</Link></p>
-                <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {deck.waiting} thẻ</p>
+                <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {deck.waiting} thẻ cần học hôm nay</p>
               </li>
             ))}
           </ul>
