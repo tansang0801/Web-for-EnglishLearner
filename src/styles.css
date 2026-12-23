@@ -138,6 +138,16 @@ nav a[aria-current] { font-weight: 600; text-decoration: underline; text-decorat
   font: 600 2.25rem/1.25 ui-serif, Charter, Cambria, "Noto Serif", serif;
 }
 
+/* Giữ khoảng cách giữa các từ trong gợi ý của cụm từ. */
+.hint { font-size: 1.25rem; white-space: pre-wrap; }
+
+.push { margin-left: auto; }
+
+/* Bốn mức nhớ luôn nằm một hàng, kể cả trên điện thoại. */
+.ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+.ratings .button { flex-direction: column; padding-inline: 0.25rem; }
+.ratings small { font-weight: 400; }
+
 .list { margin: 0 0 1rem; padding: 0; list-style: none; }
 .list > li { padding-block: 0.75rem; border-top: 1px solid var(--line); }
 .list > li:last-child { border-bottom: 1px solid var(--line); }

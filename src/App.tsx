@@ -1,10 +1,13 @@
-import { Component, type ReactNode, useEffect, useState } from 'react'
+import { Component, lazy, type ReactNode, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { DeckDetail } from './screens/DeckDetail.tsx'
 import { Decks } from './screens/Decks.tsx'
 import { Landing } from './screens/Landing.tsx'
 import { type Learner, onLearnerChange, StoreError } from './store.ts'
 import { Loading } from './useLoad.tsx'
+
+// Tải riêng: chỉ lúc học mới cần thư viện tính lịch ôn.
+const Study = lazy(async () => ({ default: (await import('./screens/Study.tsx')).Study }))
 
 export function App() {
   return <ErrorBoundary><BrowserRouter><Shell /></BrowserRouter></ErrorBoundary>
@@ -40,6 +43,8 @@ function Shell() {
               {/* Màn hình cần đăng nhập đặt ở đây. */}
               <Route path="/decks" element={<Decks />} />
               <Route path="/decks/:id" element={<DeckDetail />} />
+              <Route path="/study/flip" element={<Suspense fallback={<Loading />}><Study mode="flip" /></Suspense>} />
+              <Route path="/study/type" element={<Suspense fallback={<Loading />}><Study mode="type" /></Suspense>} />
               <Route path="*" element={<NotFound />} />
             </>
           ) : (

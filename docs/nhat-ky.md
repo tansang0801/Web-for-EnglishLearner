@@ -79,3 +79,11 @@
 - Làm: thẻ mới nối sau vị trí lớn nhất (`getDeck` trả thêm `position`); xem trước danh sách dán hiện từng cột của 20 thẻ đầu và tối đa 20 dòng lỗi, đọc theo `useDeferredValue` và khóa "Lưu" khi chưa kịp; hai ô thêm thẻ dùng chung cờ đang lưu; khóa chờ danh sách mới (`useListLock`, dùng cả khi tạo bộ) vẫn đúng khi một lần tải khác xong giữa chừng; chỉ nhắc "đã có trong bộ" khi lưu hỏng; báo kết quả sửa, xóa thẻ, xóa xong đưa tiêu điểm về mục "Thẻ"; thêm mã lỗi `not_enrolled`; thêm mũi tên đóng/mở cho nút dạng `summary`.
 - Kiểm tra: `npx vitest run tests/DeckDetail.test.tsx tests/store.test.ts`, `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 14 test fail, 34 pass; sau khi sửa 48/48 pass. `npm test` 9 file, 115 test pass; build không lỗi, không cảnh báo (JS 496 kB, gzip 144 kB). Mũi tên và phần xem trước mới chưa xem trên trình duyệt.
+
+## 2026-12-23: Task 7, màn hình học
+
+- Làm: thêm `src/screens/Study.tsx` (lật thẻ, gõ từ, màn hình hết thẻ), `src/speech.ts` (phát âm mẫu, giọng trình duyệt), đường dẫn `/study/flip` và `/study/type`; thêm 3 lớp CSS. Test viết trước: `tests/Study.test.tsx`.
+- Thêm ngoài kế hoạch: màn hình học tải riêng khi cần, vì gộp chung thì file JS chính là 534 kB và Vite cảnh báo vượt 500 kB.
+- Kiểm tra: `npx vitest run tests/Study.test.tsx`, `npm test`, `npm run build`; cố ý làm hỏng code theo 7 cách rồi chạy lại test; chạy bản build bằng `vite preview`, tải file qua HTTP và chạy trong Node với jsdom, máy chủ dữ liệu giả.
+- Kết quả: trước khi có code 21 test fail, 1 pass (đường dẫn lạ đã đúng sẵn); sau đó 22/22 pass. Cả 7 cách làm hỏng đều bị test phát hiện. `npm test` 10 file, 137 test pass; build không lỗi, không cảnh báo. Bản build chạy được `await` ở đầu `src/schedule.ts`: lật thẻ hiện 1 phút, 6 phút, 10 phút, 8 ngày, và gửi đúng một lượt ôn.
+- Chưa kiểm: chưa xem trên trình duyệt thật, chưa nghe âm thanh thật (chưa có file MP3), chưa chạy với Supabase thật.

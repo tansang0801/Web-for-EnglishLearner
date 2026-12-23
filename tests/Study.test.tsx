@@ -1,0 +1,354 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { App } from '../src/App.tsx'
+import { type Progress, review } from '../src/schedule.ts'
+import { localDay, type SessionCard } from '../src/session.ts'
+import * as store from '../src/store.ts'
+
+vi.mock('../src/store.ts', { spy: true })
+
+const DAY = 86_400_000
+const MEANINGS: Record<string, string> = { achieve: 'đạt được', tree: 'cái cây', dog: 'con chó' }
+const fresh = (word: string, over: Partial<SessionCard> = {}): SessionCard =>
+  ({ id: `id-${word}`, word, meaning: MEANINGS[word], ipa: '/ipa/', example: `Example with ${word}.`, isSample: true, progress: null, ...over })
+// Đã ôn 10 ngày trước, đến hạn khoảng 2 ngày trước. Trả lời đúng thì hẹn nhiều ngày sau, Quên thì quay lại trong buổi.
+const learned = (word: string, over: Partial<SessionCard> = {}) =>
+  fresh(word, { progress: review(null, 'easy', new Date(Date.now() - 10 * DAY)), ...over })
+
+async function open(mode: string, cards: SessionCard[] = []) {
+  vi.mocked(store.sessionCards).mockResolvedValue(cards)
+  history.replaceState(null, '', `/study/${mode}`)
+  await act(async () => { render(<App />) })
+  await waitFor(() => expect(screen.queryByText('Đang tải…')).toBeNull()) // màn hình học tải riêng
+}
+
+const button = (name: string | RegExp) => screen.getByRole('button', { name }) as HTMLButtonElement
+const click = (name: string | RegExp) => act(async () => { fireEvent.click(button(name)) })
+const input = () => screen.getByLabelText('Từ tiếng Anh') as HTMLInputElement
+const type = (value: string) => fireEvent.change(input(), { target: { value } })
+const answer = async (value: string) => { type(value); await click('Trả lời') }
+const page = () => document.querySelector('main')!
+const saves = () => vi.mocked(store.saveReview).mock.calls
+const OFFLINE = new store.StoreError('Chưa kết nối được.')
+const STALE = /Thẻ này vừa được ôn ở thiết bị khác/
+
+function held<T>() {
+  let done!: (value: T) => void
+  const promise = new Promise<T>(resolve => { done = resolve })
+  return { promise, done }
+}
+
+// jsdom không có giọng đọc, và Audio của nó không phát được.
+function stubVoices(...langs: string[]) {
+  const target = new EventTarget()
+  const synth = Object.assign(target, {
+    voices: langs.map(lang => ({ lang })), getVoices: () => synth.voices, cancel: vi.fn(), speak: vi.fn(),
+  }) as EventTarget & { voices: { lang: string }[]; getVoices(): { lang: string }[]; cancel: any; speak: any }
+  vi.stubGlobal('speechSynthesis', synth)
+  vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; constructor(public text: string) {} })
+  return synth
+}
+function stubAudio(play: () => Promise<void>) {
+  const made: { src: string; pause: ReturnType<typeof vi.fn> }[] = []
+  vi.stubGlobal('Audio', class { play = play; pause = vi.fn(); constructor(public src: string) { made.push(this) } })
+  return made
+}
+
+beforeEach(() => {
+  vi.mocked(store.onLearnerChange).mockImplementation(cb => { cb({ id: 'u1', email: 'an@example.com' }); return () => {} })
+  vi.mocked(store.saveReview).mockResolvedValue('saved')
+  vi.mocked(store.loadProgress).mockResolvedValue(null)
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  vi.resetAllMocks()
+  vi.unstubAllGlobals()
+})
+
+test('đường dẫn có cách học lạ: trang không tìm thấy', async () => {
+  await open('khac')
+  expect(screen.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeTruthy()
+  expect(store.sessionCards).not.toHaveBeenCalled()
+})
+
+test('lật thẻ: nghĩa và ví dụ chỉ hiện sau khi lật, bấm Nhớ thì lưu rồi sang thẻ sau', async () => {
+  const card = learned('achieve')
+  await open('flip', [card, learned('dog')])
+  expect(screen.getByText('1 / 2')).toBeTruthy()
+  expect(screen.getByText('achieve').lang).toBe('en')
+  expect(document.activeElement).toBe(button('Lật thẻ'))
+  expect(page().textContent).not.toContain('đạt được')
+  expect(page().textContent).not.toContain('Example')
+  await click('Lật thẻ')
+  expect(document.activeElement).toBe(screen.getByText('đạt được'))
+  expect(screen.getByText('Example with achieve.').lang).toBe('en')
+  expect(button(/^Nhớ/).textContent).toMatch(/^Nhớ \d+ (ngày|tháng)$/)
+  await click(/^Nhớ/)
+  expect(saves()).toHaveLength(1)
+  const [id, before, after, forgot, day] = saves()[0]
+  expect([id, before, after.reviews, forgot, day]).toEqual([card.id, card.progress, 2, false, localDay(new Date())])
+  expect(screen.getByText('dog')).toBeTruthy()
+  expect(screen.getByText('2 / 2')).toBeTruthy()
+  expect(page().textContent).not.toContain('con chó')
+  expect(document.activeElement).toBe(button('Lật thẻ'))
+})
+
+test('bấm hai lần liên tiếp: chỉ một lượt ôn, chỉ qua một thẻ', async () => {
+  await open('flip', [learned('achieve'), learned('dog'), learned('tree')])
+  await click('Lật thẻ')
+  const good = button(/^Nhớ/)
+  await act(async () => { fireEvent.click(good); fireEvent.click(good); fireEvent.click(button(/^Quên/)) })
+  expect(saves()).toHaveLength(1)
+  expect(saves()[0][3]).toBe(false)
+  expect(screen.getByText('dog')).toBeTruthy()
+})
+
+test('lưu lỗi: ở lại thẻ, Thử lại gửi đúng kết quả cũ dù đã qua ngày khác', async () => {
+  await open('flip', [learned('achieve'), learned('dog')])
+  await click('Lật thẻ')
+  vi.mocked(store.saveReview).mockRejectedValueOnce(OFFLINE)
+  await click(/^Quên/)
+  expect(screen.getByRole('alert').textContent).toContain('Chưa lưu được')
+  expect(screen.getByText('achieve')).toBeTruthy()
+  expect(button(/^Nhớ/).disabled).toBe(true)
+  expect(document.activeElement).toBe(button('Thử lại'))
+  vi.useFakeTimers({ now: Date.now() + DAY, toFake: ['Date'] })
+  const retry = button('Thử lại')
+  await act(async () => { fireEvent.click(retry); fireEvent.click(retry) })
+  expect(saves()).toHaveLength(2)
+  expect(saves()[1]).toEqual(saves()[0])
+  expect(saves()[1][2]).toBe(saves()[0][2])
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(screen.getByText('dog')).toBeTruthy()
+})
+
+test('lưu lỗi: Bỏ qua thẻ này thì sang thẻ sau, không tính là đã ôn', async () => {
+  await open('flip', [learned('achieve'), learned('dog')])
+  await click('Lật thẻ')
+  vi.mocked(store.saveReview).mockRejectedValueOnce(OFFLINE)
+  await click(/^Nhớ/)
+  await click('Bỏ qua thẻ này')
+  expect(saves()).toHaveLength(1)
+  expect(screen.getByText('dog')).toBeTruthy()
+  expect(screen.getByText('1 / 1')).toBeTruthy()
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(screen.getByText('Bạn đã ôn 1 thẻ.')).toBeTruthy()
+})
+
+test('stale: báo và đi tiếp; thẻ còn lâu mới đến hạn thì rời buổi học', async () => {
+  await open('flip', [learned('achieve'), learned('dog')])
+  vi.mocked(store.saveReview).mockResolvedValueOnce('stale')
+  vi.mocked(store.loadProgress).mockResolvedValue(review(null, 'easy', new Date()))
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(store.loadProgress).toHaveBeenCalledExactlyOnceWith('id-achieve')
+  expect(screen.getByText(STALE).getAttribute('role')).toBe('status')
+  expect(screen.getByText('dog')).toBeTruthy()
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(screen.queryByText(STALE)).toBeNull()
+  expect(screen.getByRole('heading', { name: 'Xong buổi học' })).toBeTruthy()
+})
+
+test('stale: thẻ sắp đến hạn quay lại với tiến độ vừa tải', async () => {
+  const newer: Progress = review(null, 'again', new Date())
+  await open('flip', [learned('achieve')])
+  vi.mocked(store.saveReview).mockResolvedValueOnce('stale')
+  vi.mocked(store.loadProgress).mockResolvedValue(newer)
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(screen.getByText('achieve')).toBeTruthy()
+  expect(page().textContent).not.toContain('đạt được')
+  await click('Lật thẻ')
+  await click(/^Dễ/)
+  expect(saves()[1][1]).toBe(newer)
+})
+
+test('stale mà thẻ đã bị xóa: bỏ khỏi buổi học, không báo là ôn ở thiết bị khác', async () => {
+  await open('flip', [learned('achieve')])
+  vi.mocked(store.saveReview).mockResolvedValueOnce('stale')
+  await click('Lật thẻ')
+  await click(/^Quên/)
+  expect(screen.queryByText(STALE)).toBeNull()
+  expect(screen.getByText(/Thẻ này không còn nữa/)).toBeTruthy()
+  expect(screen.getByText('Bạn đã ôn 0 thẻ.')).toBeTruthy()
+})
+
+test('stale mà không tải được tiến độ: ở lại thẻ, thử lại được', async () => {
+  await open('flip', [learned('achieve'), learned('dog')])
+  vi.mocked(store.saveReview).mockResolvedValue('stale')
+  vi.mocked(store.loadProgress).mockRejectedValueOnce(OFFLINE).mockResolvedValueOnce(review(null, 'easy', new Date()))
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(screen.getByRole('alert').textContent).toContain('Chưa lưu được')
+  expect(screen.getByText('achieve')).toBeTruthy()
+  await click('Thử lại')
+  expect(saves()[1]).toEqual(saves()[0])
+  expect(screen.getByText('dog')).toBeTruthy()
+})
+
+test('gõ từ: trước khi trả lời không lộ từ, ví dụ hay nút nghe', async () => {
+  await open('type', [learned('achieve')])
+  expect(screen.getByText('đạt được')).toBeTruthy()
+  expect(page().innerHTML).not.toMatch(/achieve|Example|ipa/)
+  expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull()
+  expect(screen.getByRole('img', { name: 'Bắt đầu bằng a, 7 chữ cái' }).textContent).toBe('a _ _ _ _ _ _')
+  expect(document.activeElement).toBe(input())
+  const attributes = Object.fromEntries([...input().attributes].map(a => [a.name, a.value]))
+  expect(attributes).toMatchObject({ lang: 'en', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' })
+})
+
+test('gõ từ: gợi ý của cụm từ chỉ đếm chữ cái', async () => {
+  await open('type', [learned('tree', { word: "don't give-up" })])
+  expect(screen.getByRole('img', { name: 'Bắt đầu bằng d, 10 chữ cái' })).toBeTruthy()
+})
+
+test('gõ đúng: lưu Nhớ ngay, Tiếp tục chỉ bấm được khi đã lưu xong', async () => {
+  const saving = held<'saved'>()
+  vi.mocked(store.saveReview).mockReturnValueOnce(saving.promise)
+  await open('type', [learned('achieve'), learned('dog')])
+  await answer(' Achieve ')
+  expect(saves()).toHaveLength(1)
+  expect(saves()[0][3]).toBe(false)
+  expect(saves()[0][2].dueAt.getTime()).toBeGreaterThan(Date.now() + DAY)
+  expect(screen.getByText(/Đúng rồi/).closest('[role=status]')).not.toBeNull()
+  expect(screen.getByText('Example with achieve.')).toBeTruthy()
+  expect(button('Nghe')).toBeTruthy()
+  expect(button('Tiếp tục').disabled).toBe(true)
+  await act(async () => saving.done('saved'))
+  expect(button('Tiếp tục').disabled).toBe(false)
+  expect(document.activeElement).toBe(button('Tiếp tục'))
+  const next = button('Tiếp tục')
+  await act(async () => { fireEvent.click(next); fireEvent.click(next) })
+  expect(screen.getByText('con chó')).toBeTruthy()
+  expect(input().value).toBe('')
+  expect(document.activeElement).toBe(input())
+})
+
+test('gõ sai: lưu Quên, hiện từ đã gõ và từ đúng, thẻ quay lại cuối buổi', async () => {
+  await open('type', [learned('achieve'), learned('dog')])
+  type('acheive')
+  const form = input().form!
+  await act(async () => { fireEvent.submit(form); fireEvent.submit(form) })
+  expect(saves()).toHaveLength(1)
+  expect(saves()[0][3]).toBe(true)
+  expect(page().textContent).toContain('Bạn gõ: acheive')
+  expect(page().textContent).toContain('Đúng: achieve')
+  await click('Tiếp tục')
+  expect(screen.getByText('2 / 3')).toBeTruthy()
+  await answer('dog')
+  await click('Tiếp tục')
+  expect(screen.getByText('đạt được')).toBeTruthy()
+  await answer('achieve')
+  await click('Tiếp tục')
+  expect(screen.getByText('Bạn đã ôn 2 thẻ.')).toBeTruthy() // ba lượt ôn, hai thẻ
+})
+
+test('Không nhớ: lưu Quên; để trống mà bấm Trả lời thì không chấm', async () => {
+  await open('type', [learned('achieve')])
+  await answer('  ')
+  expect(saves()).toHaveLength(0)
+  await click('Không nhớ')
+  expect(saves()[0][3]).toBe(true)
+  expect(page().textContent).toContain('Bạn gõ: ')
+  expect(page().textContent).toContain('Đúng: achieve')
+})
+
+test('gõ từ, stale: báo ngay ở kết quả, qua thẻ sau thì hết báo', async () => {
+  vi.mocked(store.saveReview).mockResolvedValueOnce('stale')
+  vi.mocked(store.loadProgress).mockResolvedValue(review(null, 'easy', new Date()))
+  await open('type', [learned('achieve'), learned('dog')])
+  await answer('achieve')
+  expect(screen.getByText(STALE)).toBeTruthy()
+  await click('Tiếp tục')
+  expect(screen.queryByText(STALE)).toBeNull()
+  expect(screen.getByText('con chó')).toBeTruthy()
+})
+
+test('bộ gõ tiếng Việt đang bật: nhắc, không chấm, gõ lại được', async () => {
+  await open('type', [learned('tree')])
+  await answer('trê')
+  expect(screen.getByRole('alert').textContent).toContain('Có vẻ bộ gõ tiếng Việt đang bật')
+  expect(saves()).toHaveLength(0)
+  expect(document.activeElement).toBe(input())
+  await answer('tree')
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(saves()).toHaveLength(1)
+})
+
+test('gõ từ, thẻ mới: lật thẻ trước, quay lại thì gõ', async () => {
+  await open('type', [fresh('dog')])
+  expect(screen.queryByLabelText('Từ tiếng Anh')).toBeNull()
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(saves()[0][1]).toBeNull()
+  expect(input()).toBeTruthy()
+  expect(page().innerHTML).not.toContain('dog')
+})
+
+test('qua nửa đêm: lượt ôn sau ghi vào ngày mới', async () => {
+  await open('flip', [learned('achieve'), learned('dog')])
+  vi.useFakeTimers({ now: new Date(2026, 11, 23, 23, 59), toFake: ['Date'] })
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  vi.setSystemTime(new Date(2026, 11, 24, 0, 1))
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(saves().map(call => call[4])).toEqual(['2026-12-23', '2026-12-24'])
+})
+
+test('hết thẻ và không có thẻ nào', async () => {
+  await open('flip', [learned('achieve')])
+  expect(screen.getByRole('link', { name: 'Thoát buổi học' }).getAttribute('href')).toBe('/')
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Xong buổi học' }))
+  expect(screen.getByText('Bạn đã ôn 1 thẻ.')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Về trang chính' }).getAttribute('href')).toBe('/')
+  cleanup()
+  await open('flip', [])
+  expect(screen.getByRole('heading', { name: 'Hôm nay không còn thẻ nào' })).toBeTruthy()
+  expect(page().querySelector('a')!.getAttribute('href')).toBe('/decks')
+})
+
+test('nghe bộ mẫu: phát file, bấm lại thì dừng bản cũ và không chen giọng trình duyệt', async () => {
+  const synth = stubVoices('en-US')
+  let abort!: (reason: Error) => void
+  const plays = [new Promise<void>((_, reject) => { abort = reject }), Promise.resolve()]
+  const made = stubAudio(() => plays.shift()!)
+  await open('flip', [learned('achieve')])
+  expect(made).toHaveLength(0) // không tự phát
+  await click('Nghe')
+  await click('Nghe')
+  expect(made.map(a => a.src)).toEqual(['/audio/id-achieve.mp3', '/audio/id-achieve.mp3'])
+  expect(made[0].pause).toHaveBeenCalled()
+  await act(async () => abort(new Error('AbortError')))
+  expect(synth.speak).not.toHaveBeenCalled()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
+test('nghe bộ mẫu: file lỗi thì dùng giọng trình duyệt, không có giọng thì báo', async () => {
+  stubAudio(() => Promise.reject(new Error('NotSupportedError')))
+  const synth = stubVoices('vi-VN', 'en_GB')
+  await open('flip', [learned('achieve')])
+  await click('Nghe')
+  expect(synth.speak.mock.calls[0][0]).toMatchObject({ text: 'achieve', lang: 'en-GB' })
+  vi.stubGlobal('speechSynthesis', undefined)
+  await click('Nghe')
+  expect(screen.getByRole('alert').textContent).toContain('Chưa phát được')
+})
+
+test('nghe bộ riêng: ẩn nút tới khi trình duyệt tải xong giọng tiếng Anh', async () => {
+  const made = stubAudio(() => Promise.resolve())
+  const synth = stubVoices('vi-VN')
+  await open('flip', [learned('dog', { isSample: false })])
+  expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull()
+  synth.voices = [{ lang: 'en-AU' }, { lang: 'en-US' }]
+  act(() => { synth.dispatchEvent(new Event('voiceschanged')) })
+  await click('Nghe')
+  expect(synth.speak.mock.calls[0][0]).toMatchObject({ text: 'dog', lang: 'en-US' })
+  expect(made).toHaveLength(0)
+})
