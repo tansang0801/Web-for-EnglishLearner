@@ -114,3 +114,10 @@
 - Kết quả: 50 file MP3, 759.150 byte (47 CC BY-SA 3.0, 3 phạm vi công cộng); lần chạy hai không tải thêm. Trước khi có âm thanh 1 test fail, 14 pass; sau đó 33/33 pass. `npm test` 13 file, 202 test pass; build không lỗi, không cảnh báo. File của "turn" dài 1,57 giây do khoảng lặng, không phải đọc lặp.
 - Trình duyệt phát hết file "hello" qua nút Nghe, không lỗi; trang nguồn âm thanh hiện đúng.
 - Chưa kiểm: chưa ai nghe các file; `load-samples` chưa chạy với Supabase thật.
+
+## 2026-12-23: Task 9, sửa sau review vòng 1
+
+- Làm: một id thẻ thuộc về một từ mãi mãi (`load-samples` thấy từ trong database khác từ trong file thì không ghi gì; `audio` thấy file MP3 của từ chưa có dòng ghi nguồn thì dừng, không tự xóa file); `credits.json` giữ cả dòng của thẻ đã bỏ; `load-samples` báo rõ bước bị lỗi; thiếu `.env.local` thì hiện câu báo thiếu biến của web; `engines` đổi thành Node `>=24.2.0`; kiểm giấy phép trong `credits.json`.
+- Kiểm tra: `npx vitest run tests/samples.test.ts tests/scripts.test.ts`, `npm run audio`, `npm run load-samples`, `npm test`, `npm run build`.
+- Kết quả: trước khi sửa 8 test fail, 33 pass; sau đó 41/41 pass. `npm run audio` không tải file nào, `public/audio` không đổi. `npm test` 13 file, 210 test pass; build không lỗi, không cảnh báo.
+- Chưa kiểm: `load-samples` chưa chạy với Supabase thật. Bước `audio` không phát hiện được nếu đổi thẻ sang một từ đã có dòng ghi nguồn (ví dụ tráo từ giữa hai thẻ); `load-samples` chỉ bắt được khi thẻ đã có trong database.

@@ -1,11 +1,11 @@
 // Tải phát âm mẫu của bộ mẫu từ Wikimedia Commons. Chạy: npm run audio
-import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readDecks, type Credit } from './samples.ts'
+import { normalizeWord } from '../src/importList.ts'
+import { LICENSE, readDecks, type Credit } from './samples.ts'
 
 const HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org']
-const LICENSE = /^(CC BY(-SA)? \d\.\d( [a-z]{2})?|CC0|Public domain)$/
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' }
 
 type Sleep = (ms: number) => Promise<unknown>
@@ -74,15 +74,32 @@ async function lookUp(words: string[], sleep: Sleep) {
   return found
 }
 
+// Ghi qua file tạm để đứt giữa chừng không để lại file dở.
+function save(file: string, data: string | Buffer) {
+  writeFileSync(`${file}.part`, data)
+  renameSync(`${file}.part`, file)
+}
+
 const isMp3 = (data: Buffer) => data.toString('latin1', 0, 3) === 'ID3' || (data[0] === 0xff && (data[1]! & 0xe0) === 0xe0)
 
 export async function fetchAudio(root: string, sleep: Sleep = ms => new Promise(done => setTimeout(done, ms))) {
   const cards = readDecks(root).flatMap(deck => deck.cards)
-  const found = await lookUp([...new Set(cards.map(card => card.word))], sleep)
   const dir = join(root, 'public/audio')
+  const creditsFile = join(dir, 'credits.json')
+  const old: Credit[] = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, 'utf8')) : []
+  const credited = new Set(old.map(row => normalizeWord(row.word)))
+  const changed = cards.filter(card => existsSync(join(dir, `${card.id}.mp3`)) && !credited.has(normalizeWord(card.word)))
+  if (changed.length) {
+    throw new Error(changed.map(card =>
+      `${card.word}: ${card.id}.mp3 là bản ghi của từ khác. Đổi từ thì cấp id mới cho thẻ.`).join('\n'))
+  }
+  const found = await lookUp([...new Set(cards.map(card => card.word))], sleep)
   mkdirSync(dir, { recursive: true })
+  // Giữ cả dòng của thẻ đã bỏ, vì bản ghi âm của nó vẫn còn được đăng.
+  const credits = new Map(old.map(row => [row.word, row]))
+  for (const { credit } of found.values()) credits.set(credit.word, credit)
   // Ghi nguồn trước khi tải, để không file nào nằm đó mà thiếu ghi công.
-  writeFileSync(join(dir, 'credits.json'), JSON.stringify([...found.values()].map(f => f.credit), null, 2) + '\n')
+  save(creditsFile, JSON.stringify([...credits.values()], null, 2) + '\n')
   let downloaded = 0
   for (const card of cards) {
     const file = join(dir, `${card.id}.mp3`)
@@ -90,8 +107,7 @@ export async function fetchAudio(root: string, sleep: Sleep = ms => new Promise(
     await sleep(500)
     const data = Buffer.from(await (await get(found.get(card.word)!.mp3, sleep)).arrayBuffer())
     if (data.length <= 1024 || !isMp3(data)) throw new Error(`${card.word}: file tải về không phải âm thanh MP3`)
-    writeFileSync(`${file}.part`, data)
-    renameSync(`${file}.part`, file)
+    save(file, data)
     downloaded++
   }
   return { downloaded, skipped: cards.length - downloaded }

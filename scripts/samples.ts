@@ -3,10 +3,12 @@ import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseList } from '../src/importList.ts'
 
+// Một id thẻ thuộc về một từ mãi mãi, vì tiến độ và file MP3 đi theo id: đổi từ thì cấp id mới.
 export type SampleCard = { id: string; word: string; meaning: string; ipa: string; example: string; position: number }
 export type SampleDeck = { id: string; name: string; description: string; cards: SampleCard[] }
 export type Credit = { word: string; author: string; license: string; licenseUrl: string; source: string }
 
+export const LICENSE = /^(CC BY(-SA)? \d\.\d( [a-z]{2})?|CC0|Public domain)$/
 const CREDIT_FIELDS = ['author', 'license', 'licenseUrl', 'source', 'word']
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
@@ -48,6 +50,7 @@ export function checkAudio(root: string, decks: SampleDeck[]) {
     const complete = Object.keys(row).sort().join() === CREDIT_FIELDS.join()
       && Object.values(row).every(v => typeof v === 'string' && v.trim())
       && [row.licenseUrl, row.source].every(url => String(url).startsWith('https://'))
+      && LICENSE.test(String(row.license))
     if (!complete) throw new Error(`credits.json: dòng sai: ${JSON.stringify(row)}`)
   }
   const credited = new Set(credits.map(row => row.word))

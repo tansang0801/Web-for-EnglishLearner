@@ -130,13 +130,44 @@ test.each([
   expect(audioDir(root).filter(f => f !== 'credits.json')).toEqual([])
 })
 
+const setWords = (root: string, ...words: [string, string][]) =>
+  writeFileSync(join(root, 'samples/a.tsv'), `id\tword\tmeaning\tipa\texample\n${words.map(([id, word]) => `${id}\t${word}\tnghĩa\t\t\n`).join('')}`)
+
+test('fetchAudio: đổi từ mà giữ id thì dừng trước khi ghi, khuyên cấp id mới', async () => {
+  const root = fixture()
+  const net = commons({ cat: cc, dog: cc, car: cc })
+  await fetchAudio(root, noWait)
+  const before = [audioDir(root), credits(root), net.requested.length]
+  setWords(root, [ONE, 'car'], [TWO, 'dog'])
+  await expect(fetchAudio(root, noWait)).rejects.toThrow(/car.*id mới/)
+  expect([audioDir(root), credits(root), net.requested.length]).toEqual(before)
+})
+
+test('fetchAudio: đứt giữa lần chạy đầu thì chạy lại được', async () => {
+  const root = fixture()
+  let calls = 0
+  commons({ cat: cc, dog: cc }, () => ++calls === 2 ? new Response('', { status: 500 }) : new Response(MP3))
+  await expect(fetchAudio(root, noWait)).rejects.toThrow('500')
+  expect(await fetchAudio(root, noWait)).toEqual({ downloaded: 1, skipped: 1 })
+})
+
+test('fetchAudio: thẻ bị bỏ khỏi file vẫn còn dòng ghi nguồn, vì bản ghi âm vẫn được đăng', async () => {
+  const root = fixture()
+  commons({ cat: cc, dog: cc })
+  await fetchAudio(root, noWait)
+  const first = credits(root)
+  setWords(root, [TWO, 'dog'])
+  await fetchAudio(root, noWait)
+  expect(credits(root)).toBe(first)
+})
+
 // load-samples
 
 const ENV = { VITE_SUPABASE_URL: 'https://demo.supabase.co', SUPABASE_SECRET_KEY: 'sb_secret_test' }
 type Row = Record<string, unknown> & { id: string }
 
-/** Supabase giả: upsert gộp theo id, đọc thẻ theo bộ, mỗi lần trả tối đa `max` dòng. */
-function supabase(max = 1000) {
+/** Supabase giả: upsert gộp theo id, đọc thẻ theo bộ hoặc theo id, mỗi lần trả tối đa `max` dòng. */
+function supabase(max = 1000, fails: (method: string, url: URL) => boolean = () => false) {
   const tables: Record<string, Map<string, Row>> = { decks: new Map(), cards: new Map() }
   const posts: { table: string; rows: Row[] }[] = []
   const methods = new Set<string>()
@@ -145,6 +176,7 @@ function supabase(max = 1000) {
     const table = url.pathname.split('/').at(-1)!
     methods.add(init.method ?? 'GET')
     expect(new Headers(init.headers).get('apikey')).toBe(ENV.SUPABASE_SECRET_KEY)
+    if (fails(init.method ?? 'GET', url)) return Response.json({ message: 'permission denied' }, { status: 403 })
     if (init.method === 'POST') {
       expect(new Headers(init.headers).get('prefer')).toContain('resolution=merge-duplicates')
       const rows: Row[] = JSON.parse(String(init.body))
@@ -152,11 +184,13 @@ function supabase(max = 1000) {
       for (const row of rows) tables[table]!.set(row.id, { ...tables[table]!.get(row.id), ...row })
       return new Response(null, { status: 201 })
     }
-    const deck = url.searchParams.get('deck_id')!.replace('eq.', '')
+    const deck = url.searchParams.get('deck_id')?.replace('eq.', '')
+    const ids = url.searchParams.get('id')?.replace(/^in\.\(|\)$/g, '').split(',')
     const from = Number(url.searchParams.get('offset') ?? 0)
-    const rows = [...tables.cards!.values()].filter(r => r.deck_id === deck).sort((a, b) => a.id.localeCompare(b.id))
+    const rows = [...tables.cards!.values()].filter(r => ids ? ids.includes(r.id) : r.deck_id === deck)
+      .sort((a, b) => a.id.localeCompare(b.id))
     const columns = url.searchParams.get('select')!.split(',')
-    return Response.json(rows.slice(from, from + Math.min(max, Number(url.searchParams.get('limit'))))
+    return Response.json(rows.slice(from, from + Math.min(max, Number(url.searchParams.get('limit') ?? max)))
       .map(row => Object.fromEntries(columns.map(column => [column, row[column]]))))
   })
   return { tables, posts, methods }
@@ -207,10 +241,29 @@ test('loadSamples: file mẫu chưa đủ âm thanh thì không gửi gì', asyn
   expect(db.methods.size).toBe(0)
 })
 
-test('loadSamples: lỗi từ máy chủ được báo ra', async () => {
+test('loadSamples: đổi từ dưới cùng id thì không ghi gì, nêu cả hai từ; sửa hoa thường thì vẫn nạp', async () => {
   const root = await ready()
-  vi.stubGlobal('fetch', async () => Response.json({ message: 'permission denied' }, { status: 403 }))
-  await expect(loadSamples(root, ENV)).rejects.toThrow('permission denied')
+  const db = supabase()
+  db.tables.cards!.set(ONE, { id: ONE, deck_id: DECK, word: 'car' })
+  await expect(loadSamples(root, ENV)).rejects.toThrow(/"car".*"cat".*id mới/)
+  expect(db.posts).toEqual([])
+  db.tables.cards!.set(ONE, { id: ONE, deck_id: DECK, word: ' Cat' })
+  await loadSamples(root, ENV)
+  expect(db.tables.cards!.get(ONE)!.word).toBe('cat')
+})
+
+test.each([
+  ['đọc thẻ đã có', (method: string, url: URL) => method === 'GET' && url.searchParams.has('id'), /chưa ghi gì/, []],
+  ['nạp bộ từ', (method: string, url: URL) => method === 'POST' && url.pathname.endsWith('/decks'), /^Nạp bộ từ bị lỗi/, []],
+  ['nạp thẻ', (method: string, url: URL) => method === 'POST' && url.pathname.endsWith('/cards'), /^Nạp thẻ bị lỗi/, ['decks']],
+  ['liệt kê thẻ thừa', (method: string, url: URL) => method === 'GET' && url.searchParams.has('deck_id'), /^Đã nạp xong.*thẻ thừa/, ['decks', 'cards']],
+])('loadSamples: lỗi ở bước %s thì nói rõ bước đó', async (_, fails, message, written) => {
+  const root = await ready()
+  const db = supabase(1000, fails)
+  const failure = await loadSamples(root, ENV).then(() => '', (e: Error) => e.message)
+  expect(failure).toMatch(message)
+  expect(failure).toContain('permission denied')
+  expect(db.posts.map(p => p.table)).toEqual(written)
 })
 
 test('dữ liệu gửi đi cho bộ mẫu thật vào được database bằng quyền service_role, hai lần vẫn 50 thẻ', async () => {

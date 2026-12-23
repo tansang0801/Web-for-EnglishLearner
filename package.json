@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.2.0"
   },
   "scripts": {
     "dev": "vite",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "audio": "node scripts/fetch-audio.ts",
-    "load-samples": "node --env-file=.env.local scripts/load-samples.ts"
+    "load-samples": "node --env-file-if-exists=.env.local scripts/load-samples.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

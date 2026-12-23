@@ -70,6 +70,7 @@ test.each([
   ['thiếu dòng ghi nguồn', { credits: [credit('cat')] }, /dog.*ghi nguồn/],
   ['dòng ghi nguồn thiếu trường', { credits: [credit('cat'), { ...credit('dog'), author: '' }] }, /credits\.json/],
   ['dòng ghi nguồn thừa trường', { credits: [credit('cat'), { ...credit('dog'), note: 'x' }] }, /credits\.json/],
+  ['giấy phép không được nhận', { credits: [credit('cat'), { ...credit('dog'), license: 'CC BY-NC 3.0' }] }, /credits\.json/],
   ['địa chỉ giấy phép không phải https', { credits: [credit('cat'), { ...credit('dog'), licenseUrl: 'http://x.org' }] }, /credits\.json/],
 ])('báo lỗi: %s', (_, options, message) => {
   const root = fixture([cat, dog], options)
