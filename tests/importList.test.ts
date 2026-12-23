@@ -30,6 +30,23 @@ test('parseList gỡ ô Excel có xuống dòng trong ngoặc kép', () => {
   expect(parseList('a\t"say ""hi"""', []).cards[0].meaning).toBe('"say ""hi"""')
 })
 
+test('parseList không gộp nhầm dòng khi ngoặc kép không phải một ô', () => {
+  const words = (t: string) => parseList(t, []).cards.map(c => c.word)
+  expect(words('cat\tcon mèo\t"\ndog\tcon chó\t"')).toEqual(['cat', 'dog'])
+  const r = parseList('a\t"big\nruler\tthước 12"', [])
+  expect(r.cards).toEqual([
+    { word: 'a', meaning: '"big', ipa: '', example: '' },
+    { word: 'ruler', meaning: 'thước 12"', ipa: '', example: '' },
+  ])
+  expect(words('a\t"x\nb\ty"')).toEqual(['a', 'b'])
+  expect(words('"a | b\nc | d"')).toEqual(['"a', 'c'])
+})
+
+test('parseList gỡ ô nhiều dòng ở cột đầu và cột cuối', () => {
+  expect(parseList('give\t"cho\ntặng"', []).cards).toEqual([{ word: 'give', meaning: 'cho tặng', ipa: '', example: '' }])
+  expect(parseList('"give\nup"\tbỏ cuộc', []).cards).toEqual([{ word: 'give up', meaning: 'bỏ cuộc', ipa: '', example: '' }])
+})
+
 test('parseList giữ đúng số dòng sau ô nhiều dòng', () => {
   const r = parseList('give\t"cho\ntặng"\nbad\ncat\tcon mèo\nbad2', [])
   expect(r.cards.map(c => c.word)).toEqual(['give', 'cat'])

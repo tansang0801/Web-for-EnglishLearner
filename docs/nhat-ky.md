@@ -38,3 +38,9 @@
 - Kết quả: 26/26 test của Task 4 pass; `npm test` 6 file, 46 test pass; build không lỗi, không cảnh báo. Cả 25 cách làm hỏng đều bị test phát hiện. Trên PostgreSQL 18: 8 kết nối cùng lưu một lượt ôn thì đúng 1 được lưu; hai lệnh cùng thêm 2.000 thẻ thì lệnh sau bị chặn `limit_cards`.
 - Dung lượng (PGlite, 10.000 dòng `card_progress`, `fsrs` từ `review()` sau 1 đến 6 lượt ôn, JSON trung bình 263 ký tự): **521 byte mỗi dòng** khi vừa thêm (bảng 432, index 85). Sau 5 lần sửa toàn bộ bảng, `vacuum` sau mỗi lần: 981 byte.
 - Chưa kiểm: chưa chạy trên dự án Supabase thật.
+
+## 2026-12-23: Task 2, sửa gộp nhầm dòng khi dán từ Excel
+
+- Làm: `parseList` chỉ gỡ ngoặc kép khi là một ô thật (nội dung không chứa tab, sát tab, có xuống dòng bên trong); thêm test cho các ca không được gộp và ô nhiều dòng ở cột đầu/cuối.
+- Kiểm tra: `npm test`, `npm run build`.
+- Kết quả: trước khi sửa 1 test fail (cat/dog bị gộp); sau khi sửa tất cả pass, build không lỗi.

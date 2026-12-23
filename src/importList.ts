@@ -22,8 +22,9 @@ export function parseList(text: string, existingWords: string[]) {
   const seen = new Set(existingWords.map(normalizeWord))
   // Excel copy ô có xuống dòng thành "…" nhiều dòng: gộp về một dòng, nhớ số dòng đã gộp để báo lỗi đúng chỗ.
   const merged: { at: number; removed: number }[] = []
-  const flat = text.replace(/^\uFEFF/, '').replace(/(^|\t)"((?:[^"]|"")*)"(?=\t|\r?$)/gm, (m, lead, inner, offset, all) => {
-    if (!inner.includes('\n')) return m
+  const flat = text.replace(/^\uFEFF/, '').replace(/(^|\t)"((?:[^"\t]|"")*)"(?=\t|\r?$)/gm, (m, lead, inner, offset, all) => {
+    // Chỉ gỡ khi là một ô thật: sát tab và có xuống dòng bên trong.
+    if (!inner.includes('\n') || (lead !== '\t' && all[offset + m.length] !== '\t')) return m
     const lines = inner.split(/\r?\n/)
     merged.push({ at: all.slice(0, offset).split('\n').length - 1 - merged.reduce((n, x) => n + x.removed, 0), removed: lines.length - 1 })
     return lead + lines.join(' ').replace(/""/g, '"')
