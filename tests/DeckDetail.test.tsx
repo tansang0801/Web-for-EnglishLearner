@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { DeckDetail } from '../src/screens/DeckDetail.tsx'
@@ -9,7 +9,7 @@ import * as store from '../src/store.ts'
 vi.mock('../src/store.ts', { spy: true })
 
 const deck: store.Deck = { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true }
-const card = (word: string, i = 0): store.Card => ({ id: `c${i}`, word, meaning: 'nghĩa', ipa: '', example: '' })
+const card = (word: string, i = 0): store.Card => ({ id: `c${i}`, word, meaning: 'nghĩa', ipa: '', example: '', position: i })
 
 // Mỗi lần tải trả mảng mới, như getDeck thật.
 const serve = (cards: store.Card[], over: Partial<store.Deck> = {}) =>
@@ -33,6 +33,15 @@ const click = (name: string | RegExp) => act(async () => { fireEvent.click(butto
 const field = (label: string) => screen.getByLabelText(label) as HTMLInputElement
 const type = (label: string, value: string) => fireEvent.change(field(label), { target: { value } })
 const PASTE = 'Danh sách từ'
+const statuses = () => screen.getAllByRole('status').map(s => s.textContent)
+const DOG = 'dog | con chó'
+
+// Lời gọi chờ tới khi test cho trả lời.
+function held<T>() {
+  let done!: (value: T) => void
+  const promise = new Promise<T>(resolve => { done = resolve })
+  return { promise, done }
+}
 
 beforeEach(() => {
   vi.mocked(store.addCards).mockResolvedValue()
@@ -48,6 +57,7 @@ afterEach(() => {
   cleanup()
   vi.resetAllMocks()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 test('dán danh sách: xem trước, chỉ lưu khi bấm Lưu', async () => {
@@ -61,7 +71,7 @@ test('dán danh sách: xem trước, chỉ lưu khi bấm Lưu', async () => {
   expect(store.addCards).not.toHaveBeenCalled()
   await click('Lưu')
   expect(store.addCards).toHaveBeenCalledExactlyOnceWith('d1', [{ word: 'dog', meaning: 'con chó', ipa: '', example: '' }], 1)
-  expect(screen.getByRole('status').textContent).toBe('Đã thêm 1 thẻ.')
+  expect(statuses()).toContain('Đã thêm 1 thẻ.')
   expect(field(PASTE).value).toContain('bird') // còn dòng lỗi thì giữ đoạn đã dán để sửa
 })
 
@@ -112,12 +122,13 @@ test('thêm một thẻ: kiểm tra bằng cardError, từ trùng vẫn lưu', a
   type('Từ', 'cat')
   await click('Thêm thẻ')
   expect(screen.getByRole('alert').textContent).toBe('Thiếu nghĩa')
+  expect(screen.queryByText(/đã có trong bộ/)).toBeNull() // chưa lưu gì thì không nhắc
   expect(store.addCards).not.toHaveBeenCalled()
   type('Nghĩa', 'con mèo')
   await click('Thêm thẻ')
   expect(store.addCards).toHaveBeenCalledExactlyOnceWith('d1', [{ word: 'cat', meaning: 'con mèo', ipa: '', example: '' }], 1)
   expect(field('Từ').value).toBe('')
-  expect(screen.getByRole('status').textContent).toBe('Đã thêm “cat”.')
+  expect(statuses()).toContain('Đã thêm “cat”.')
 })
 
 test('thêm một thẻ bị mất câu trả lời: nhắc là từ đã có trong bộ', async () => {
@@ -132,7 +143,7 @@ test('thêm một thẻ bị mất câu trả lời: nhắc là từ đã có tr
   type('Nghĩa', 'con mèo')
   await click('Thêm thẻ')
   expect(field('Từ').value).toBe('Cat')
-  expect(screen.getByRole('status').textContent).toContain('đã có trong bộ')
+  expect(screen.getByText(/đã có trong bộ/).getAttribute('role')).toBe('status')
 })
 
 test('sửa thẻ rồi lưu', async () => {
@@ -144,6 +155,7 @@ test('sửa thẻ rồi lưu', async () => {
   await click('Lưu thẻ')
   expect(store.updateCard).toHaveBeenCalledExactlyOnceWith('c0', { word: 'cat', meaning: 'mèo', ipa: '', example: '' })
   expect(document.activeElement).toBe(button('Sửa thẻ cat'))
+  expect(statuses()).toContain('Đã sửa thẻ “cat”.')
 })
 
 test('xóa thẻ: phải xác nhận', async () => {
@@ -156,6 +168,18 @@ test('xóa thẻ: phải xác nhận', async () => {
   confirm.mockReturnValue(true)
   await click('Xóa thẻ cat')
   expect(store.deleteCard).toHaveBeenCalledExactlyOnceWith('c0')
+  expect(statuses()).toContain('Đã xóa thẻ “cat”.')
+  expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Thẻ' }))
+})
+
+test('xóa thẻ lỗi: không báo là đã xóa', async () => {
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  vi.mocked(store.deleteCard).mockRejectedValue(new store.StoreError('Chưa kết nối được.'))
+  serve([card('cat')])
+  await open()
+  await click('Xóa thẻ cat')
+  expect(screen.getByRole('alert').textContent).toBe('Chưa kết nối được.')
+  expect(screen.queryByText(/Đã xóa/)).toBeNull()
 })
 
 test('bộ mẫu: chỉ xem, học hoặc ngừng học', async () => {
@@ -231,7 +255,7 @@ test('tạo bộ: cần tên, bấm hai lần chỉ tạo một, xong thì mở 
 
 test('tạo bộ được nhưng chưa chọn học được: báo, tải lại danh sách, xóa ô để không tạo lần hai', async () => {
   vi.mocked(store.createDeck).mockRejectedValue(
-    new store.StoreError('Đã tạo bộ từ nhưng chưa chọn học được.', { cause: new store.StoreError('Chưa kết nối được.') }))
+    new store.StoreError('Đã tạo bộ từ nhưng chưa chọn học được.', { code: 'not_enrolled' }))
   await open('/decks')
   type('Tên bộ từ', 'Bộ mới')
   await click('Tạo')
@@ -247,4 +271,100 @@ test('tạo bộ lỗi: giữ tên đã gõ', async () => {
   await click('Tạo')
   expect(screen.getByRole('alert').textContent).toBe('Chưa kết nối được.')
   expect(field('Tên bộ từ').value).toBe('Bộ mới')
+})
+
+test('thẻ mới nối sau vị trí lớn nhất, không theo số thẻ', async () => {
+  serve([card('a', 1), card('b', 2)])
+  await open()
+  type(PASTE, DOG)
+  await click('Lưu')
+  expect(vi.mocked(store.addCards).mock.lastCall![2]).toBe(3)
+  type('Từ', 'fish')
+  type('Nghĩa', 'con cá')
+  await click('Thêm thẻ')
+  expect(vi.mocked(store.addCards).mock.lastCall![2]).toBe(3)
+})
+
+const preview = () => within(screen.getByRole('list', { name: 'Xem trước' })).getAllByRole('listitem')
+  .map(li => [...li.querySelectorAll('p')].map(p => p.textContent))
+
+test('xem trước ghi rõ từng cột, để thấy câu ví dụ lọt vào phiên âm', async () => {
+  serve([])
+  await open()
+  type(PASTE, 'achieve | đạt được | She achieved her goal.')
+  expect(preview()).toEqual([['Từ: achieve', 'Nghĩa: đạt được', 'Phiên âm: She achieved her goal.']])
+})
+
+test('xem trước: chỉ hiện 20 thẻ và 20 dòng lỗi đầu', async () => {
+  serve([])
+  await open()
+  const lines = (n: number, line: (i: number) => string) => Array.from({ length: n }, (_, i) => line(i)).join('\n')
+  type(PASTE, lines(23, i => `w${i} | nghĩa`) + '\n' + lines(25, i => `bad${i}`))
+  expect(screen.getByText('23 thẻ sẽ được thêm')).toBeTruthy()
+  expect(preview()).toHaveLength(20)
+  expect(screen.getByText('và 3 thẻ nữa')).toBeTruthy()
+  expect(screen.getAllByText(/^Dòng \d+: /)).toHaveLength(20)
+  expect(screen.getByText('và 5 dòng nữa')).toBeTruthy()
+})
+
+test('xem trước chưa kịp theo chữ đang gõ thì chưa cho lưu', async () => {
+  serve([])
+  await open()
+  type(PASTE, DOG)
+  expect(button('Lưu').disabled).toBe(false)
+  // Ngoài act, để thấy lần vẽ gấp trước khi React đọc lại danh sách.
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', false)
+  Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(field(PASTE), DOG + '\ncat | mèo')
+  field(PASTE).dispatchEvent(new Event('input', { bubbles: true }))
+  expect(screen.getByText('1 thẻ sẽ được thêm')).toBeTruthy()
+  expect(button('Lưu').disabled).toBe(true)
+  await waitFor(() => expect(screen.getByText('2 thẻ sẽ được thêm')).toBeTruthy())
+  expect(button('Lưu').disabled).toBe(false)
+})
+
+test.each([['Lưu', 'Thêm thẻ'], ['Thêm thẻ', 'Lưu']])('đang lưu bằng "%s" thì "%s" chờ', async (first, other) => {
+  const save = held<void>()
+  vi.mocked(store.addCards).mockReturnValue(save.promise)
+  serve([])
+  await open()
+  type(PASTE, DOG)
+  type('Từ', 'fish')
+  type('Nghĩa', 'con cá')
+  await click(first)
+  expect(button(other).disabled).toBe(true)
+  await act(async () => save.done())
+})
+
+test('lần tải khác xong trong lúc đang lưu thẻ: vẫn chờ danh sách sau khi lưu', async () => {
+  const save = held<void>()
+  vi.mocked(store.addCards).mockReturnValue(save.promise)
+  serve([])
+  await open()
+  type('Từ', 'fish')
+  type('Nghĩa', 'con cá')
+  type(PASTE, DOG)
+  await click('Lưu')
+  await click('Ngừng học') // tải lại xong khi addCards còn chạy
+  const list = held<Awaited<ReturnType<typeof store.getDeck>>>()
+  vi.mocked(store.getDeck).mockReturnValue(list.promise)
+  await act(async () => save.done())
+  expect(button('Thêm thẻ').disabled).toBe(true)
+  await act(async () => list.done({ deck, cards: [card('dog')] }))
+  expect(button('Thêm thẻ').disabled).toBe(false)
+})
+
+test('lần tải khác xong trong lúc đang tạo bộ: lỗi thì vẫn chờ danh sách mới', async () => {
+  let fail = (_: unknown) => {}
+  vi.mocked(store.createDeck).mockReturnValue(new Promise((_, reject) => { fail = reject }))
+  vi.mocked(store.listDecks).mockImplementation(async () => [{ ...deck }])
+  await open('/decks')
+  type('Tên bộ từ', 'Bộ mới')
+  await click('Tạo')
+  await click('Ngừng học')
+  const list = held<store.Deck[]>()
+  vi.mocked(store.listDecks).mockReturnValue(list.promise)
+  await act(async () => fail(new store.StoreError('Chưa kết nối được.')))
+  expect(button('Tạo').disabled).toBe(true)
+  await act(async () => list.done([]))
+  expect(button('Tạo').disabled).toBe(false)
 })

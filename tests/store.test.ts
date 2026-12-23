@@ -44,7 +44,7 @@ const after = { reviews: 3, dueAt: new Date('2026-12-24T01:00:00Z'), strengthDay
 const card = { word: 'cat', meaning: 'con mèo', ipa: '', example: '' }
 
 test('getDeck: tải đủ 1.500 thẻ dù máy chủ chỉ trả 1.000 dòng mỗi lần', async () => {
-  const rows = Array.from({ length: 1500 }, (_, i) => ({ id: `c${i}`, ...card }))
+  const rows = Array.from({ length: 1500 }, (_, i) => ({ id: `c${i}`, ...card, position: i }))
   serve(({ path, params }) => {
     if (path.endsWith('/decks')) return json([deckRow])
     const from = Number(params.get('offset'))
@@ -53,6 +53,7 @@ test('getDeck: tải đủ 1.500 thẻ dù máy chủ chỉ trả 1.000 dòng m�
   const result = await store.getDeck('d1')
   expect(result?.deck).toEqual({ id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true })
   expect(new Set(result?.cards.map(c => c.id)).size).toBe(1500)
+  expect(calls.at(-1)!.params.get('select')!.split(',')).toContain('position')
 })
 
 test('getDeck: không có bộ từ hoặc mã trong URL không hợp lệ thì trả null', async () => {
@@ -134,7 +135,8 @@ test('sửa hoặc xóa mà không trúng dòng nào thì báo lỗi, không bá
 
 test('createDeck: tạo được mà chọn học lỗi thì nói rõ là bộ đã có', async () => {
   serve(({ path }) => path.endsWith('/decks') ? json({ id: 'd9' }, 201) : json({ code: 'XX000', message: 'x' }, 500))
-  await expect(store.createDeck('Bộ', '')).rejects.toThrow('Đã tạo bộ từ nhưng chưa chọn học được')
+  await expect(store.createDeck('Bộ', '')).rejects.toMatchObject(
+    { code: 'not_enrolled', message: expect.stringContaining('Đã tạo bộ từ nhưng chưa chọn học được') })
   serve(({ path }) => path.endsWith('/decks') ? json({ id: 'd9' }, 201) : json(null, 201))
   expect(await store.createDeck('Bộ', '')).toBe('d9')
   expect(calls.at(-1)).toMatchObject({ path: '/rest/v1/enrollments', body: { deck_id: 'd9' } })

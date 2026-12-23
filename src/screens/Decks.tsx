@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { createDeck, type Deck, listDecks, setEnrolled, StoreError } from '../store.ts'
-import { Alert, useAction, useLoad } from '../useLoad.tsx'
+import { Alert, useAction, useListLock, useLoad } from '../useLoad.tsx'
 
 export function Decks() {
   const { data, view, reloadError, reload } = useLoad(listDecks, [])
@@ -59,7 +59,7 @@ export function EnrollButton({ deck, reload, describedBy }: { deck: Deck; reload
 
 function NewDeck({ decks, reload }: { decks: Deck[]; reload(): void }) {
   const navigate = useNavigate()
-  const [savedOn, setSavedOn] = useState<Deck[]>() // lỗi thì chờ danh sách mới rồi mới cho tạo tiếp
+  const { locked, lock } = useListLock(decks) // lỗi thì chờ danh sách mới rồi mới cho tạo tiếp
   const [created, setCreated] = useState<string>()
   const [form, setForm] = useState(0)
 
@@ -68,10 +68,10 @@ function NewDeck({ decks, reload }: { decks: Deck[]; reload(): void }) {
     try {
       navigate(`/decks/${await createDeck(name, description)}`)
     } catch (e) {
-      setSavedOn(decks)
+      lock()
       reload()
-      // createDeck gói lỗi chọn học trong một StoreError khác: bộ từ đã có, xóa ô để không tạo bộ thứ hai.
-      if (!(e instanceof StoreError && e.cause instanceof StoreError)) throw e
+      // Bộ từ đã có, chỉ chưa chọn học được: xóa ô để không tạo bộ thứ hai.
+      if (!(e instanceof StoreError && e.code === 'not_enrolled')) throw e
       setCreated(e.message)
       setForm(n => n + 1)
     }
@@ -81,7 +81,7 @@ function NewDeck({ decks, reload }: { decks: Deck[]; reload(): void }) {
     <details>
       <summary className="button">Tạo bộ từ</summary>
       <Alert error={created} />
-      <DeckForm key={form} submit="Tạo" blocked={savedOn === decks} save={save} />
+      <DeckForm key={form} submit="Tạo" blocked={locked} save={save} />
     </details>
   )
 }

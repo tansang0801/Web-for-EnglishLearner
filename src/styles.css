@@ -147,9 +147,22 @@ nav a[aria-current] { font-weight: 600; text-decoration: underline; text-decorat
 .field { display: block; margin-bottom: 0.75rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
 details { margin-bottom: 1rem; }
-summary.button { margin-bottom: 0.75rem; }
+summary.button { margin-bottom: 0.75rem; list-style: none; }
+summary.button::-webkit-details-marker { display: none; }
+/* Mũi tên đóng/mở vẽ bằng viền: theo màu chữ ở cả sáng lẫn tối, và không có chữ để bị đọc lên. */
+summary.button::after {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  margin: -0.25em 0 0 0.75em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] > summary.button::after { margin-top: 0.25em; transform: rotate(-135deg); }
 
 .message { margin: 0 0 1rem; color: var(--muted); }
+.message:empty { margin: 0; } /* dòng role="status" chờ sẵn để trình đọc màn hình nghe được */
 .message.error {
   padding: 0.75rem 1rem;
   border: 1px solid var(--red);

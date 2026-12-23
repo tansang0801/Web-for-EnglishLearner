@@ -5,13 +5,13 @@ import type { SessionCard } from './session.ts'
 
 export type Learner = { id: string; email: string }
 export type Deck = { id: string; name: string; description: string; isSample: boolean; enrolled: boolean }
-export type Card = NewCard & { id: string }
+export type Card = NewCard & { id: string; position: number }
 export type HomeSummary = {
   streak: number; levels: number[]; due: number; fresh: number
   decks: { id: string; name: string; isSample: boolean; waiting: number }[]
 }
 
-type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'unknown'
+type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'not_enrolled' | 'unknown'
 
 export class StoreError extends Error {
   code: ErrorCode
@@ -180,7 +180,7 @@ export async function getDeck(id: string): Promise<{ deck: Deck; cards: Card[] }
   if (!data) return null
   const cards: Card[] = []
   for (let page: Card[]; ; ) {
-    page = (await run(db.from('cards').select('id, word, meaning, ipa, example').eq('deck_id', id)
+    page = (await run(db.from('cards').select('id, word, meaning, ipa, example, position').eq('deck_id', id)
       .order('position').order('id').range(cards.length, cards.length + PAGE - 1)))!
     cards.push(...page)
     if (page.length < PAGE) return { deck: toDeck(data), cards }
@@ -192,7 +192,7 @@ export async function createDeck(name: string, description: string): Promise<str
   try {
     await setEnrolled(id, true)
   } catch (cause) {
-    throw new StoreError('Đã tạo bộ từ nhưng chưa chọn học được. Mở bộ từ trong danh sách để chọn học.', { cause })
+    throw new StoreError('Đã tạo bộ từ nhưng chưa chọn học được. Mở bộ từ trong danh sách để chọn học.', { code: 'not_enrolled', cause })
   }
   return id
 }

@@ -1,15 +1,20 @@
-import { type FormEvent, useMemo, useState } from 'react'
+import { type FormEvent, useDeferredValue, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { cardError, LIMITS, type NewCard, normalizeWord, parseList } from '../importList.ts'
+import { cardError, type NewCard, normalizeWord, parseList } from '../importList.ts'
 import {
   addCards, type Card, countProgress, type Deck, deleteCard, deleteDeck, getDeck, updateCard, updateDeck,
 } from '../store.ts'
-import { Alert, useAction, useLoad } from '../useLoad.tsx'
+import { Alert, useAction, useListLock, useLoad } from '../useLoad.tsx'
 import { DeckForm, EnrollButton } from './Decks.tsx'
+
+const FIELDS = [['word', 'Từ', 'en'], ['meaning', 'Nghĩa'], ['ipa', 'Phiên âm'], ['example', 'Câu ví dụ', 'en']] as const
+const PREVIEW = 20 // số thẻ và số dòng lỗi hiện trong phần xem trước
 
 export function DeckDetail() {
   const { id = '' } = useParams()
   const { data, view, reloadError, reload } = useLoad(() => getDeck(id), [id])
+  const [done, setDone] = useState('') // kết quả sửa, xóa thẻ: giữ ở đây vì dòng thẻ có thể biến mất
+  const heading = useRef<HTMLHeadingElement>(null)
   if (view) return view
   if (!data) {
     return (
@@ -34,10 +39,14 @@ export function DeckDetail() {
           <AddCards deckId={deck.id} cards={cards} reload={reload} />
         </>
       )}
-      <h2>Thẻ</h2>
+      <h2 ref={heading} tabIndex={-1}>Thẻ</h2>
+      <p className="message" role="status">{done}</p>
       {!cards.length && <p className="muted">Chưa có thẻ nào.</p>}
       <ul className="list">
-        {cards.map(card => <CardItem key={card.id} card={card} editable={!deck.isSample} reload={reload} />)}
+        {cards.map(card => (
+          <CardItem key={card.id} card={card} editable={!deck.isSample} reload={reload} onDone={setDone}
+            onDeleted={() => heading.current?.focus()} />
+        ))}
       </ul>
     </>
   )
@@ -88,15 +97,17 @@ type Save = (cards: NewCard[]) => Promise<void>
 function AddCards({ deckId, cards, reload }: { deckId: string; cards: Card[]; reload(): void }) {
   const words = useMemo(() => cards.map(c => c.word), [cards])
   // Chờ danh sách mới sau mỗi lần lưu, kể cả lỗi (có thể đã lưu mà mất câu trả lời): tránh thêm trùng, sai thứ tự.
-  const [savedOn, setSavedOn] = useState<Card[]>()
-  const blocked = savedOn === cards
+  const { locked, lock } = useListLock(cards)
+  const [saving, setSaving] = useState(false) // chung cho hai ô: lưu cùng lúc thì hai thẻ trùng vị trí
+  const blocked = saving || locked
 
   const save: Save = async added => {
+    setSaving(true)
     try {
-      // shortcut: xóa thẻ rồi thêm thì thẻ mới có thể xen vào thẻ cũ; cần vị trí lớn nhất từ getDeck để sửa.
-      await addCards(deckId, added, cards.length)
+      await addCards(deckId, added, (cards.at(-1)?.position ?? -1) + 1)
     } finally {
-      setSavedOn(cards)
+      setSaving(false)
+      lock()
       reload()
     }
   }
@@ -135,30 +146,27 @@ function CardForm({ card, submit, blocked, known, autoFocus, save, cancel }: {
 }) {
   const [value, setValue] = useState<NewCard>(
     { word: card?.word ?? '', meaning: card?.meaning ?? '', ipa: card?.ipa ?? '', example: card?.example ?? '' })
+  const [invalid, setInvalid] = useState<string>() // lỗi nhập, tách khỏi lỗi lưu
   const { busy, error, setError, run } = useAction()
 
   function onSubmit(event: FormEvent) {
     event.preventDefault()
-    const reason = cardError(value)
-    if (reason) return setError(reason)
+    const reason = cardError(value) ?? undefined
+    setInvalid(reason)
+    if (reason) return setError(undefined)
     run(() => save(value))
   }
 
-  const input = (name: keyof typeof LIMITS, label: string, lang?: string) => (
-    <label className="field">
-      {label}
-      <input className="input" lang={lang} autoFocus={autoFocus && name === 'word'} autoCapitalize={name === 'word' ? 'none' : undefined}
-        value={value[name]} onChange={e => setValue({ ...value, [name]: e.target.value })} />
-    </label>
-  )
-
   return (
     <form onSubmit={onSubmit}>
-      {input('word', 'Từ', 'en')}
-      {input('meaning', 'Nghĩa')}
-      {input('ipa', 'Phiên âm')}
-      {input('example', 'Câu ví dụ', 'en')}
-      <Alert error={error} />
+      {FIELDS.map(([name, label, lang]) => (
+        <label className="field" key={name}>
+          {label}
+          <input className="input" lang={lang} autoFocus={autoFocus && name === 'word'} autoCapitalize={name === 'word' ? 'none' : undefined}
+            value={value[name]} onChange={e => setValue({ ...value, [name]: e.target.value })} />
+        </label>
+      ))}
+      <Alert error={invalid ?? error} />
       {error && known?.has(normalizeWord(value.word)) && (
         <p className="message" role="status">Từ này đã có trong bộ. Kiểm tra danh sách trước khi lưu lại.</p>
       )}
@@ -175,7 +183,8 @@ function PasteList({ words, blocked, save }: { words: string[]; blocked: boolean
   const [text, setText] = useState('')
   const [added, setAdded] = useState<number>()
   const { busy, error, run } = useAction()
-  const { cards, duplicates, errors } = useMemo(() => parseList(text, words), [text, words])
+  const shown = useDeferredValue(text) // đọc danh sách dài không làm ô gõ bị giật
+  const { cards, duplicates, errors } = useMemo(() => parseList(shown, words), [shown, words])
 
   function onSubmit(event: FormEvent) {
     event.preventDefault()
@@ -199,34 +208,50 @@ function PasteList({ words, blocked, save }: { words: string[]; blocked: boolean
           <textarea className="input" rows={8} aria-describedby="paste-help" readOnly={busy}
             value={text} onChange={e => { setText(e.target.value); setAdded(undefined) }} />
         </label>
-        {text.trim() && (
+        {shown.trim() && (
           <>
             <p>{`${cards.length.toLocaleString('vi-VN')} thẻ sẽ được thêm`}</p>
+            {cards.length > 0 && (
+              <ul className="list" aria-label="Xem trước">
+                {cards.slice(0, PREVIEW).map((card, i) => (
+                  <li key={i}>
+                    {FIELDS.map(([name, label, lang]) => card[name] && <p key={name}>{label}: <span lang={lang}>{card[name]}</span></p>)}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {cards.length > PREVIEW && <p className="muted">{`và ${(cards.length - PREVIEW).toLocaleString('vi-VN')} thẻ nữa`}</p>}
             {duplicates.length > 0 && <p className="muted">{`Bỏ qua ${duplicates.length.toLocaleString('vi-VN')} từ đã có`}</p>}
             {errors.length > 0 && (
               <ul className="message error">
-                {errors.map(e => <li key={e.line}>{`Dòng ${e.line}: ${e.reason}`}</li>)}
+                {errors.slice(0, PREVIEW).map(e => <li key={e.line}>{`Dòng ${e.line}: ${e.reason}`}</li>)}
+                {errors.length > PREVIEW && <li>{`và ${(errors.length - PREVIEW).toLocaleString('vi-VN')} dòng nữa`}</li>}
               </ul>
             )}
           </>
         )}
         <Alert error={error} />
-        <button className="button primary" disabled={busy || blocked || !cards.length}>Lưu</button>
+        <button className="button primary" disabled={busy || blocked || shown !== text || !cards.length}>Lưu</button>
       </form>
       {added !== undefined && <p className="message" role="status">{`Đã thêm ${added.toLocaleString('vi-VN')} thẻ.`}</p>}
     </details>
   )
 }
 
-function CardItem({ card, editable, reload }: { card: Card; editable: boolean; reload(): void }) {
+function CardItem({ card, editable, reload, onDone, onDeleted }: {
+  card: Card; editable: boolean; reload(): void; onDone(message: string): void; onDeleted(): void
+}) {
   const [editing, setEditing] = useState<boolean>() // undefined: chưa mở lần nào, nên không giành tiêu điểm
   const { busy, error, run } = useAction()
 
   const remove = () => {
     if (!window.confirm(`Xóa thẻ “${card.word}”? 1 thẻ sẽ mất, cùng tiến độ của thẻ đó nếu bạn đã học.`)) return
+    onDone('')
     run(async () => {
       try {
         await deleteCard(card.id)
+        onDone(`Đã xóa thẻ “${card.word}”.`)
+        onDeleted()
       } finally {
         reload()
       }
@@ -237,7 +262,9 @@ function CardItem({ card, editable, reload }: { card: Card; editable: boolean; r
     return (
       <li>
         <CardForm card={card} submit="Lưu thẻ" autoFocus cancel={() => setEditing(false)} save={async next => {
+          onDone('')
           await updateCard(card.id, next)
+          onDone(`Đã sửa thẻ “${next.word.trim()}”.`)
           setEditing(false)
           reload()
         }} />

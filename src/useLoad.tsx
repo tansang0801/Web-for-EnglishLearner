@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { StoreError } from './store.ts'
 
 type Result<T> = { key: object; loaded?: { data: T }; failed?: string }
@@ -71,3 +71,11 @@ export function useAction() {
 
 export const Alert = ({ error }: { error?: string }) =>
   error ? <p className="message error" role="alert">{error}</p> : null
+
+// Sau khi lưu, khóa tới khi có danh sách mới hơn. Ghi theo danh sách mới nhất, vì một lần tải khác có thể xong trong lúc đang lưu.
+export function useListLock(list: object) {
+  const latest = useRef(list)
+  useEffect(() => { latest.current = list })
+  const [lockedOn, setLockedOn] = useState<object>()
+  return { locked: lockedOn === list, lock: () => setLockedOn(latest.current) }
+}
