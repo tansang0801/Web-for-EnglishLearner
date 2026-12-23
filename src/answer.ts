@@ -11,7 +11,7 @@ export function checkAnswer(input: string, word: string): 'correct' | 'wrong' | 
 
 // Chữ cái đầu của cả cụm được giữ lại; ký tự không phải chữ (gạch nối, dấu nháy) hiện nguyên.
 export function hint(word: string): string {
-  return word.trim().split(/\s+/).map((w, wi) =>
+  return word.normalize('NFC').trim().split(/\s+/).map((w, wi) =>
     [...w].map((c, ci) => (wi === 0 && ci === 0) || !/\p{L}/u.test(c) ? c : '_').join(' ')
   ).join('   ')
 }

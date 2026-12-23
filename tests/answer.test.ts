@@ -16,4 +16,5 @@ test('hint', () => {
   expect(hint('achieve')).toBe('a _ _ _ _ _ _')
   expect(hint('give up')).toBe('g _ _ _   _ _')
   expect(hint('well-known')).toBe('w _ _ _ - _ _ _ _ _')
+  expect(hint('cafe\u0301')).toBe('c _ _ _')
 })

@@ -22,11 +22,33 @@ test('parseList tách từ trùng', () => {
   expect(r.duplicates).toEqual(['Cat', 'DOG'])
 })
 
+test('parseList gỡ ô Excel có xuống dòng trong ngoặc kép', () => {
+  const r = parseList('give\t"cho\ntặng"\t/ɡɪv/\tGive it.', [])
+  expect(r.cards).toEqual([{ word: 'give', meaning: 'cho tặng', ipa: '/ɡɪv/', example: 'Give it.' }])
+  expect(r.errors).toEqual([])
+  expect(parseList('a\t"x ""y""\nz"', []).cards[0].meaning).toBe('x "y" z')
+  expect(parseList('a\t"say ""hi"""', []).cards[0].meaning).toBe('"say ""hi"""')
+})
+
+test('parseList giữ đúng số dòng sau ô nhiều dòng', () => {
+  const r = parseList('give\t"cho\ntặng"\nbad\ncat\tcon mèo\nbad2', [])
+  expect(r.cards.map(c => c.word)).toEqual(['give', 'cat'])
+  expect(r.errors.map(e => e.line)).toEqual([3, 5])
+})
+
+test('parseList bỏ ô trống ở cuối dòng', () => {
+  expect(parseList('cat\tcon mèo\t\t\t', []).cards).toHaveLength(1)
+  expect(parseList('cat\tcon mèo\t\t\te', []).errors).toHaveLength(1)
+})
+
 test('cardError', () => {
   const ok = { word: 'a', meaning: 'b', ipa: '', example: '' }
   expect(cardError(ok)).toBeNull()
-  expect(cardError({ ...ok, word: ' ' })).not.toBeNull()
-  expect(cardError({ ...ok, meaning: '' })).not.toBeNull()
-  expect(cardError({ ...ok, ipa: 'x'.repeat(101) })).not.toBeNull()
-  expect(cardError({ ...ok, example: 'x'.repeat(501) })).not.toBeNull()
+  expect(cardError({ ...ok, word: ' ' })).toBe('Thiếu từ')
+  expect(cardError({ ...ok, meaning: '' })).toBe('Thiếu nghĩa')
+  expect(cardError({ ...ok, word: 'x'.repeat(101) })).toBe('Từ dài quá 100 ký tự')
+  expect(cardError({ ...ok, meaning: 'x'.repeat(301) })).toBe('Nghĩa dài quá 300 ký tự')
+  expect(cardError({ ...ok, ipa: 'x'.repeat(101) })).toBe('Phiên âm dài quá 100 ký tự')
+  expect(cardError({ ...ok, example: 'x'.repeat(501) })).toBe('Ví dụ dài quá 500 ký tự')
+  expect(cardError({ word: 'x'.repeat(100), meaning: 'x'.repeat(300), ipa: 'x'.repeat(100), example: 'x'.repeat(500) })).toBeNull()
 })

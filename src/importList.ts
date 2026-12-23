@@ -20,14 +20,24 @@ export function parseList(text: string, existingWords: string[]) {
   const duplicates: string[] = []
   const errors: { line: number; reason: string }[] = []
   const seen = new Set(existingWords.map(normalizeWord))
-  text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach((raw, i) => {
+  // Excel copy ô có xuống dòng thành "…" nhiều dòng: gộp về một dòng, nhớ số dòng đã gộp để báo lỗi đúng chỗ.
+  const merged: { at: number; removed: number }[] = []
+  const flat = text.replace(/^\uFEFF/, '').replace(/(^|\t)"((?:[^"]|"")*)"(?=\t|\r?$)/gm, (m, lead, inner, offset, all) => {
+    if (!inner.includes('\n')) return m
+    const lines = inner.split(/\r?\n/)
+    merged.push({ at: all.slice(0, offset).split('\n').length - 1 - merged.reduce((n, x) => n + x.removed, 0), removed: lines.length - 1 })
+    return lead + lines.join(' ').replace(/""/g, '"')
+  })
+  flat.split(/\r?\n/).forEach((raw, i) => {
+    const line = i + 1 + merged.filter(x => x.at < i).reduce((n, x) => n + x.removed, 0)
     if (!raw.trim()) return
     const cols = raw.split(raw.includes('\t') ? '\t' : '|').map(c => c.trim())
-    if (cols.length > 4) return void errors.push({ line: i + 1, reason: 'Nhiều hơn 4 cột' })
+    while (cols.length && !cols[cols.length - 1]) cols.pop()
+    if (cols.length > 4) return void errors.push({ line, reason: 'Nhiều hơn 4 cột' })
     const [word = '', meaning = '', ipa = '', example = ''] = cols
     const card = { word, meaning, ipa, example }
     const reason = cardError(card)
-    if (reason) return void errors.push({ line: i + 1, reason })
+    if (reason) return void errors.push({ line, reason })
     const key = normalizeWord(word)
     if (seen.has(key)) return void duplicates.push(word)
     seen.add(key)
