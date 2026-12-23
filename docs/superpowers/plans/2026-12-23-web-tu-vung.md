@@ -167,10 +167,10 @@ expect(localDay(new Date('2026-12-23T17:00:00Z'))).toBe('2026-12-24')
 ```
 - [ ] **Step 2:** `npx vitest run tests/schedule.test.ts tests/session.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Viết hai file.**
-  - `const scheduler = await DefaultScheduler({ version: 'FSRS-7' })` ở đầu module. Ghi rõ phiên bản để nâng thư viện không âm thầm đổi thuật toán.
+  - `const scheduler = await DefaultScheduler({ version: 'FSRS-6' })` ở đầu module. Ghi rõ phiên bản để nâng thư viện không âm thầm đổi thuật toán.
   - `ts-fsrs` 6 dùng `scheduler.newCard/preview/review`; hướng dẫn cũ (`fsrs()`, `createEmptyCard`) không áp dụng.
   - `fsrs` là thẻ do thư viện trả về, lưu nguyên. Trước khi dùng lại, đổi `dueAt` và `lastReviewAt` bằng `new Date(...)`.
-  - `strengthDays = scheduler.model.nextInterval(card, 0.9)`, đúng định nghĩa "số ngày trước khi khả năng nhớ còn 90%". Nếu kiểu hoặc kết quả thực tế khác tài liệu thì dừng lại báo, không tự thay công thức.
+  - `strengthDays = card.stability`: với FSRS-6, đây là số ngày trước khi khả năng nhớ còn 90%. Có test đối chiếu bằng `scheduler.model.forgettingCurve(card, card.stability)`.
 - [ ] **Step 4:** Chạy lại. Expected: PASS.
 - [ ] **Step 5:** Commit `Thêm lịch ôn và thứ tự buổi học`.
 

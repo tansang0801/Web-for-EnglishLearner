@@ -55,7 +55,7 @@ Chọn phương án 1 vì dữ liệu nhiều liên kết và cần ít code nh�
 - **Giao diện:** React, TypeScript, Vite. Build ra file tĩnh.
 - **Đặt web:** Cloudflare Pages, tên miền phụ `*.pages.dev`.
 - **Dữ liệu và đăng nhập:** Supabase gói Free, đăng nhập Google.
-- **Tính ngày ôn:** thư viện `ts-fsrs` (MIT), dùng tham số mặc định.
+- **Tính ngày ôn:** thư viện `ts-fsrs` (MIT), thuật toán FSRS-6 với tham số mặc định *(ghi rõ khi làm Việc 3)*. Đo ngày 2026-12-23 với thẻ mới: FSRS-6 hẹn 1 phút / 5,5 phút / 10 phút / 8 ngày; FSRS-7 mặc định hẹn 1 phút / 14,3 giờ / 4,8 ngày / 53,9 ngày, quá xa cho người mới học.
 - **Phát âm bộ mẫu:** file MP3 giọng người thật từ Wikimedia Commons, đặt cùng web trên Cloudflare Pages nên không chiếm dung lượng Supabase.
 - **Phát âm bộ riêng:** giọng đọc tiếng Anh có sẵn của trình duyệt.
 
