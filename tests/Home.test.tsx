@@ -38,7 +38,7 @@ test('có dữ liệu: chuỗi ngày, 5 mức, số thẻ hôm nay, hai nút h�
   expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
   ;['Mức 1: 12 thẻ', 'Mức 2: 8 thẻ', 'Mức 3: 21 thẻ', 'Mức 4: 34 thẻ', 'Mức 5: 45 thẻ'].forEach(t => expect(screen.getByText(t)).toBeTruthy())
   expect(screen.getByText('18 thẻ đến hạn · 10 thẻ mới')).toBeTruthy()
-  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới.')).toBeTruthy()
+  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Lật thẻ' }).getAttribute('href')).toBe('/study/flip')
   expect(screen.getByRole('link', { name: 'Gõ từ' }).getAttribute('href')).toBe('/study/type')
   expect(screen.getByRole('link', { name: 'Giao tiếp cơ bản' }).getAttribute('href')).toBe('/decks/d1')
@@ -79,7 +79,7 @@ test('chưa từng học: không có chuỗi và mức', async () => {
 test('hết thẻ hôm nay: báo, không có nút học, vẫn thấy chuỗi, mức và bộ', async () => {
   await home({ due: 0, fresh: 0 })
   expect(screen.getByText('Hiện không còn thẻ nào cần học.')).toBeTruthy()
-  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới.')).toBeTruthy()
+  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.')).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Lật thẻ' })).toBeNull()
   expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
   expect(screen.getByText('Mức 5: 45 thẻ')).toBeTruthy()

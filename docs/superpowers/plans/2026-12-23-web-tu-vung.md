@@ -208,7 +208,7 @@ delete_account() returns void
   - Gửi lại y hệt: `false`, `daily_stats` không đổi. Hai lần cùng `p_expected_reviews = 1`: lần đầu `true`, lần sau `false`.
   - `p_forgot = true` cộng `forgotten`; thẻ cũ không cộng `new_cards`.
   - `p_day` lệch quá 1 ngày so với ngày của database: lỗi `bad_day`, không bảng nào đổi.
-  - `session_cards`: thẻ quá hạn lâu nhất đứng đầu, rồi thẻ mới theo thứ tự chọn học và `position`; tối đa `10 - new_cards` thẻ mới; không có thẻ của bộ không **đang học**; 1.200 thẻ đến hạn trả đủ 1.200.
+  - `session_cards`: thẻ quá hạn lâu nhất đứng đầu, rồi thẻ mới lần lượt mỗi bộ một thẻ (bộ chọn học trước đi trước, trong bộ theo `position`, bộ hết thẻ nhường chỗ); tối đa `10 - new_cards` thẻ mới; không có thẻ của bộ không **đang học**; 1.200 thẻ đến hạn trả đủ 1.200.
   - `levels` với `strength_days` 2,9 / 3 / 7 / 21 / 60 là `[1,1,1,1,1]`; tính cả thẻ của bộ đã ngừng học.
   - `streak`: học hôm nay và 2 ngày trước liền nhau là 3; chưa học hôm nay nhưng hôm qua có là 2; bỏ hôm qua và hôm nay là 0; đứt quãng chỉ tính đoạn cuối.
   - Tổng `waiting` của các bộ = `due + fresh` = số thẻ `session_cards` trả về.

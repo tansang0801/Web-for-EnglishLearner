@@ -74,8 +74,8 @@ test('ngày trên thiết bị lệch quá 1 ngày thì không lưu gì', async 
   expect(await save(cards[1]!, 0, { day: dayFromToday(1) })).toBe(true)
 })
 
-test('buổi học: quá hạn lâu nhất trước, rồi thẻ mới theo thứ tự chọn học và vị trí', async () => {
-  const later = await addDeck(db, A, 'sau', 2)
+test('buổi học: quá hạn lâu nhất trước, rồi thẻ mới lần lượt từng bộ theo thứ tự chọn học và vị trí', async () => {
+  const later = await addDeck(db, A, 'sau', 3)
   const first = await addDeck(db, null, 'trước', 4)
   const off = await addDeck(db, A, 'không học', 2)
   await enroll(later.id, '2026-01-02')
@@ -86,12 +86,48 @@ test('buổi học: quá hạn lâu nhất trước, rồi thẻ mới theo th�
   await progress(first.cards[1]!, 5)
   await progress(off.cards[0]!, -99)
   const cards = await sessionCards()
-  expect(cards.map((c: any) => c.word)).toEqual(['sau 1', 'trước 1', 'trước 4', 'trước 3', 'sau 2'])
+  expect(cards.map((c: any) => c.word)).toEqual(['sau 1', 'trước 1', 'trước 4', 'sau 2', 'trước 3', 'sau 3'])
   expect(cards[0]).toEqual({
     id: later.cards[0], word: 'sau 1', meaning: 'nghĩa', ipa: '', example: '', is_sample: false,
     progress: { reviews: 1, due_at: expect.any(String), strength_days: 1, fsrs: {} },
   })
   expect(cards[2]).toMatchObject({ is_sample: true, progress: null })
+})
+
+const words = async () => (await sessionCards()).map((c: any) => c.word)
+async function enrollNew(decks: Record<string, number>) {
+  let day = 1
+  for (const [name, count] of Object.entries(decks)) await enroll((await addDeck(db, A, name, count)).id, `2026-01-0${day++}`)
+}
+
+test('thẻ mới chia đều: hai bộ lần lượt mỗi bộ một thẻ, 5 và 5', async () => {
+  await enrollNew({ a: 20, b: 20 })
+  expect(await words()).toEqual(['a 1', 'b 1', 'a 2', 'b 2', 'a 3', 'b 3', 'a 4', 'b 4', 'a 5', 'b 5'])
+})
+
+test('thẻ mới chia đều: bộ hết thẻ nhường chỗ cho bộ khác, 2 và 8', async () => {
+  await enrollNew({ a: 2, b: 20 })
+  expect(await words()).toEqual(['a 1', 'b 1', 'a 2', 'b 2', 'b 3', 'b 4', 'b 5', 'b 6', 'b 7', 'b 8'])
+})
+
+test('thẻ mới chia đều: một bộ thì đủ 10, ba bộ thì 4, 3, 3; trang chính đếm khớp', async () => {
+  await enrollNew({ a: 20 })
+  expect(await words()).toEqual(Array.from({ length: 10 }, (_, i) => `a ${i + 1}`))
+  await resetDb(db)
+  await enrollNew({ a: 20, b: 20, c: 20 })
+  expect(await words()).toEqual(['a 1', 'b 1', 'c 1', 'a 2', 'b 2', 'c 2', 'a 3', 'b 3', 'c 3', 'a 4'])
+  const home = await homeSummary()
+  expect(home.fresh).toBe(10)
+  expect(home.decks.map((d: any) => d.waiting)).toEqual([4, 3, 3])
+})
+
+test('thẻ mới chia đều: đã học một phần trong ngày thì chia phần còn lại; thẻ đã học không chiếm lượt', async () => {
+  await enrollNew({ a: 20, b: 20 })
+  const [{ id }] = await rows(`select id from cards where word = 'a 1'`)
+  await progress(id, 60)
+  await db.query('insert into daily_stats values ($1, $2, 5, 0, 5)', [A, DAY])
+  expect(await words()).toEqual(['a 2', 'b 1', 'a 3', 'b 2', 'a 4'])
+  expect((await homeSummary()).decks.map((d: any) => d.waiting)).toEqual([3, 2])
 })
 
 test('thẻ mới còn lại trong ngày là 10 trừ số đã học', async () => {

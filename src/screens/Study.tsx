@@ -34,7 +34,7 @@ function Empty({ reloadError, reload }: { reloadError: ReactNode; reload(): void
     <>
       {reloadError}
       <h1>Hiện không còn thẻ nào cần học.</h1>
-      <p>Mỗi ngày học tối đa 10 thẻ mới.</p>
+      <p>Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.</p>
       <p>Thẻ đã học sẽ quay lại khi đến hạn. Nếu chưa chọn bộ nào, <Link to="/decks">chọn bộ từ để học</Link>.</p>
     </>
   )

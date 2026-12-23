@@ -348,7 +348,7 @@ test('hết thẻ và không có thẻ nào', async () => {
   cleanup()
   await open('flip', [])
   expect(screen.getByRole('heading', { name: 'Hiện không còn thẻ nào cần học.' })).toBeTruthy()
-  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới.')).toBeTruthy()
+  expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.')).toBeTruthy()
   expect(page().textContent).toContain('Thẻ đã học sẽ quay lại khi đến hạn.')
   expect(page().querySelector('a')!.getAttribute('href')).toBe('/decks')
 })

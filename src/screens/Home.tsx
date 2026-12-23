@@ -38,7 +38,7 @@ export function Home() {
               </div>
             </>
           )}
-          {decks.length > 0 && <p className="muted">Mỗi ngày học tối đa 10 thẻ mới.</p>}
+          {decks.length > 0 && <p className="muted">Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.</p>}
         </>
       )}
       {decks.length > 0 && (

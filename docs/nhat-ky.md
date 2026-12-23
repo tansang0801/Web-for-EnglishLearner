@@ -132,3 +132,10 @@
 - Kiểm tra: `npx vitest run tests/Study.test.tsx tests/Home.test.tsx tests/app.test.tsx tests/store.test.ts`, `npm test`, `npm run build`; cố ý làm hỏng code theo 10 cách rồi chạy lại test.
 - Kết quả: trước khi sửa 23 test fail, 82 pass (test hai thiết bị pass sẵn vì code đã đúng). Cả 10 cách làm hỏng đều bị test phát hiện. `npm test` 13 file, 229 test pass; build không lỗi, không cảnh báo.
 - Chưa kiểm: chưa nghe trên iPhone hay Safari thật; chưa xem lại trên trình duyệt; chưa chạy với Supabase thật. Đăng xuất ở một tab thì tab khác đang mở hiện câu "Phiên đăng nhập đã hết", vì hai trường hợp không phân biệt được.
+
+## 2026-12-23: Chia đều thẻ mới giữa các bộ
+
+- Làm: theo quyết định của người dùng, `session_cards` lấy thẻ mới lần lượt mỗi bộ đang học một thẻ, bộ hết thẻ mới nhường chỗ cho bộ khác (trước đây lấy hết bộ chọn học trước). Thẻ đến hạn và hạn mức 10 thẻ mới mỗi ngày giữ nguyên. Sửa câu trên trang chính và màn hình hết thẻ, bản thiết kế và kế hoạch. Sửa thẳng file migration vì chưa nạp lên Supabase.
+- Kiểm tra: `npx vitest run tests/functions.test.ts tests/Study.test.tsx tests/Home.test.tsx`, `npm test`, `npm run build`; đo trên PGlite với 3.000 thẻ trong 6 bộ, mỗi trường hợp gọi 21 lần.
+- Kết quả: trước khi sửa 8 test fail, 70 pass; sau đó `npm test` 13 file, 233 test pass; build không lỗi, không cảnh báo. Thời gian giữa (chậm nhất): 3.000 thẻ mới, `session_cards` 9,9 ms (15,8), `home_summary` 11,8 ms (14,1); 1.500 thẻ mới và 1.500 thẻ chưa đến hạn, 13,2 ms (15,0) và 14,0 ms (16,2). SQL cũ ở trường hợp đầu: 7,7 ms và 9,6 ms.
+- Chưa kiểm: chưa chạy và chưa đo trên Supabase thật. Mỗi lần mở buổi học lại chia từ bộ chọn học trước, nên ai học từng ít thẻ một rồi thoát thì bộ đó được nhiều hơn một chút.

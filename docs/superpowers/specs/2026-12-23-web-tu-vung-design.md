@@ -131,6 +131,7 @@ Thời gian dưới mỗi nút chỉ là minh họa; số thật lấy từ `ts-
 ### Quy tắc chung của buổi học
 
 - Thứ tự: thẻ đến hạn trước (quá hạn lâu nhất lên đầu), rồi đến thẻ mới.
+- Thẻ mới chia đều cho các bộ đang học: lần lượt mỗi bộ một thẻ, bộ chọn học trước đi trước, trong một bộ thì theo thứ tự của bộ. Bộ nào hết thẻ mới thì nhường chỗ cho bộ khác. **[Bạn]**
 - Thẻ mới tối đa **10 thẻ/ngày**, cố định cho mọi người.
 - Thẻ được hẹn lại trong vòng 20 phút sẽ quay lại cuối buổi học đó. Hết các thẻ khác thì hiện luôn, không bắt chờ.
 - Thoát giữa chừng không mất gì, vì từng lượt ôn được lưu ngay.
