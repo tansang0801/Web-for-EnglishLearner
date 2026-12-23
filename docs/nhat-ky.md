@@ -50,7 +50,7 @@
 - Làm: giới hạn độ dài của tên bộ, từ, nghĩa giờ đo cả khoảng trắng (trước đó đo sau khi cắt nên lưu được hàng triệu dấu cách), và phải có ít nhất một ký tự nhìn thấy được, tính cả dấu cách không ngắt U+00A0. Sửa cùng đoạn SQL đó trong kế hoạch. Test quyền chỉ chấp nhận đúng lỗi bị từ chối quyền; thêm test cho mọi giới hạn độ dài.
 - Kiểm tra: `npx vitest run tests/access.test.ts tests/functions.test.ts`, `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 6 test fail, 18 pass (`tests/access.test.ts`); sau khi sửa 36/36 test của Task 4 pass, build không lỗi, không cảnh báo.
-- Đo trường hợp xấu nhất trong giới hạn (PGlite, 3.000 thẻ đầy ký tự 4 byte, `fsrs` gần 2.000 ký tự): một người học chiếm khoảng 25 MB.
+- Đo trường hợp xấu nhất trong giới hạn (PGlite, 3.000 thẻ đầy ký tự 4 byte, `fsrs` gần 2.000 ký tự): một người học chiếm khoảng 25 MB. Người kiểm tra đo lại với `fsrs` khó nén hơn: khoảng **42 MB** (`cards` 15,9 MB, `card_progress` 25,8 MB), tức khoảng 12 tài khoản cố tình phá là đầy 500 MB.
 
 ## 2026-12-23: Task 5, kho dữ liệu, đăng nhập và khung web
 
