@@ -59,3 +59,9 @@
 - Kiểm tra: `npx vitest run tests/store.test.ts tests/app.test.tsx`, `npm test`, `npm run build`, chạy máy chủ dev với biến giả rồi gọi `/`, `/decks` và các file trong `src`; tính độ tương phản từ mã màu trong `styles.css`.
 - Kết quả: trước khi có code cả hai file test fail vì thiếu module; sau đó 23/23 test pass. `npm test` 8 file, 81 test pass; build không lỗi, không cảnh báo (JS 480 kB, gzip 139 kB). Máy chủ dev trả 200 cho mọi đường dẫn đã gọi. Độ tương phản chữ thấp nhất: 5,82:1 (sáng), 6,46:1 (tối).
 - Chưa kiểm: chưa có dự án Supabase nên chưa đăng nhập Google thật và chưa gọi database thật; chưa xem giao diện trên trình duyệt.
+
+## 2026-12-23: Task 5, sửa sau review
+
+- Làm: `StoreError` giữ lỗi gốc trong `cause`, `useLoad` ghi console với lỗi ngoài dự kiến; nội dung trống hoặc quá dài có câu báo riêng; `useLoad` giữ dữ liệu đang hiện khi tải lại bị lỗi và trả thêm `reloadError`; bấm Quay lại không bị kéo lên đầu trang; thêm khoảng cách dưới nút đăng nhập. Thêm test cho `deleteAccount`, `loadProgress`, `setEnrolled(false)`, `listDecks`.
+- Kiểm tra: `npx vitest run tests/store.test.ts tests/app.test.tsx`, `npm test`, `npm run build`.
+- Kết quả: trước khi sửa 6 test fail, 26 pass; sau khi sửa 32/32 test của Task 5 pass, `npm test` 8 file, 90 test pass, build không lỗi, không cảnh báo. Khoảng cách dưới nút chưa xem trên trình duyệt.

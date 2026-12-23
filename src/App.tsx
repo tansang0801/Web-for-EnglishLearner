@@ -1,5 +1,5 @@
 import { Component, type ReactNode, useEffect, useState } from 'react'
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { Landing } from './screens/Landing.tsx'
 import { type Learner, onLearnerChange, StoreError } from './store.ts'
 import { Loading } from './useLoad.tsx'
@@ -11,9 +11,11 @@ export function App() {
 function Shell() {
   const [learner, setLearner] = useState<Learner | null>() // undefined: chưa biết đã đăng nhập hay chưa
   const { pathname } = useLocation()
+  const navigation = useNavigationType()
 
   useEffect(() => onLearnerChange(setLearner), [])
-  useEffect(() => { document.documentElement.scrollTop = 0 }, [pathname])
+  // POP là Quay lại hoặc Tiến: để trình duyệt tự giữ chỗ đang cuộn.
+  useEffect(() => { if (navigation !== 'POP') document.documentElement.scrollTop = 0 }, [pathname])
 
   return (
     <>

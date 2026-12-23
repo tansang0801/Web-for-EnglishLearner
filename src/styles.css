@@ -97,6 +97,7 @@ nav a[aria-current] { font-weight: 600; text-decoration: underline; text-decorat
 .button.primary { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
 .button.danger { border-color: var(--red); color: var(--red); }
 .button:disabled { opacity: 0.6; cursor: default; }
+.button + p { margin-top: 1rem; }
 
 .input {
   display: block;

@@ -15,9 +15,12 @@ type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'unknown'
 
 export class StoreError extends Error {
   code: ErrorCode
-  constructor(message: string, code: ErrorCode = 'unknown') {
-    super(message)
+  unexpected: boolean // lỗi cần người viết web xem, khác với mất mạng hay chạm giới hạn
+  constructor(message: string, { code = 'unknown', cause, unexpected = false }:
+    { code?: ErrorCode; cause?: unknown; unexpected?: boolean } = {}) {
+    super(message, { cause })
     this.code = code
+    this.unexpected = unexpected
   }
 }
 
@@ -38,27 +41,34 @@ function connect(): SupabaseClient {
 
 type Failure = { message: string; code?: string; details?: string | null }
 
-async function toStoreError({ message, code, details }: Failure, status: number): Promise<StoreError> {
-  if (message === 'limit_decks') return new StoreError(`Mỗi người có tối đa 50 bộ riêng, bạn đang có ${details}.`, message)
-  if (message === 'limit_cards') {
-    return new StoreError(`Mỗi người có tối đa 3.000 thẻ tự tạo, bạn đang có ${Number(details).toLocaleString('vi-VN')}.`, message)
+async function toStoreError(cause: Failure, status: number): Promise<StoreError> {
+  const { message, code, details } = cause
+  if (message === 'limit_decks') {
+    return new StoreError(`Mỗi người có tối đa 50 bộ riêng, bạn đang có ${details}.`, { code: message, cause })
   }
-  if (message === 'bad_day') return new StoreError('Ngày giờ trên thiết bị đang sai. Chỉnh lại rồi thử tiếp.', message)
-  if (status === 0) return new StoreError(OFFLINE)
-  if (status === 401) return sessionError()
+  if (message === 'limit_cards') {
+    const total = Number(details).toLocaleString('vi-VN')
+    return new StoreError(`Mỗi người có tối đa 3.000 thẻ tự tạo, bạn đang có ${total}.`, { code: message, cause })
+  }
+  if (message === 'bad_day') {
+    return new StoreError('Ngày giờ trên thiết bị đang sai. Chỉnh lại rồi thử tiếp.', { code: message, cause })
+  }
+  if (status === 0) return new StoreError(OFFLINE, { cause })
+  if (status === 401) return sessionError(cause)
   // Bộ từ hoặc thẻ vừa bị xóa ở nơi khác: 42501 do quyền truy cập, 23503 do khóa ngoại.
-  if (code === '42501' || code === '23503') return new StoreError('Bộ từ hoặc thẻ này không còn nữa.')
-  return new StoreError('Máy chủ đang gặp lỗi. Đợi một lát rồi thử lại.')
+  if (code === '42501' || code === '23503') return new StoreError('Bộ từ hoặc thẻ này không còn nữa.', { cause })
+  if (code === '23514') return new StoreError('Nội dung bị trống hoặc quá dài. Sửa lại rồi lưu.', { cause })
+  return new StoreError('Máy chủ đang gặp lỗi. Đợi một lát rồi thử lại.', { cause, unexpected: true })
 }
 
 // Máy chủ không nhận phiên hiện tại. Chỉ đăng xuất khi chắc chắn không làm mới được, không phải vì mất mạng.
-async function sessionError(): Promise<StoreError> {
+async function sessionError(cause: Failure): Promise<StoreError> {
   const { auth } = connect()
   const { error } = await auth.refreshSession()
-  if (!error) return new StoreError('Phiên đăng nhập vừa được làm mới. Bấm thử lại.')
-  if (isAuthRetryableFetchError(error)) return new StoreError(OFFLINE)
+  if (!error) return new StoreError('Phiên đăng nhập vừa được làm mới. Bấm thử lại.', { cause })
+  if (isAuthRetryableFetchError(error)) return new StoreError(OFFLINE, { cause: error })
   await auth.signOut({ scope: 'local' })
-  return new StoreError('Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.')
+  return new StoreError('Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.', { cause: error })
 }
 
 async function run<T>(request: PromiseLike<{ data: T; error: Failure | null; status: number }>): Promise<T> {
@@ -117,7 +127,7 @@ export async function signInProblem(): Promise<string | null> {
 
 export async function signIn(): Promise<void> {
   const { error } = await connect().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: cleanUrl() } })
-  if (error) throw new StoreError('Chưa mở được trang đăng nhập Google. Thử lại.')
+  if (error) throw new StoreError('Chưa mở được trang đăng nhập Google. Thử lại.', { cause: error })
 }
 
 // Chỉ thiết bị này. Phiên trên máy bị xóa trước khi gọi mạng, nên mất mạng vẫn đăng xuất được.
@@ -181,8 +191,8 @@ export async function createDeck(name: string, description: string): Promise<str
   const { id } = (await run(connect().from('decks').insert(trimDeck(name, description)).select('id').single()))!
   try {
     await setEnrolled(id, true)
-  } catch {
-    throw new StoreError('Đã tạo bộ từ nhưng chưa chọn học được. Mở bộ từ trong danh sách để chọn học.')
+  } catch (cause) {
+    throw new StoreError('Đã tạo bộ từ nhưng chưa chọn học được. Mở bộ từ trong danh sách để chọn học.', { cause })
   }
   return id
 }
@@ -199,7 +209,7 @@ export async function countProgress(deckId: string): Promise<number> {
   const { count, error, status } = await connect().from('card_progress')
     .select('card_id, cards!inner(deck_id)', { count: 'exact', head: true }).eq('cards.deck_id', deckId)
   // Không đoán là 0: số này hiện trong câu xác nhận xóa.
-  if (error || count === null) throw await toStoreError(error ?? { message: '' }, status)
+  if (error || count === null) throw await toStoreError(error ?? { message: 'máy chủ không trả số đếm' }, status)
   return count
 }
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from '../src/App.tsx'
 import * as store from '../src/store.ts'
@@ -54,6 +54,20 @@ test('đăng nhập không được: trang giới thiệu nói lý do', async ()
   expect(screen.getByRole('alert').textContent).toBe('Chưa mở được trang đăng nhập Google.')
 })
 
+test('mở trang mới thì lên đầu trang, bấm Quay lại thì không', async () => {
+  render(<App />)
+  await act(async () => tell(learner))
+  const page = document.documentElement
+  page.scrollTop = 500
+  fireEvent.click(screen.getByRole('link', { name: 'Tài khoản' }))
+  expect(location.pathname).toBe('/account')
+  expect(page.scrollTop).toBe(0)
+  page.scrollTop = 300
+  await act(async () => history.back())
+  await waitFor(() => expect(screen.getByRole('link', { name: 'Bộ từ' }).getAttribute('aria-current')).toBe('page'))
+  expect(page.scrollTop).toBe(300)
+})
+
 test('thiếu biến môi trường: trang nêu tên biến', () => {
   vi.stubEnv('VITE_SUPABASE_URL', '')
   vi.mocked(store.onLearnerChange).mockRestore()
@@ -94,4 +108,36 @@ test('useLoad: lỗi thì hiện câu báo và thử lại được; tải lại
   expect(screen.getByText('một')).toBeTruthy()
   await act(async () => {})
   expect(screen.getByText('hai')).toBeTruthy()
+})
+
+test('useLoad: tải lại bị lỗi thì giữ dữ liệu đang hiện, kèm lỗi và nút thử lại', async () => {
+  const load = vi.fn<() => Promise<string>>()
+    .mockResolvedValueOnce('một').mockRejectedValueOnce(new store.StoreError('Chưa kết nối được.')).mockResolvedValueOnce('hai')
+  let reload = () => {}
+  function Screen() {
+    const { data, view, reloadError, reload: again } = useLoad(load, [])
+    reload = again
+    return view ?? <>{reloadError}<p>{data}</p></>
+  }
+  await act(async () => { render(<Screen />) })
+  expect(screen.queryByRole('alert')).toBeNull()
+  await act(async () => reload())
+  expect(screen.getByText('một')).toBeTruthy()
+  expect(screen.getByRole('alert').textContent).toContain('Chưa kết nối được.')
+  await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Thử lại' })))
+  expect(screen.getByText('hai')).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
+test('useLoad: chỉ ghi console với lỗi ngoài dự kiến', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+  const load = async (error: Error) => { await act(async () => { renderHook(() => useLoad(() => Promise.reject(error), [])) }) }
+  await load(new store.StoreError('Chưa kết nối được.'))
+  expect(log).not.toHaveBeenCalled()
+  const fault = new store.StoreError('Máy chủ đang gặp lỗi.', { unexpected: true })
+  await load(fault)
+  expect(log).toHaveBeenLastCalledWith(fault)
+  const bug = new TypeError('x is undefined')
+  await load(bug)
+  expect(log).toHaveBeenLastCalledWith(bug)
 })

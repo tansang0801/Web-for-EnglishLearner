@@ -79,7 +79,20 @@ test('saveReview: mạng lỗi thì ném StoreError', async () => {
   serve(() => { throw new TypeError('Failed to fetch') })
   const error = await store.saveReview('c1', null, after, false, '2026-12-23').catch(e => e)
   expect(error).toBeInstanceOf(store.StoreError)
-  expect(error).toMatchObject({ code: 'unknown', message: 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.' })
+  expect(error).toMatchObject({ code: 'unknown', message: 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.', unexpected: false })
+  expect(error.cause.message).toContain('Failed to fetch')
+})
+
+test('lỗi lạ của máy chủ: giữ lỗi gốc trong cause và đánh dấu unexpected', async () => {
+  serve(() => json({ code: 'XX000', message: 'boom', details: null, hint: null }, 500))
+  await expect(store.listDecks()).rejects.toMatchObject({ code: 'unknown', unexpected: true, cause: { code: 'XX000', message: 'boom' } })
+})
+
+test('database chặn nội dung trống hoặc quá dài thì nói đúng như vậy', async () => {
+  serve(() => json({ code: '23514', message: 'violates check constraint', details: null, hint: null }, 400))
+  await expect(store.updateCard('c1', card)).rejects.toMatchObject({
+    message: 'Nội dung bị trống hoặc quá dài. Sửa lại rồi lưu.', unexpected: false,
+  })
 })
 
 test('lỗi do database báo thành câu tiếng Việt', async () => {
@@ -143,6 +156,29 @@ test('sessionCards và homeSummary: đổi tên cột và ngày', async () => {
   })
 })
 
+test('listDecks: phân biệt bộ mẫu và bộ đang học', async () => {
+  serve(() => json([{ ...deckRow, id: 's1', owner_id: null, enrollments: [] }, deckRow]))
+  expect(await store.listDecks()).toMatchObject([
+    { id: 's1', isSample: true, enrolled: false }, { id: 'd1', isSample: false, enrolled: true },
+  ])
+})
+
+test('loadProgress: đổi tên cột, chưa có tiến độ thì trả null', async () => {
+  serve(() => json([{ reviews: 3, due_at: '2026-12-24T01:00:00+00:00', strength_days: 2.5, fsrs: { s: 1 } }]))
+  expect(await store.loadProgress('c1')).toEqual(after)
+  expect(calls[0].params.get('card_id')).toBe('eq.c1')
+  serve(() => json([]))
+  expect(await store.loadProgress('c1')).toBeNull()
+})
+
+test('setEnrolled(false): chỉ xóa dòng của đúng bộ từ', async () => {
+  serve(() => json(null, 204))
+  await store.setEnrolled('d1', false)
+  expect(calls).toHaveLength(1)
+  expect(calls[0]).toMatchObject({ method: 'DELETE', path: '/rest/v1/enrollments' })
+  expect(calls[0].params.get('deck_id')).toBe('eq.d1')
+})
+
 test('countProgress: đọc số đếm của máy chủ', async () => {
   serve(() => new Response(null, { status: 200, headers: { 'content-range': '0-11/12' } }))
   expect(await store.countProgress('d1')).toBe(12)
@@ -193,6 +229,17 @@ test('signOut: ra được cả khi mất mạng', async () => {
   saveSession(3600)
   serve(() => { throw new TypeError('Failed to fetch') })
   await store.signOut()
+  expect(localStorage.getItem('sb-demo-auth-token')).toBeNull()
+})
+
+test('deleteAccount: xóa xong thì xóa phiên; xóa lỗi thì giữ phiên', async () => {
+  saveSession(3600)
+  serve(({ path }) => path.endsWith('delete_account') ? json({ code: 'XX000', message: 'boom' }, 500) : json(null, 204))
+  await expect(store.deleteAccount()).rejects.toBeInstanceOf(store.StoreError)
+  expect(localStorage.getItem('sb-demo-auth-token')).not.toBeNull()
+  serve(() => json(null, 204))
+  await store.deleteAccount()
+  expect(calls.filter(c => c.path === '/rest/v1/rpc/delete_account')).toHaveLength(2)
   expect(localStorage.getItem('sb-demo-auth-token')).toBeNull()
 })
 
