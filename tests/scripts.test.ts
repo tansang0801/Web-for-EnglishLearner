@@ -302,13 +302,15 @@ function dumping(ok: boolean, docker = true) {
   return { root, run, commands, files: () => readdirSync(join(root, 'backups')) }
 }
 
-test('backup: ghi phần dữ liệu của database trên mạng ra file mang ngày theo giờ máy', () => {
+test('backup: ghi phần dữ liệu của database trên mạng ra file mang ngày giờ máy, không đè bản cũ', () => {
   vi.useFakeTimers({ now: new Date('2026-12-23T18:00:00Z') }) // 01:00 ngày 24 giờ Việt Nam
   const { root, run, commands, files } = dumping(true)
-  expect(backup(root, run)).toBe('backups/2026-12-24.sql')
-  vi.useRealTimers()
-  expect(files()).toEqual(['2026-12-24.sql'])
+  expect(backup(root, run)).toBe('backups/2026-12-24-010000.sql')
   expect(commands).toHaveLength(1)
+  vi.advanceTimersByTime(1000)
+  backup(root, run)
+  vi.useRealTimers()
+  expect(files()).toEqual(['2026-12-24-010000.sql', '2026-12-24-010001.sql'])
   expect(commands[0]).toContain('supabase db dump --remote --data-only --schema public,auth ')
   expect(commands[0]).toContain('auth.sessions,auth.refresh_tokens')
 })
@@ -316,12 +318,11 @@ test('backup: ghi phần dữ liệu của database trên mạng ra file mang ng
 test.each([
   ['Docker đang chạy', true, /^Chưa sao lưu được(?!.*Docker Desktop chưa chạy)/],
   ['Docker không chạy', false, /Docker Desktop chưa chạy/],
-])('backup: lệnh hỏng khi %s thì không để lại file dở và giữ bản cũ cùng ngày', (_, docker, message) => {
+])('backup: lệnh hỏng khi %s thì không để lại file dở và giữ bản cũ', (_, docker, message) => {
   const { root, run, files } = dumping(false, docker)
-  const day = new Date().toLocaleDateString('sv-SE')
   mkdirSync(join(root, 'backups'))
-  writeFileSync(join(root, `backups/${day}.sql`), 'cũ')
+  writeFileSync(join(root, 'backups/2026-12-24-010000.sql'), 'cũ')
   expect(() => backup(root, run)).toThrow(message)
-  expect(files()).toEqual([`${day}.sql`])
-  expect(readFileSync(join(root, `backups/${day}.sql`), 'utf8')).toBe('cũ')
+  expect(files()).toEqual(['2026-12-24-010000.sql'])
+  expect(readFileSync(join(root, 'backups/2026-12-24-010000.sql'), 'utf8')).toBe('cũ')
 })

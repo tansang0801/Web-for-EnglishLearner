@@ -150,3 +150,12 @@
 - Kiểm tra: `npx vitest run tests/store.test.ts`, `npx vitest run tests/scripts.test.ts`, `npm test`, `npm run build`; `npx supabase db dump --help` và `--dry-run`; `npm run backup` khi dự án chưa nối và Docker Desktop đang tắt.
 - Kết quả: hai test đăng xuất (token còn 60 giây và đã hết hạn) fail trước khi sửa, pass sau khi sửa. `npm test` 13 file, 241 test pass; build không lỗi, không cảnh báo. `npm run backup` chạy thật báo lỗi đúng và không để lại file. Khi lỗi, CLI vẫn tạo file rỗng ở đường dẫn đích, nên cần file tạm.
 - Chưa kiểm: chưa sao lưu, khôi phục, đưa lên mạng hay đăng nhập trên dịch vụ thật.
+
+## 2026-12-24: Sửa sau lần rà phần chuẩn bị đưa lên mạng
+
+- Làm:
+  - README: lệnh tạo dự án Cloudflare Pages thiếu tên nên không chạy được; thêm tên dự án và `--production-branch main`, thêm `--project-name` ở lệnh đưa lên. Thêm lời dặn không chạy `npx supabase config push`, thêm link cài Docker Desktop.
+  - `npm run backup`: tên file có cả giờ, mỗi lần chạy ra một file mới. Trước đây chạy lần hai trong ngày thì đè bản cũ, kể cả khi dữ liệu lúc đó đã hỏng.
+- Kiểm tra: `npx vitest run tests/scripts.test.ts -t backup`, `npm test`, `npm run build`, `--help` của hai lệnh `wrangler pages`.
+- Kết quả: test tên file fail trước khi sửa, pass sau khi sửa. `npm test` 13 file, 241 test pass; build không lỗi, không cảnh báo.
+- Chưa kiểm: chưa chạy trên dịch vụ thật.

@@ -59,11 +59,11 @@ npx supabase db push --remote
 ```
 
 5. Nạp bộ mẫu (mục dưới).
-6. Tạo dự án Cloudflare Pages. Khi được hỏi nhánh chính (production branch), gõ `main`:
+6. Tạo dự án Cloudflare Pages. `hoc-tu-vung` là tên dự án, cũng là phần đầu của địa chỉ web; tên đã có người dùng thì Cloudflare thêm vài ký tự vào địa chỉ:
 
 ```powershell
 npx wrangler login
-npx wrangler pages project create
+npx wrangler pages project create hoc-tu-vung --production-branch main
 ```
 
 7. Đưa web lên (mục "Đưa web lên lại").
@@ -111,24 +111,25 @@ Có thẻ mới thì đưa web lên lại, vì file MP3 đi cùng web.
 
 ```powershell
 npm run build
-npx wrangler pages deploy dist --branch main
+npx wrangler pages deploy dist --project-name hoc-tu-vung --branch main
 ```
 
 - `build` đóng gói hai biến `VITE_` trong `.env.local` vào web, nên phải build trên máy có file đó.
 - Giữ `--branch main`: thiếu nó, Wrangler lấy tên nhánh git đang đứng và bản đưa lên có thể chỉ là bản xem thử.
 - Có file migration mới thì chạy thêm `npx supabase db push --remote` (xem trước bằng `--dry-run`).
+- **Đừng chạy `npx supabase config push`:** nó thay cấu hình đăng nhập trên mạng (địa chỉ web, đăng nhập bằng email) bằng giá trị mặc định trong `supabase/config.jsonc`.
 
 ## Sao lưu
 
 Gói Free không được coi là có sao lưu tự động, nên tự làm định kỳ.
 
-Cần: mở **Docker Desktop** và đợi nó chạy xong; đã `npx supabase login` và `npx supabase link`.
+Cần: mở **Docker Desktop** ([tải và cài](https://docs.docker.com/desktop/setup/install/windows-install/) nếu chưa có) và đợi nó chạy xong; đã `npx supabase login` và `npx supabase link`.
 
 ```powershell
 npm run backup
 ```
 
-File ra ở `backups/<năm-tháng-ngày>.sql`, chạy hai lần một ngày thì lấy bản sau. Lệnh hỏng thì không tạo file và giữ bản cũ.
+File ra ở `backups/<năm-tháng-ngày-giờ>.sql`. Mỗi lần chạy ra một file mới, không đè bản cũ; lệnh hỏng thì không tạo file.
 
 - File chứa **dữ liệu** của hai phần: `public` (bộ từ, thẻ, bộ đang học, tiến độ, thống kê) và `auth` (tài khoản người học, cần vì các bảng kia trỏ tới tài khoản). Phiên đăng nhập và nhật ký đăng nhập bị bỏ ra.
 - File **không** chứa cấu trúc database (đã có trong `supabase/migrations/`), cấu hình Google, khóa, hay file MP3 (đã có trong dự án). Vậy giữ cả file sao lưu lẫn mã nguồn.
@@ -146,10 +147,10 @@ npx supabase link
 npx supabase db push --remote
 ```
 
-3. Trong hộp thoại **Connect**, chép chuỗi kết nối kiểu **Session pooler**, bỏ phần `:[YOUR-PASSWORD]` để mật khẩu không lưu vào lịch sử lệnh. Mở Docker Desktop rồi chạy (đổi ngày và chuỗi kết nối), gõ mật khẩu database khi được hỏi:
+3. Trong hộp thoại **Connect**, chép chuỗi kết nối kiểu **Session pooler**, bỏ phần `:[YOUR-PASSWORD]` để mật khẩu không lưu vào lịch sử lệnh. Mở Docker Desktop rồi chạy (đổi tên file và chuỗi kết nối), gõ mật khẩu database khi được hỏi:
 
 ```powershell
-docker run --rm -it -v "${PWD}\backups:/backups" postgres:17 psql --single-transaction --variable ON_ERROR_STOP=1 --file /backups/2026-12-23.sql --dbname "CHUOI_KET_NOI"
+docker run --rm -it -v "${PWD}\backups:/backups" postgres:17 psql --single-transaction --variable ON_ERROR_STOP=1 --file /backups/2026-12-23-200000.sql --dbname "CHUOI_KET_NOI"
 ```
 
 Lỗi giữa chừng thì không có gì được ghi.

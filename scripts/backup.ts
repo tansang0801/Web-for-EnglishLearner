@@ -13,7 +13,8 @@ const shell = (command: string, cwd: string) =>
   spawnSync(command, { cwd, shell: true, stdio: command === 'docker info' ? 'ignore' : 'inherit' }).status === 0
 
 export function backup(root: string, run = shell): string {
-  const file = `backups/${new Date().toLocaleDateString('sv-SE')}.sql` // YYYY-MM-DD theo giờ máy
+  // YYYY-MM-DD-hhmmss theo giờ máy: có cả giờ để bản sau không đè bản tốt trước đó.
+  const file = `backups/${new Date().toLocaleString('sv-SE').replace(' ', '-').replaceAll(':', '')}.sql`
   const part = `${file}.part`
   mkdirSync(join(root, 'backups'), { recursive: true })
   // Ghi ra file tạm: lệnh hỏng vẫn để lại file rỗng hoặc dở, không được trông như bản sao lưu tốt.
