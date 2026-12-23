@@ -1,0 +1,224 @@
+import { createClient, isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js'
+import type { NewCard } from './importList.ts'
+import type { Progress } from './schedule.ts'
+import type { SessionCard } from './session.ts'
+
+export type Learner = { id: string; email: string }
+export type Deck = { id: string; name: string; description: string; isSample: boolean; enrolled: boolean }
+export type Card = NewCard & { id: string }
+export type HomeSummary = {
+  streak: number; levels: number[]; due: number; fresh: number
+  decks: { id: string; name: string; isSample: boolean; waiting: number }[]
+}
+
+type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'unknown'
+
+export class StoreError extends Error {
+  code: ErrorCode
+  constructor(message: string, code: ErrorCode = 'unknown') {
+    super(message)
+    this.code = code
+  }
+}
+
+const OFFLINE = 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'
+const PAGE = 1000 // Supabase trả tối đa 1.000 dòng mỗi lần.
+
+let client: SupabaseClient | undefined
+
+// Tạo khi dùng lần đầu, không phải lúc import, để lỗi thiếu biến hiện được trên trang.
+function connect(): SupabaseClient {
+  if (client) return client
+  const { VITE_SUPABASE_URL: url, VITE_SUPABASE_KEY: key } = import.meta.env
+  if (!url || !key) {
+    throw new StoreError(`Thiếu biến môi trường ${url ? 'VITE_SUPABASE_KEY' : 'VITE_SUPABASE_URL'}. Thêm vào file .env.local rồi chạy lại web.`)
+  }
+  return client = createClient(url, key, { auth: { flowType: 'pkce' } })
+}
+
+type Failure = { message: string; code?: string; details?: string | null }
+
+async function toStoreError({ message, code, details }: Failure, status: number): Promise<StoreError> {
+  if (message === 'limit_decks') return new StoreError(`Mỗi người có tối đa 50 bộ riêng, bạn đang có ${details}.`, message)
+  if (message === 'limit_cards') {
+    return new StoreError(`Mỗi người có tối đa 3.000 thẻ tự tạo, bạn đang có ${Number(details).toLocaleString('vi-VN')}.`, message)
+  }
+  if (message === 'bad_day') return new StoreError('Ngày giờ trên thiết bị đang sai. Chỉnh lại rồi thử tiếp.', message)
+  if (status === 0) return new StoreError(OFFLINE)
+  if (status === 401) return sessionError()
+  // Bộ từ hoặc thẻ vừa bị xóa ở nơi khác: 42501 do quyền truy cập, 23503 do khóa ngoại.
+  if (code === '42501' || code === '23503') return new StoreError('Bộ từ hoặc thẻ này không còn nữa.')
+  return new StoreError('Máy chủ đang gặp lỗi. Đợi một lát rồi thử lại.')
+}
+
+// Máy chủ không nhận phiên hiện tại. Chỉ đăng xuất khi chắc chắn không làm mới được, không phải vì mất mạng.
+async function sessionError(): Promise<StoreError> {
+  const { auth } = connect()
+  const { error } = await auth.refreshSession()
+  if (!error) return new StoreError('Phiên đăng nhập vừa được làm mới. Bấm thử lại.')
+  if (isAuthRetryableFetchError(error)) return new StoreError(OFFLINE)
+  await auth.signOut({ scope: 'local' })
+  return new StoreError('Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.')
+}
+
+async function run<T>(request: PromiseLike<{ data: T; error: Failure | null; status: number }>): Promise<T> {
+  const { data, error, status } = await request
+  if (error) throw await toStoreError(error, status)
+  return data
+}
+
+// Dòng đã bị xóa hoặc không thuộc về người học thì lệnh ghi trúng 0 dòng mà không báo lỗi.
+async function mustChange(request: Parameters<typeof run<unknown[] | null>>[0], what: string): Promise<void> {
+  if (!(await run(request))?.length) throw new StoreError(`${what} này không còn nữa hoặc bạn không sửa được.`)
+}
+
+const trimDeck = (name: string, description: string) => ({ name: name.trim(), description: description.trim() })
+const trimCard = ({ word, meaning, ipa, example }: NewCard): NewCard =>
+  ({ word: word.trim(), meaning: meaning.trim(), ipa: ipa.trim(), example: example.trim() })
+
+const toProgress = (row: any): Progress | null =>
+  row && { reviews: row.reviews, dueAt: new Date(row.due_at), strengthDays: row.strength_days, fsrs: row.fsrs }
+
+const DECK_COLUMNS = 'id, name, description, owner_id, enrollments(deck_id)'
+const toDeck = (row: any): Deck => ({
+  id: row.id, name: row.name, description: row.description,
+  isSample: row.owner_id === null, enrolled: row.enrollments.length > 0,
+})
+
+// Đăng nhập
+
+export function onLearnerChange(cb: (learner: Learner | null) => void): () => void {
+  const { data } = connect().auth.onAuthStateChange((_event, session) =>
+    cb(session && { id: session.user.id, email: session.user.email ?? '' }))
+  return () => data.subscription.unsubscribe()
+}
+
+// Còn tham số cũ trong URL thì lần đăng nhập sau quay về cũng bị coi là lỗi.
+function cleanUrl(): string {
+  const url = new URL(location.href)
+  for (const name of ['code', 'error', 'error_code', 'error_description']) url.searchParams.delete(name)
+  if (new URLSearchParams(url.hash.slice(1)).has('error')) url.hash = ''
+  return url.href
+}
+
+// Vì sao trang giới thiệu đang hiện, nếu là do lỗi: Google báo lỗi hay người học bấm hủy,
+// hoặc còn phiên nhưng mất mạng nên chưa làm mới được. Lỗi trong URL chỉ báo một lần.
+export async function signInProblem(): Promise<string | null> {
+  const { auth } = connect()
+  const { error: failed } = await auth.initialize()
+  const clean = cleanUrl()
+  if (failed && clean !== location.href) {
+    history.replaceState(history.state, '', clean)
+    return 'Chưa đăng nhập được. Bấm nút để thử lại.'
+  }
+  const { error } = await auth.getSession()
+  return isAuthRetryableFetchError(error) ? OFFLINE : null
+}
+
+export async function signIn(): Promise<void> {
+  const { error } = await connect().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: cleanUrl() } })
+  if (error) throw new StoreError('Chưa mở được trang đăng nhập Google. Thử lại.')
+}
+
+// Chỉ thiết bị này. Phiên trên máy bị xóa trước khi gọi mạng, nên mất mạng vẫn đăng xuất được.
+export async function signOut(): Promise<void> {
+  await connect().auth.signOut({ scope: 'local' })
+}
+
+export async function deleteAccount(): Promise<void> {
+  await run(connect().rpc('delete_account'))
+  await signOut()
+}
+
+// Học
+
+export async function homeSummary(day: string): Promise<HomeSummary> {
+  const { decks, ...rest } = await run(connect().rpc('home_summary', { p_day: day }))
+  return { ...rest, decks: decks.map(({ is_sample, ...deck }: any) => ({ ...deck, isSample: is_sample })) }
+}
+
+export async function sessionCards(day: string): Promise<SessionCard[]> {
+  const rows: any[] = await run(connect().rpc('session_cards', { p_day: day }))
+  return rows.map(({ is_sample, progress, ...card }) => ({ ...card, isSample: is_sample, progress: toProgress(progress) }))
+}
+
+export async function saveReview(
+  cardId: string, before: Progress | null, after: Progress, forgot: boolean, day: string,
+): Promise<'saved' | 'stale'> {
+  const saved = await run(connect().rpc('save_review', {
+    p_card_id: cardId, p_expected_reviews: before?.reviews ?? 0, p_due_at: after.dueAt.toISOString(),
+    p_strength_days: after.strengthDays, p_fsrs: after.fsrs, p_forgot: forgot, p_day: day,
+  }))
+  return saved ? 'saved' : 'stale'
+}
+
+export async function loadProgress(cardId: string): Promise<Progress | null> {
+  return toProgress(await run(connect().from('card_progress')
+    .select('reviews, due_at, strength_days, fsrs').eq('card_id', cardId).maybeSingle()))
+}
+
+// Bộ từ
+
+export async function listDecks(): Promise<Deck[]> {
+  return (await run(connect().from('decks').select(DECK_COLUMNS).order('created_at').order('id')))!.map(toDeck)
+}
+
+export async function getDeck(id: string): Promise<{ deck: Deck; cards: Card[] } | null> {
+  const db = connect()
+  const { data, error, status } = await db.from('decks').select(DECK_COLUMNS).eq('id', id).maybeSingle()
+  if (error && error.code !== '22P02') throw await toStoreError(error, status) // 22P02: mã trong URL không phải uuid
+  if (!data) return null
+  const cards: Card[] = []
+  for (let page: Card[]; ; ) {
+    page = (await run(db.from('cards').select('id, word, meaning, ipa, example').eq('deck_id', id)
+      .order('position').order('id').range(cards.length, cards.length + PAGE - 1)))!
+    cards.push(...page)
+    if (page.length < PAGE) return { deck: toDeck(data), cards }
+  }
+}
+
+export async function createDeck(name: string, description: string): Promise<string> {
+  const { id } = (await run(connect().from('decks').insert(trimDeck(name, description)).select('id').single()))!
+  try {
+    await setEnrolled(id, true)
+  } catch {
+    throw new StoreError('Đã tạo bộ từ nhưng chưa chọn học được. Mở bộ từ trong danh sách để chọn học.')
+  }
+  return id
+}
+
+export async function updateDeck(id: string, name: string, description: string): Promise<void> {
+  await mustChange(connect().from('decks').update(trimDeck(name, description)).eq('id', id).select('id'), 'Bộ từ')
+}
+
+export async function deleteDeck(id: string): Promise<void> {
+  await mustChange(connect().from('decks').delete().eq('id', id).select('id'), 'Bộ từ')
+}
+
+export async function countProgress(deckId: string): Promise<number> {
+  const { count, error, status } = await connect().from('card_progress')
+    .select('card_id, cards!inner(deck_id)', { count: 'exact', head: true }).eq('cards.deck_id', deckId)
+  // Không đoán là 0: số này hiện trong câu xác nhận xóa.
+  if (error || count === null) throw await toStoreError(error ?? { message: '' }, status)
+  return count
+}
+
+export async function addCards(deckId: string, cards: NewCard[], firstPosition: number): Promise<void> {
+  await run(connect().from('cards').insert(
+    cards.map((card, i) => ({ deck_id: deckId, ...trimCard(card), position: firstPosition + i }))))
+}
+
+export async function updateCard(id: string, card: NewCard): Promise<void> {
+  await mustChange(connect().from('cards').update(trimCard(card)).eq('id', id).select('id'), 'Thẻ')
+}
+
+export async function deleteCard(id: string): Promise<void> {
+  await mustChange(connect().from('cards').delete().eq('id', id).select('id'), 'Thẻ')
+}
+
+export async function setEnrolled(deckId: string, enrolled: boolean): Promise<void> {
+  const table = connect().from('enrollments')
+  await run(enrolled
+    ? table.upsert({ deck_id: deckId }, { onConflict: 'learner_id,deck_id', ignoreDuplicates: true })
+    : table.delete().eq('deck_id', deckId))
+}

@@ -1,0 +1,152 @@
+/* Mực tím trên giấy ô ly; đỏ là bút chấm bài, chỉ dùng cho lỗi và thao tác xóa. */
+:root {
+  color-scheme: light dark;
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --text: #1f1b2e;
+  --muted: #5a5670;
+  --ink: #4b2a8c;
+  --on-ink: #ffffff;
+  --red: #b3202c;
+  --line: #cdd2e3;
+  --field: #77738f;
+  --grid: #e6eaf5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17151f;
+    --surface: #211e2c;
+    --text: #ece9f5;
+    --muted: #aea9c2;
+    --ink: #c3b0f2;
+    --on-ink: #1d1433;
+    --red: #ff9d9d;
+    --line: #3b374c;
+    --field: #8a85a0;
+    --grid: #2a2638;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+header, main, footer {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  padding-block: 0.5rem;
+}
+
+nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+
+main { padding-block: 1.5rem 3rem; }
+
+h1, h2 { line-height: 1.25; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: 1.75rem; }
+h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; }
+p { margin: 0 0 1rem; }
+
+a { color: var(--ink); text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.brand, nav a, footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.brand { font-weight: 700; }
+.brand, nav a { text-decoration: none; }
+nav a[aria-current] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
+
+.muted { color: var(--muted); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { border-color: currentColor; }
+.button.primary { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.button.danger { border-color: var(--red); color: var(--red); }
+.button:disabled { opacity: 0.6; cursor: default; }
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.card, .flashcard {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+/* Ô ly nhạt hơn chữ rất nhiều để không làm mỏi mắt khi học lâu. */
+.flashcard {
+  margin-block: 2rem;
+  padding-block: 2rem;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+  text-align: center;
+}
+.flashcard > :last-child { margin-bottom: 0; }
+
+/* Từ tiếng Anh dùng chữ có chân như trong từ điển, để tách khỏi nghĩa tiếng Việt. */
+.word {
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font: 600 2.25rem/1.25 ui-serif, Charter, Cambria, "Noto Serif", serif;
+}
+
+.list { margin: 0 0 1rem; padding: 0; list-style: none; }
+.list > li { padding-block: 0.75rem; border-top: 1px solid var(--line); }
+.list > li:last-child { border-bottom: 1px solid var(--line); }
+
+.message { margin: 0 0 1rem; color: var(--muted); }
+.message.error {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--red);
+}
+.message > :last-child { margin-bottom: 0; }

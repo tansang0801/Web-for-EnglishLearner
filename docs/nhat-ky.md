@@ -51,3 +51,11 @@
 - Kiểm tra: `npx vitest run tests/access.test.ts tests/functions.test.ts`, `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 6 test fail, 18 pass (`tests/access.test.ts`); sau khi sửa 36/36 test của Task 4 pass, build không lỗi, không cảnh báo.
 - Đo trường hợp xấu nhất trong giới hạn (PGlite, 3.000 thẻ đầy ký tự 4 byte, `fsrs` gần 2.000 ký tự): một người học chiếm khoảng 25 MB.
+
+## 2026-12-23: Task 5, kho dữ liệu, đăng nhập và khung web
+
+- Làm: thêm `src/store.ts` (đăng nhập Google và mọi lệnh gọi Supabase), `src/useLoad.tsx`, `src/App.tsx`, `src/screens/Landing.tsx`, `src/styles.css`; sửa `src/main.tsx`. Test viết trước: `tests/store.test.ts`, `tests/app.test.tsx`.
+- Thêm ngoài kế hoạch: `signInProblem()` cho trang giới thiệu biết vì sao chưa đăng nhập được (Google báo lỗi, hoặc mất mạng nên chưa làm mới được phiên) và dọn tham số lỗi khỏi URL. Để nguyên thì `supabase-js` coi lần đăng nhập sau cũng là lỗi.
+- Kiểm tra: `npx vitest run tests/store.test.ts tests/app.test.tsx`, `npm test`, `npm run build`, chạy máy chủ dev với biến giả rồi gọi `/`, `/decks` và các file trong `src`; tính độ tương phản từ mã màu trong `styles.css`.
+- Kết quả: trước khi có code cả hai file test fail vì thiếu module; sau đó 23/23 test pass. `npm test` 8 file, 81 test pass; build không lỗi, không cảnh báo (JS 480 kB, gzip 139 kB). Máy chủ dev trả 200 cho mọi đường dẫn đã gọi. Độ tương phản chữ thấp nhất: 5,82:1 (sáng), 6,46:1 (tối).
+- Chưa kiểm: chưa có dự án Supabase nên chưa đăng nhập Google thật và chưa gọi database thật; chưa xem giao diện trên trình duyệt.

@@ -1,0 +1,73 @@
+import { Component, type ReactNode, useEffect, useState } from 'react'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
+import { Landing } from './screens/Landing.tsx'
+import { type Learner, onLearnerChange, StoreError } from './store.ts'
+import { Loading } from './useLoad.tsx'
+
+export function App() {
+  return <ErrorBoundary><BrowserRouter><Shell /></BrowserRouter></ErrorBoundary>
+}
+
+function Shell() {
+  const [learner, setLearner] = useState<Learner | null>() // undefined: chưa biết đã đăng nhập hay chưa
+  const { pathname } = useLocation()
+
+  useEffect(() => onLearnerChange(setLearner), [])
+  useEffect(() => { document.documentElement.scrollTop = 0 }, [pathname])
+
+  return (
+    <>
+      <header>
+        <Link className="brand" to="/">Học từ vựng</Link>
+        {learner && (
+          <nav aria-label="Chính">
+            <NavLink to="/" end>Trang chính</NavLink>
+            <NavLink to="/decks">Bộ từ</NavLink>
+            <NavLink to="/account">Tài khoản</NavLink>
+          </nav>
+        )}
+      </header>
+      <main>
+        {/* key: đổi người học thì mọi màn hình tải lại từ đầu */}
+        <Routes key={learner?.id}>
+          {/* Màn hình xem được khi chưa đăng nhập đặt ở đây. */}
+          {learner ? (
+            <>
+              {/* Màn hình cần đăng nhập đặt ở đây. */}
+              <Route path="*" element={<NotFound />} />
+            </>
+          ) : (
+            <Route path="*" element={learner === null ? <Landing /> : <Loading />} />
+          )}
+        </Routes>
+      </main>
+      <footer><Link to="/audio-credits">Nguồn âm thanh</Link></footer>
+    </>
+  )
+}
+
+const NotFound = () => (
+  <>
+    <h1>Không tìm thấy trang</h1>
+    <p>Đường dẫn này không có trong web. <Link to="/">Về trang chính</Link></p>
+  </>
+)
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { error?: unknown }> {
+  state: { error?: unknown } = {}
+  static getDerivedStateFromError = (error: unknown) => ({ error })
+
+  render() {
+    if (!('error' in this.state)) return this.props.children
+    const { error } = this.state
+    return (
+      <main>
+        <h1>Có lỗi xảy ra</h1>
+        <p className="message error" role="alert">
+          {error instanceof StoreError ? error.message : 'Tải lại trang để tiếp tục. Những lượt ôn đã lưu không bị mất.'}
+        </p>
+        <button className="button primary" onClick={() => location.reload()}>Tải lại trang</button>
+      </main>
+    )
+  }
+}
