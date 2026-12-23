@@ -168,3 +168,11 @@
 - Kết quả: 2 test fail trước khi làm, pass sau khi làm; `npm test` 13 file, 242 test pass; build không lỗi. Không tràn ngang, không lỗi console.
 - Trên dịch vụ thật: dự án Supabase đã tạo, nhận cả hai khóa. Lúc kiểm tra, Supabase báo Google chưa bật và email còn bật.
 - Chưa kiểm: đăng nhập Google thật; Google có nhận địa chỉ `pages.dev` hay không.
+
+## 2026-12-24: Đưa database và bộ mẫu lên Supabase thật
+
+- Cấu hình: Supabase Free, vùng Singapore (`ap-southeast-1`); Google bật, email và ẩn danh tắt.
+- Chạy: `npx supabase link`, `npx supabase db push --remote --dry-run`, `npx supabase db push --remote`; `npm run load-samples` hai lần; gọi thử 5 bảng và 4 hàm khi chỉ có khóa publishable.
+- Kết quả: migration `20261223000000_init.sql` đã có trên mạng. Sau hai lần nạp vẫn đúng 1 bộ, 50 thẻ, đủ 50 file MP3 tương ứng. Cả 14 lần gọi khi chưa đăng nhập (đọc và ghi 5 bảng, 4 hàm) đều bị từ chối, mã 42501.
+- Lỗi gặp: Google báo `invalid_client` vì Client ID dán vào Supabase thiếu dấu `-` ở giữa.
+- Chưa kiểm: đăng nhập Google thật, quyền giữa hai người học trên Supabase thật.
