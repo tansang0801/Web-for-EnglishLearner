@@ -183,3 +183,9 @@ details[open] > summary.button::after { margin-top: 0.25em; transform: rotate(-1
   color: var(--red);
 }
 .message > :last-child { margin-bottom: 0; }
+
+/* Thanh chỉ để trang trí: số thẻ đã có bằng chữ cho người dùng trình đọc màn hình. */
+.level { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.level > :first-child { flex: 0 0 8rem; }
+.bar { flex: 1 1 6rem; height: 0.75rem; background: var(--grid); }
+.bar > span { display: block; height: 100%; background: var(--ink); }

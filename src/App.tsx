@@ -1,7 +1,10 @@
 import { Component, lazy, type ReactNode, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router'
+import { Account } from './screens/Account.tsx'
+import { AudioCredits } from './screens/AudioCredits.tsx'
 import { DeckDetail } from './screens/DeckDetail.tsx'
 import { Decks } from './screens/Decks.tsx'
+import { Home } from './screens/Home.tsx'
 import { Landing } from './screens/Landing.tsx'
 import { type Learner, onLearnerChange, StoreError } from './store.ts'
 import { Loading } from './useLoad.tsx'
@@ -38,9 +41,12 @@ function Shell() {
         {/* key: đổi người học thì mọi màn hình tải lại từ đầu */}
         <Routes key={learner?.id}>
           {/* Màn hình xem được khi chưa đăng nhập đặt ở đây. */}
+          <Route path="/audio-credits" element={<AudioCredits />} />
           {learner ? (
             <>
               {/* Màn hình cần đăng nhập đặt ở đây. */}
+              <Route path="/" element={<Home />} />
+              <Route path="/account" element={<Account learner={learner} />} />
               <Route path="/decks" element={<Decks />} />
               <Route path="/decks/:id" element={<DeckDetail />} />
               <Route path="/study/flip" element={<Suspense fallback={<Loading />}><Study mode="flip" /></Suspense>} />

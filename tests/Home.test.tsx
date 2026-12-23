@@ -1,0 +1,182 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, expect, test, vi } from 'vitest'
+import { Account } from '../src/screens/Account.tsx'
+import { AudioCredits } from '../src/screens/AudioCredits.tsx'
+import { Home } from '../src/screens/Home.tsx'
+import * as store from '../src/store.ts'
+
+vi.mock('../src/store.ts', { spy: true })
+
+const summary = (over: Partial<store.HomeSummary> = {}): store.HomeSummary => ({
+  streak: 5, levels: [12, 8, 21, 34, 45], due: 18, fresh: 10,
+  decks: [
+    { id: 'd1', name: 'Giao tiếp cơ bản', isSample: true, waiting: 12 },
+    { id: 'd2', name: 'Từ ở lớp', isSample: false, waiting: 16 },
+  ],
+  ...over,
+})
+
+async function show(ui: React.ReactElement) {
+  await act(async () => { render(<MemoryRouter>{ui}</MemoryRouter>) })
+}
+const home = (over?: Partial<store.HomeSummary>) => {
+  vi.mocked(store.homeSummary).mockResolvedValue(summary(over))
+  return show(<Home />)
+}
+
+afterEach(() => {
+  cleanup()
+  vi.resetAllMocks()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+test('có dữ liệu: chuỗi ngày, 5 mức, số thẻ hôm nay, hai nút học và các bộ đang học', async () => {
+  await home()
+  expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
+  ;['Mức 1: 12 thẻ', 'Mức 2: 8 thẻ', 'Mức 3: 21 thẻ', 'Mức 4: 34 thẻ', 'Mức 5: 45 thẻ'].forEach(t => expect(screen.getByText(t)).toBeTruthy())
+  expect(screen.getByText('18 thẻ đến hạn · 10 thẻ mới')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Lật thẻ' }).getAttribute('href')).toBe('/study/flip')
+  expect(screen.getByRole('link', { name: 'Gõ từ' }).getAttribute('href')).toBe('/study/type')
+  expect(screen.getByRole('link', { name: 'Giao tiếp cơ bản' }).getAttribute('href')).toBe('/decks/d1')
+  expect(screen.getByText('Bộ mẫu · 12 thẻ')).toBeTruthy()
+  expect(screen.getByText('Bộ riêng · 16 thẻ')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Tạo bộ từ' }).getAttribute('href')).toBe('/decks')
+  expect(screen.getByRole('link', { name: 'Xem bộ mẫu' }).getAttribute('href')).toBe('/decks')
+})
+
+test('tải bằng ngày trên thiết bị', async () => {
+  await home()
+  expect(store.homeSummary).toHaveBeenCalledWith(expect.stringMatching(/^\d{4}-\d\d-\d\d$/))
+})
+
+test('chưa học bộ nào: lời dẫn và link tới /decks, không có nút học', async () => {
+  await home({ decks: [], due: 0, fresh: 0 })
+  expect(screen.getByRole('link', { name: 'Xem bộ mẫu' }).getAttribute('href')).toBe('/decks')
+  expect(screen.queryByRole('link', { name: 'Lật thẻ' })).toBeNull()
+  expect(screen.queryByRole('link', { name: 'Gõ từ' })).toBeNull()
+  expect(screen.queryByText('Hôm nay không còn thẻ nào')).toBeNull()
+})
+
+test('hết thẻ hôm nay: báo, không có nút học, vẫn thấy chuỗi, mức và bộ', async () => {
+  await home({ due: 0, fresh: 0 })
+  expect(screen.getByText('Hôm nay không còn thẻ nào')).toBeTruthy()
+  expect(screen.queryByRole('link', { name: 'Lật thẻ' })).toBeNull()
+  expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
+  expect(screen.getByText('Mức 5: 45 thẻ')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Từ ở lớp' })).toBeTruthy()
+})
+
+test('mọi mức bằng 0: vẫn hiện đủ, không lỗi chia cho 0', async () => {
+  await home({ levels: [0, 0, 0, 0, 0] })
+  expect(screen.getAllByText(/^Mức \d: 0 thẻ$/)).toHaveLength(5)
+  const bars = document.querySelectorAll<HTMLElement>('.bar > span')
+  expect(bars).toHaveLength(5)
+  bars.forEach(b => expect(b.style.width).not.toMatch(/NaN|Infinity/))
+})
+
+test('thanh theo mức lớn nhất', async () => {
+  await home()
+  const widths = [...document.querySelectorAll<HTMLElement>('.bar > span')].map(b => b.style.width)
+  expect(widths[4]).toBe('100%')
+  expect(parseFloat(widths[0])).toBeCloseTo((12 / 45) * 100)
+})
+
+test('tải lỗi: báo và thử lại được', async () => {
+  vi.mocked(store.homeSummary).mockRejectedValueOnce(new store.StoreError('Chưa kết nối được.')).mockResolvedValueOnce(summary())
+  await show(<Home />)
+  expect(screen.getByRole('alert').textContent).toContain('Chưa kết nối được.')
+  await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Thử lại' })))
+  expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
+})
+
+// Tài khoản
+
+const account = () => show(<Account learner={{ id: 'u1', email: 'an@example.com' }} />)
+const press = (name: string) => act(async () => { fireEvent.click(screen.getByRole('button', { name })) })
+
+test('tài khoản: hiện email, đăng xuất gọi signOut', async () => {
+  vi.mocked(store.signOut).mockResolvedValue()
+  await account()
+  expect(screen.getByText('an@example.com')).toBeTruthy()
+  await press('Đăng xuất')
+  expect(store.signOut).toHaveBeenCalled()
+})
+
+test('xóa tài khoản: từ chối hộp thoại thì không xóa', async () => {
+  const confirm = vi.fn(() => false)
+  vi.stubGlobal('confirm', confirm)
+  await account()
+  await press('Xóa tài khoản')
+  expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/bộ riêng.*tiến độ.*không (thể )?khôi phục/is))
+  expect(store.deleteAccount).not.toHaveBeenCalled()
+})
+
+test('xóa tài khoản: đồng ý thì xóa', async () => {
+  vi.stubGlobal('confirm', () => true)
+  vi.mocked(store.deleteAccount).mockResolvedValue()
+  await account()
+  await press('Xóa tài khoản')
+  expect(store.deleteAccount).toHaveBeenCalledTimes(1)
+})
+
+test('xóa tài khoản: lỗi thì báo, nút mở lại', async () => {
+  vi.stubGlobal('confirm', () => true)
+  vi.mocked(store.deleteAccount).mockRejectedValue(new store.StoreError('Chưa kết nối được.'))
+  await account()
+  await press('Xóa tài khoản')
+  expect(screen.getByRole('alert').textContent).toBe('Chưa kết nối được.')
+  expect((screen.getByRole('button', { name: 'Xóa tài khoản' }) as HTMLButtonElement).disabled).toBe(false)
+})
+
+test('đang xóa: hai nút bị khóa', async () => {
+  vi.stubGlobal('confirm', () => true)
+  vi.mocked(store.deleteAccount).mockReturnValue(new Promise(() => {}))
+  await account()
+  await press('Xóa tài khoản')
+  expect((screen.getByRole('button', { name: 'Xóa tài khoản' }) as HTMLButtonElement).disabled).toBe(true)
+  expect((screen.getByRole('button', { name: 'Đăng xuất' }) as HTMLButtonElement).disabled).toBe(true)
+})
+
+// Nguồn âm thanh
+
+const credit = { word: 'apple', author: 'Người Đọc', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', source: 'https://commons.wikimedia.org/wiki/File:En-us-apple.ogg' }
+const serveCredits = (json: () => Promise<unknown>) => vi.stubGlobal('fetch', vi.fn(async () => ({ json })))
+
+test('nguồn âm thanh: hiện từ, người đọc, giấy phép và nguồn dưới dạng link an toàn', async () => {
+  serveCredits(async () => [credit])
+  await show(<AudioCredits />)
+  expect(screen.getByText('apple')).toBeTruthy()
+  expect(screen.getByText(/Người Đọc/)).toBeTruthy()
+  const licence = screen.getByRole('link', { name: 'CC BY 4.0' })
+  expect(licence.getAttribute('href')).toBe(credit.licenseUrl)
+  expect(licence.getAttribute('rel')).toBe('noreferrer')
+  expect(screen.getByRole('link', { name: /commons\.wikimedia\.org/ }).getAttribute('href')).toBe(credit.source)
+  expect(fetch).toHaveBeenCalledWith('/audio/credits.json')
+})
+
+test('nguồn âm thanh: địa chỉ không phải http(s) chỉ hiện chữ, không thành link', async () => {
+  serveCredits(async () => [{ ...credit, licenseUrl: 'javascript:alert(1)', source: 'data:text/html,x' }])
+  await show(<AudioCredits />)
+  expect(screen.queryByRole('link')).toBeNull()
+  expect(screen.getByText(/CC BY 4.0/)).toBeTruthy()
+})
+
+test('nguồn âm thanh: máy chủ trả HTML thay vì JSON thì báo lỗi và thử lại được', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  serveCredits(async () => { throw new SyntaxError('Unexpected token <') })
+  await show(<AudioCredits />)
+  expect(screen.getByRole('alert')).toBeTruthy()
+  serveCredits(async () => [credit])
+  await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Thử lại' })))
+  expect(screen.getByText('apple')).toBeTruthy()
+})
+
+test('nguồn âm thanh: JSON không phải danh sách thì báo lỗi, không sập', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  serveCredits(async () => ({ error: 'not found' }))
+  await show(<AudioCredits />)
+  expect(screen.getByRole('alert')).toBeTruthy()
+})

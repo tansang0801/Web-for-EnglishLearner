@@ -93,3 +93,10 @@
 - Làm: thoát buổi học khi lượt ôn đang lưu mà lưu lỗi thì hiện hộp thoại báo; đồng hồ sai ngày thì "Thử lại" tính lại theo giờ đã chỉnh; gửi lại sau khi mất câu trả lời thì nhận ra lượt ôn của chính mình, không báo nhầm; lưu lượt ôn và tải tiến độ quá 15 giây thì báo mất mạng; dừng tiếng khi qua thẻ khác hoặc thoát; nhắc tắt bộ gõ được đọc lại ở lần sau; gõ sai hiện "Sai."; thẻ mới luôn nằm trong màn hình; bỏ khung quanh phần chữ nhận tiêu điểm. Sửa câu báo tương ứng trong kế hoạch.
 - Kiểm tra: `npx vitest run tests/Study.test.tsx tests/store.test.ts`, `npm test`, `npm run build`; cố ý làm hỏng code theo 8 cách rồi chạy lại test.
 - Kết quả: trước khi sửa 10 test fail, 46 pass; sau khi sửa 56/56 pass. Cả 8 cách làm hỏng đều bị test phát hiện. `npm test` 10 file, 148 test pass; build không lỗi, không cảnh báo. Vị trí cuộn, khung tiêu điểm và âm thanh chưa xem lại trên trình duyệt.
+
+## 2026-12-23: Task 8, trang chính, tài khoản, nguồn âm thanh
+
+- Làm: thêm `src/screens/Home.tsx` (chuỗi ngày, 5 mức có thanh CSS kèm số bằng chữ, thẻ đến hạn và thẻ mới, nút Lật thẻ và Gõ từ là link, danh sách bộ đang học), `Account.tsx` (email, đăng xuất, xóa tài khoản có hộp xác nhận), `AudioCredits.tsx` (đọc `/audio/credits.json`, chỉ link http/https, `rel="noreferrer"`); thêm đường dẫn `/`, `/account`, `/audio-credits` (cái cuối xem được cả khi chưa đăng nhập); thêm 4 lớp CSS cho thanh mức. Test viết trước: `tests/Home.test.tsx` (16 test, gồm trang chính, tài khoản, nguồn âm thanh).
+- Kiểm tra: `npx vitest run tests/Home.test.tsx`, `npm test`, `npm run build`.
+- Kết quả: trước khi có code file test fail vì thiếu module; sau đó 16/16 pass. `npm test` 11 file, 164 test pass; build không lỗi, không cảnh báo.
+- Chưa kiểm: chưa xem giao diện trên trình duyệt (kể cả màn 375 px); `/audio/credits.json` chưa có (Task 9), nên trang nguồn âm thanh hiện lỗi tải kèm "Thử lại" cho tới lúc đó; chưa chạy với Supabase thật.

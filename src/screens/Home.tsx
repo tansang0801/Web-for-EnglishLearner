@@ -1,0 +1,57 @@
+import { Link } from 'react-router'
+import { localDay } from '../session.ts'
+import { homeSummary } from '../store.ts'
+import { useLoad } from '../useLoad.tsx'
+
+export function Home() {
+  const { data, view, reloadError } = useLoad(() => homeSummary(localDay(new Date())), [])
+  if (view) return view
+  const { streak, levels, due, fresh, decks } = data!
+  const biggest = Math.max(...levels, 1) // 1 để mọi mức bằng 0 không chia cho 0
+  return (
+    <>
+      <h1>Trang chính</h1>
+      {reloadError}
+      {decks.length === 0 ? (
+        <p>Bạn chưa học bộ nào. Chọn một bộ mẫu để bắt đầu.</p>
+      ) : (
+        <>
+          <p>Chuỗi: {streak} ngày</p>
+          <h2>Độ thuộc</h2>
+          <ul className="list">
+            {levels.map((count, i) => (
+              <li key={i} className="level">
+                <span>Mức {i + 1}: {count} thẻ</span>
+                <span className="bar" aria-hidden="true"><span style={{ width: `${(count / biggest) * 100}%` }} /></span>
+              </li>
+            ))}
+          </ul>
+          {due + fresh === 0 ? (
+            <p>Hôm nay không còn thẻ nào</p>
+          ) : (
+            <>
+              <p>{due} thẻ đến hạn · {fresh} thẻ mới</p>
+              <div className="actions">
+                <Link className="button primary" to="/study/flip">Lật thẻ</Link>
+                <Link className="button primary" to="/study/type">Gõ từ</Link>
+              </div>
+            </>
+          )}
+          <h2>Đang học</h2>
+          <ul className="list">
+            {decks.map(deck => (
+              <li key={deck.id}>
+                <p><Link to={`/decks/${deck.id}`}>{deck.name}</Link></p>
+                <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {deck.waiting} thẻ</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div className="actions">
+        <Link className="button" to="/decks">Tạo bộ từ</Link>
+        <Link className="button" to="/decks">Xem bộ mẫu</Link>
+      </div>
+    </>
+  )
+}
