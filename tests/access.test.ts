@@ -3,7 +3,8 @@ import { beforeAll, beforeEach, expect, test } from 'vitest'
 import { A, addDeck, as, B, createDb, resetDb } from './db.ts'
 
 const TABLES = ['decks', 'cards', 'enrollments', 'card_progress', 'daily_stats']
-const SAVE = `select save_review($1, $2, now(), 1, '{}', false, (now() at time zone 'utc')::date) as saved`
+const TODAY = `(now() at time zone 'utc')::date`
+const SAVE = `select save_review($1, $2, now(), 1, '{}', false, ${TODAY}) as saved`
 
 let db: PGlite
 let own: Awaited<ReturnType<typeof addDeck>>
@@ -19,7 +20,7 @@ beforeEach(async () => {
   for (const [learner, deck] of [[A, own], [B, other]] as const) {
     await db.query('insert into enrollments values ($1, $2)', [learner, deck.id])
     await db.query(`insert into card_progress values ($1, $2, 1, now(), 1, '{}')`, [learner, deck.cards[0]])
-    await db.query(`insert into daily_stats values ($1, '2026-01-01', 1, 0, 1)`, [learner])
+    await db.query(`insert into daily_stats values ($1, ${TODAY}, 1, 0, 1)`, [learner])
   }
 })
 
@@ -30,8 +31,8 @@ const count = async (sql: string) => (await db.query<{ n: number }>(`select coun
 /** Lệnh của A không đổi được gì: hoặc bị từ chối, hoặc chạm 0 dòng. */
 async function changesNothing(sql: string, params: unknown[]) {
   const before = await dump()
-  const affected = await asA(sql, params).then((r) => r.affectedRows, () => 0)
-  expect(affected, sql).toBe(0)
+  const result = await asA(sql, params).then((r) => r.affectedRows, (e: Error) => e.message)
+  expect(String(result), sql).toMatch(/^0$|row-level security|permission denied/)
   expect(await dump(), sql).toEqual(before)
 }
 
@@ -101,7 +102,7 @@ test('A ghi thẳng vào bảng tiến độ và thống kê cũng không chạm
   await changesNothing('update card_progress set card_id = $1', [other.cards[0]])
   await changesNothing(`insert into card_progress values ($1, $2, 1, now(), 1, '{}')`, [B, sample.cards[0]])
   await changesNothing(`insert into card_progress values ($1, $2, 1, now(), 1, '{}')`, [A, other.cards[0]])
-  await changesNothing('insert into daily_stats values ($1, current_date, 1, 0, 0)', [B])
+  await changesNothing(`insert into daily_stats values ($1, ${TODAY} - 1, 1, 0, 0)`, [B])
 })
 
 test('A không ghi được thống kê cho ngày tùy ý để làm đầy database', async () => {
@@ -173,12 +174,40 @@ test('nạp bộ mẫu bằng service_role không vướng giới hạn', async 
   expect(await count(`cards where deck_id = '${sample.id}'`)).toBe(3101)
 })
 
-test('nội dung quá dài hoặc rỗng bị từ chối', async () => {
-  const addWord = (word: string) =>
-    asA(`insert into cards (deck_id, word, meaning, position) values ($1, $2, 'x', 1)`, [own.id, word])
-  await expect(addWord('x'.repeat(101))).rejects.toThrow('check constraint')
-  await expect(addWord('')).rejects.toThrow('check constraint')
-  await expect(addWord('  ')).rejects.toThrow('check constraint')
-  await addWord('x'.repeat(100))
-  await expect(asA('update card_progress set fsrs = $1', [JSON.stringify({ x: 'x'.repeat(2000) })])).rejects.toThrow('check constraint')
+/** Hai lệnh ghi một giá trị vào một cột: thêm dòng mới và sửa dòng có sẵn của A. */
+const writes = (table: 'decks' | 'cards', column: string, value: string) => {
+  const row = { ...(table === 'decks' ? { name: 'x' } : { deck_id: own.id, word: 'x', meaning: 'x', position: 1 }), [column]: value }
+  const params = Object.values(row)
+  return [
+    () => asA(`insert into ${table} (${Object.keys(row)}) values (${params.map((_, i) => `$${i + 1}`)})`, params),
+    () => asA(`update ${table} set ${column} = $1 where id = $2`, [value, table === 'decks' ? own.id : own.cards[0]]),
+  ]
+}
+
+test('nội dung dài đúng bằng mọi giới hạn được nhận', async () => {
+  const text = (length: number) => 'ư'.repeat(length)
+  await asA('insert into decks (name, description) values ($1, $2)', [text(100), text(500)])
+  await asA('insert into cards (deck_id, word, meaning, ipa, example, position) values ($1, $2, $3, $4, $5, 1)',
+    [own.id, text(100), text(300), text(100), text(500)])
+})
+
+test.each([
+  ['decks', 'name', 100], ['decks', 'description', 500],
+  ['cards', 'word', 100], ['cards', 'meaning', 300], ['cards', 'ipa', 100], ['cards', 'example', 500],
+] as const)('%s.%s dài hơn %i ký tự bị từ chối, kể cả khi phần thừa là khoảng trắng', async (table, column, limit) => {
+  for (const value of ['x'.repeat(limit + 1), 'x' + ' '.repeat(limit), ' '.repeat(limit) + 'x'])
+    for (const write of writes(table, column, value)) await expect(write()).rejects.toThrow('check constraint')
+})
+
+test.each([['decks', 'name'], ['cards', 'word'], ['cards', 'meaning']] as const)('%s.%s phải có ký tự nhìn thấy được', async (table, column) => {
+  for (const value of ['', '  ', '\t', '\n', '\r\n', '\u00a0', ' \u00a0\t'])
+    for (const write of writes(table, column, value))
+      await expect(write(), JSON.stringify(value)).rejects.toThrow('check constraint')
+})
+
+test('fsrs dài hơn 2.000 ký tự bị từ chối', async () => {
+  const update = (length: number) =>
+    asA('update card_progress set fsrs = $1', [JSON.stringify({ x: 'x'.repeat(length - '{"x": ""}'.length) })])
+  expect((await update(2000)).affectedRows).toBe(1)
+  await expect(update(2001)).rejects.toThrow('check constraint')
 })

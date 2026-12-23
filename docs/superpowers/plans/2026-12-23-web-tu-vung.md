@@ -221,14 +221,14 @@ delete_account() returns void
 create table decks (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid default auth.uid() references auth.users on delete cascade,  -- null: bộ mẫu
-  name text not null check (length(trim(name)) between 1 and 100),
+  name text not null check (length(name) <= 100 and name ~ '[^\s\u00a0]'),
   description text not null default '' check (length(description) <= 500),
   created_at timestamptz not null default now());
 create table cards (
   id uuid primary key default gen_random_uuid(),
   deck_id uuid not null references decks on delete cascade,
-  word text not null check (length(trim(word)) between 1 and 100),
-  meaning text not null check (length(trim(meaning)) between 1 and 300),
+  word text not null check (length(word) <= 100 and word ~ '[^\s\u00a0]'),
+  meaning text not null check (length(meaning) <= 300 and meaning ~ '[^\s\u00a0]'),
   ipa text not null default '' check (length(ipa) <= 100),
   example text not null default '' check (length(example) <= 500),
   position int not null);
