@@ -30,3 +30,11 @@
 - Làm: `review` không còn đưa cho thư viện thời điểm sớm hơn lượt ôn cuối (hai thiết bị lệch giờ quanh 00:00 UTC làm `ts-fsrs` ném lỗi); `advance` với hàng đợi rỗng trả về rỗng; thêm test `previewDue` cho thẻ chưa có tiến độ.
 - Kiểm tra: `npx vitest run tests/schedule.test.ts tests/session.test.ts`, `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 3 test fail (2 lỗi `elapsedDays must be finite and non-negative`, 1 hàng đợi có thẻ giả), 7 pass; sau khi sửa 10/10 test của Task 3 pass, `npm test` 4 file, 20 test pass, build không lỗi, không cảnh báo.
+
+## 2026-12-23: Task 4, database
+
+- Làm: thêm `supabase/migrations/20261223000000_init.sql` (5 bảng, quyền truy cập, giới hạn 50 bộ và 3.000 thẻ, 4 hàm), `tests/db.ts`, `tests/access.test.ts`, `tests/functions.test.ts`. Viết test trước, thấy fail vì chưa có migration rồi mới viết. Thêm ngoài kế hoạch: khóa theo người học khi kiểm giới hạn, và chỉ cho ghi `daily_stats` trong khoảng 1 ngày quanh ngày của database.
+- Kiểm tra: `npx vitest run tests/access.test.ts tests/functions.test.ts`, `npm test`, `npm run build`; cố ý làm hỏng migration theo 25 cách rồi chạy lại test; chạy migration trên PostgreSQL 18 tạm trên máy để thử hai kết nối cùng lúc (PGlite chỉ có một kết nối).
+- Kết quả: 26/26 test của Task 4 pass; `npm test` 6 file, 46 test pass; build không lỗi, không cảnh báo. Cả 25 cách làm hỏng đều bị test phát hiện. Trên PostgreSQL 18: 8 kết nối cùng lưu một lượt ôn thì đúng 1 được lưu; hai lệnh cùng thêm 2.000 thẻ thì lệnh sau bị chặn `limit_cards`.
+- Dung lượng (PGlite, 10.000 dòng `card_progress`, `fsrs` từ `review()` sau 1 đến 6 lượt ôn, JSON trung bình 263 ký tự): **521 byte mỗi dòng** khi vừa thêm (bảng 432, index 85). Sau 5 lần sửa toàn bộ bảng, `vacuum` sau mỗi lần: 981 byte.
+- Chưa kiểm: chưa chạy trên dự án Supabase thật.

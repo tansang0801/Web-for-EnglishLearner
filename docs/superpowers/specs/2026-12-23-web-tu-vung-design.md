@@ -170,7 +170,7 @@ Khóa công khai của Supabase nằm trong web là bình thường. Khóa quả
 ### Giới hạn để không đầy
 - Mỗi người tối đa 50 bộ riêng và 3.000 thẻ tự tạo, database tự chặn.
 - Độ dài: từ 100, nghĩa 300, phiên âm 100, ví dụ 500 ký tự.
-- Ước lượng khoảng 1 KB cho mỗi thẻ mỗi người học (**chưa đo**). Khi có dữ liệu thử sẽ đo lại.
+- Mỗi tiến độ (một người học với một thẻ) chiếm **521 byte**, đo ngày 2026-12-23 trên PGlite với 10.000 dòng `card_progress` vừa thêm, `fsrs` thật, tính cả hai index. Theo số này 500 MB chứa được khoảng **950 người học có tiến độ ở 1.000 thẻ**. Trường hợp xấu, mọi dòng bị sửa đồng loạt 5 lần, là 981 byte, tức khoảng 500 người. Chưa tính nội dung thẻ tự tạo, các bảng khác và phần Supabase tự dùng, nên số thật sẽ thấp hơn.
 
 ## 6. Cách chia code
 
