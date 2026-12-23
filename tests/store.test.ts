@@ -269,12 +269,29 @@ test('hết phiên lúc tải trang: không nhắc tới lượt ôn', async () 
   expect(await store.signInProblem()).toBe(ENDED)
 })
 
-test.each(['signOut', 'deleteAccount'] as const)('%s: trang giới thiệu không báo gì', async leave => {
-  serve(() => json(null, 204))
+const fresh = { access_token: 'b', refresh_token: 'r2', token_type: 'bearer', expires_in: 3600, user: { id: 'u1', email: 'an@example.com' } }
+test.each([
+  ['signOut', 3600], ['signOut', 60], ['signOut', -10],
+  ['deleteAccount', 3600], ['deleteAccount', 60], ['deleteAccount', -10],
+] as const)('%s khi token còn %i giây: trang giới thiệu không báo gì', async (leave, secondsLeft) => {
+  serve(({ path }) => path === '/auth/v1/token' ? json(fresh) : json(null, 204))
   const seen = await signedIn()
+  saveSession(secondsLeft)
   await store[leave]()
+  expect(calls.some(c => c.path === '/auth/v1/token')).toBe(secondsLeft < 90)
   expect(seen).toHaveBeenLastCalledWith(null)
   expect(await store.signInProblem()).toBeNull()
+})
+
+test('tự đăng xuất rồi đăng nhập lại: mất phiên giữa chừng vẫn được giải thích', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  serve(() => json(null, 204))
+  await signedIn()
+  await store.signOut()
+  serve(refuse)
+  await signedIn()
+  await expect(store.saveReview('c1', null, after, false, '2026-12-23')).rejects.toMatchObject({ code: 'signed_out' })
+  expect(await store.signInProblem()).toContain(ENDED)
 })
 
 test('mất mạng lúc làm mới phiên thì không đăng xuất, trang giới thiệu nói rõ là do mạng', async () => {

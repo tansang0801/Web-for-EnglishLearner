@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, test, vi } from 'vitest'
+import { backup } from '../scripts/backup.ts'
 import { fetchAudio } from '../scripts/fetch-audio.ts'
 import { loadSamples } from '../scripts/load-samples.ts'
 import { checkAudio, readDecks } from '../scripts/samples.ts'
@@ -284,3 +285,43 @@ test('dữ liệu gửi đi cho bộ mẫu thật vào được database bằng 
   expect(total.rows).toEqual([{ cards: 50, positions: 50, sample_decks: 1 }])
   await db.close()
 }, 60_000)
+
+// backup
+
+// Giả lệnh ngoài: supabase ghi file tạm rồi thành công hoặc hỏng, docker info trả theo docker.
+function dumping(ok: boolean, docker = true) {
+  const root = mkdtempSync(join(tmpdir(), 'backup-'))
+  roots.push(root)
+  const commands: string[] = []
+  const run = (command: string, cwd: string) => {
+    commands.push(command)
+    if (command === 'docker info') return docker
+    writeFileSync(join(cwd, command.split(' -f ')[1]!), ok ? 'mới' : '')
+    return ok
+  }
+  return { root, run, commands, files: () => readdirSync(join(root, 'backups')) }
+}
+
+test('backup: ghi phần dữ liệu của database trên mạng ra file mang ngày theo giờ máy', () => {
+  vi.useFakeTimers({ now: new Date('2026-12-23T18:00:00Z') }) // 01:00 ngày 24 giờ Việt Nam
+  const { root, run, commands, files } = dumping(true)
+  expect(backup(root, run)).toBe('backups/2026-12-24.sql')
+  vi.useRealTimers()
+  expect(files()).toEqual(['2026-12-24.sql'])
+  expect(commands).toHaveLength(1)
+  expect(commands[0]).toContain('supabase db dump --remote --data-only --schema public,auth ')
+  expect(commands[0]).toContain('auth.sessions,auth.refresh_tokens')
+})
+
+test.each([
+  ['Docker đang chạy', true, /^Chưa sao lưu được(?!.*Docker Desktop chưa chạy)/],
+  ['Docker không chạy', false, /Docker Desktop chưa chạy/],
+])('backup: lệnh hỏng khi %s thì không để lại file dở và giữ bản cũ cùng ngày', (_, docker, message) => {
+  const { root, run, files } = dumping(false, docker)
+  const day = new Date().toLocaleDateString('sv-SE')
+  mkdirSync(join(root, 'backups'))
+  writeFileSync(join(root, `backups/${day}.sql`), 'cũ')
+  expect(() => backup(root, run)).toThrow(message)
+  expect(files()).toEqual([`${day}.sql`])
+  expect(readFileSync(join(root, `backups/${day}.sql`), 'utf8')).toBe('cũ')
+})

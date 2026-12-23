@@ -349,7 +349,7 @@ export function useHasEnglishVoice(): boolean
   - Gõ từ, thẻ đã có tiến độ: không có nút nghe và không thấy từ trước khi trả lời. Đúng thì lưu `good`; sai hoặc "Không nhớ" thì lưu `again` và hiện "Bạn gõ: …", "Đúng: …".
   - Gõ `trê` cho `tree`: thấy "Có vẻ bộ gõ tiếng Việt đang bật", `saveReview` không được gọi, gõ lại được.
   - Gõ từ, thẻ mới: hiện dạng lật thẻ.
-  - Hết thẻ: thấy "Xong buổi học" và số thẻ đã ôn. Không có thẻ nào: thấy "Hôm nay không còn thẻ nào".
+  - Hết thẻ: thấy "Xong buổi học" và số thẻ đã ôn. Không có thẻ nào: thấy "Hiện không còn thẻ nào cần học."
 - [ ] **Step 2:** `npx vitest run tests/Study.test.tsx`. Expected: FAIL.
 - [ ] **Step 3: Viết `speech.ts`.** Bộ mẫu phát `/audio/<id>.mp3`, lỗi thì chuyển sang giọng trình duyệt. Bộ riêng dùng giọng `en-*`; nghe sự kiện `voiceschanged` vì danh sách giọng tải chậm. Nút nghe của bộ riêng ẩn khi không có giọng tiếng Anh.
 - [ ] **Step 4: Viết `Study.tsx`.** Gõ từ: lưu ngay khi trả lời, "Tiếp tục" chỉ bấm được khi đã lưu xong. Ô gõ có `lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"` để bàn phím không gợi ý đáp án. Gợi ý có `aria-label` dạng "Bắt đầu bằng a, 7 chữ cái". Kết quả nằm trong vùng `role="status"`. `now` và `day` lấy lại ở mỗi lượt ôn để qua nửa đêm vẫn đúng ngày.
@@ -364,7 +364,7 @@ export function useHasEnglishVoice(): boolean
 
 **Interfaces — Consumes:** `homeSummary`, `signOut`, `deleteAccount`, `/audio/credits.json` (Task 9): `{ word: string; author: string; license: string; licenseUrl: string; source: string }[]`
 
-- [ ] **Step 1: Viết test:** có dữ liệu mẫu thì thấy "Chuỗi: 5 ngày", đủ 5 mức kèm số, "18 thẻ đến hạn · 10 thẻ mới", hai nút học. Không có bộ nào đang học: thấy lời dẫn và link tới `/decks`, không có nút học. `due + fresh = 0`: thấy "Hôm nay không còn thẻ nào", không có nút học.
+- [ ] **Step 1: Viết test:** có dữ liệu mẫu thì thấy "Chuỗi: 5 ngày", đủ 5 mức kèm số, "18 thẻ đến hạn · 10 thẻ mới", hai nút học. Không có bộ nào đang học: thấy lời dẫn và link tới `/decks`, không có nút học. `due + fresh = 0`: thấy "Hiện không còn thẻ nào cần học.", không có nút học.
 - [ ] **Step 2:** `npx vitest run tests/Home.test.tsx`. Expected: FAIL.
 - [ ] **Step 3: Viết ba màn hình.** Biểu đồ là danh sách có số và thanh CSS, không dùng thư viện. Xóa tài khoản: `window.confirm` nêu rõ mất toàn bộ bộ riêng và tiến độ, không khôi phục được.
 - [ ] **Step 4:** `npm test && npm run build`. Expected: tất cả PASS, build không lỗi.

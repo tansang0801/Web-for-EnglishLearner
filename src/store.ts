@@ -106,14 +106,15 @@ const toDeck = (row: any): Deck => ({
 
 // Đăng nhập
 
-let signedIn = false // người học đang dùng web; tự đăng xuất thì về false trước khi phiên mất
+let signedIn = false // người học đang dùng web
+let leaving = false // đang tự đăng xuất: phiên mất lúc này không cần giải thích
 let saving = 0 // số lượt ôn đang gửi
 let ended: string | null = null // phiên mất giữa chừng: câu để trang giới thiệu nói một lần
 
 export function onLearnerChange(cb: (learner: Learner | null) => void): () => void {
   const { data } = connect().auth.onAuthStateChange((_event, session) => {
     if (session) ended = null
-    else if (signedIn) ended = saving ? `${ENDED} Lượt ôn vừa rồi có thể chưa lưu được.` : ENDED
+    else if (signedIn && !leaving) ended = saving ? `${ENDED} Lượt ôn vừa rồi có thể chưa lưu được.` : ENDED
     signedIn = !!session
     cb(session && { id: session.user.id, email: session.user.email ?? '' })
   })
@@ -152,8 +153,13 @@ export async function signIn(): Promise<void> {
 
 // Chỉ thiết bị này. Phiên trên máy bị xóa trước khi gọi mạng, nên mất mạng vẫn đăng xuất được.
 export async function signOut(): Promise<void> {
-  signedIn = false
-  await connect().auth.signOut({ scope: 'local' })
+  // Cờ riêng, vì token sắp hết hạn thì thư viện làm mới trước khi đăng xuất và báo có phiên trở lại.
+  leaving = true
+  try {
+    await connect().auth.signOut({ scope: 'local' })
+  } finally {
+    leaving = false
+  }
 }
 
 export async function deleteAccount(): Promise<void> {

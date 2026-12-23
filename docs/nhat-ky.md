@@ -139,3 +139,14 @@
 - Kiểm tra: `npx vitest run tests/functions.test.ts tests/Study.test.tsx tests/Home.test.tsx`, `npm test`, `npm run build`; đo trên PGlite với 3.000 thẻ trong 6 bộ, mỗi trường hợp gọi 21 lần.
 - Kết quả: trước khi sửa 8 test fail, 70 pass; sau đó `npm test` 13 file, 233 test pass; build không lỗi, không cảnh báo. Thời gian giữa (chậm nhất): 3.000 thẻ mới, `session_cards` 9,9 ms (15,8), `home_summary` 11,8 ms (14,1); 1.500 thẻ mới và 1.500 thẻ chưa đến hạn, 13,2 ms (15,0) và 14,0 ms (16,2). SQL cũ ở trường hợp đầu: 7,7 ms và 9,6 ms.
 - Chưa kiểm: chưa chạy và chưa đo trên Supabase thật. Mỗi lần mở buổi học lại chia từ bộ chọn học trước, nên ai học từng ít thẻ một rồi thoát thì bộ đó được nhiều hơn một chút.
+
+## 2026-12-23: Task 10a, phần chuẩn bị đưa lên mạng không cần tài khoản
+
+- Làm:
+  - Sửa lỗi tự đăng xuất khi token sắp hoặc đã hết hạn mà trang giới thiệu vẫn nói "Phiên đăng nhập đã hết…".
+  - `supabase/` từ `npx supabase init` (CLI 3.8.0). CLI này tạo `config.jsonc`, không phải `config.toml` như kế hoạch ghi; không hỏi và không ghi khóa nào.
+  - `npm run backup` (`scripts/backup.ts`): dữ liệu của `public` và `auth`, bỏ phiên đăng nhập, mã dùng một lần và nhật ký đăng nhập; ghi qua file tạm; báo khi Docker Desktop chưa chạy.
+  - `README.md` cho chủ dự án; sửa hai chỗ trong kế hoạch còn câu "Hôm nay không còn thẻ nào".
+- Kiểm tra: `npx vitest run tests/store.test.ts`, `npx vitest run tests/scripts.test.ts`, `npm test`, `npm run build`; `npx supabase db dump --help` và `--dry-run`; `npm run backup` khi dự án chưa nối và Docker Desktop đang tắt.
+- Kết quả: hai test đăng xuất (token còn 60 giây và đã hết hạn) fail trước khi sửa, pass sau khi sửa. `npm test` 13 file, 241 test pass; build không lỗi, không cảnh báo. `npm run backup` chạy thật báo lỗi đúng và không để lại file. Khi lỗi, CLI vẫn tạo file rỗng ở đường dẫn đích, nên cần file tạm.
+- Chưa kiểm: chưa sao lưu, khôi phục, đưa lên mạng hay đăng nhập trên dịch vụ thật.
