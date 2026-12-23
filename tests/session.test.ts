@@ -1,0 +1,22 @@
+import { expect, test } from 'vitest'
+import { advance, localDay, type SessionCard } from '../src/session.ts'
+
+const now = new Date('2026-12-23T10:00:00Z')
+const card = (id: string): SessionCard => ({ id, isSample: false, progress: null, word: id, meaning: id, ipa: '', example: '' })
+const [a, b] = [card('a'), card('b')]
+const dueIn = (minutes: number) => ({ reviews: 1, dueAt: new Date(now.getTime() + minutes * 60000), strengthDays: 1, fsrs: {} })
+const ids = (queue: SessionCard[]) => queue.map(c => c.id)
+
+test('thẻ hẹn lại trong 20 phút quay lại cuối buổi học', () => {
+  expect(ids(advance([a, b], dueIn(10), now))).toEqual(['b', 'a'])
+  expect(advance([a, b], dueIn(10), now)[1].progress).toEqual(dueIn(10))
+  expect(ids(advance([a, b], dueIn(20), now))).toEqual(['b', 'a'])
+  expect(ids(advance([a, b], dueIn(21), now))).toEqual(['b'])
+  expect(ids(advance([a, b], null, now))).toEqual(['b'])
+  expect(ids(advance([a], dueIn(1), now))).toEqual(['a'])
+})
+
+test('localDay theo giờ thiết bị', () => {
+  expect(localDay(new Date('2026-12-23T16:59:59Z'))).toBe('2026-12-23')
+  expect(localDay(new Date('2026-12-23T17:00:00Z'))).toBe('2026-12-24')
+})
