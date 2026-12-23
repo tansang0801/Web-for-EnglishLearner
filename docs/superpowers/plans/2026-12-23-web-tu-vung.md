@@ -345,7 +345,7 @@ export function useHasEnglishVoice(): boolean
   - Lật thẻ: nghĩa chỉ hiện sau khi bấm "Lật thẻ"; bấm "Nhớ" gọi `saveReview` một lần rồi sang thẻ sau.
   - Bấm "Nhớ" hai lần liên tiếp: `saveReview` chỉ được gọi một lần.
   - `saveReview` lỗi: vẫn ở thẻ cũ, thấy "Chưa lưu được", "Thử lại", "Bỏ qua thẻ này". "Thử lại" gửi đúng tiến độ cũ, không tính lại. "Bỏ qua" sang thẻ sau.
-  - `'stale'`: gọi `loadProgress`, thấy "Thẻ này vừa được ôn ở thiết bị khác", sang thẻ sau. `loadProgress` trả `null`: bỏ thẻ khỏi buổi học.
+  - `'stale'`: gọi `loadProgress`, thấy "Thẻ này đã được ôn ở nơi khác, nên web lấy tiến độ mới và đi tiếp.", sang thẻ sau. Tiến độ tải về trùng `reviews` và `dueAt` với kết quả vừa gửi thì là lượt ôn của chính mình đã lưu: không báo gì. `loadProgress` trả `null`: bỏ thẻ khỏi buổi học.
   - Gõ từ, thẻ đã có tiến độ: không có nút nghe và không thấy từ trước khi trả lời. Đúng thì lưu `good`; sai hoặc "Không nhớ" thì lưu `again` và hiện "Bạn gõ: …", "Đúng: …".
   - Gõ `trê` cho `tree`: thấy "Có vẻ bộ gõ tiếng Việt đang bật", `saveReview` không được gọi, gõ lại được.
   - Gõ từ, thẻ mới: hiện dạng lật thẻ.

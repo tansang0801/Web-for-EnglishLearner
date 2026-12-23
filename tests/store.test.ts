@@ -84,6 +84,22 @@ test('saveReview: mạng lỗi thì ném StoreError', async () => {
   expect(error.cause.message).toContain('Failed to fetch')
 })
 
+test.each([['đang gửi', 3600], ['đang làm mới phiên', -10]])('kết nối treo lúc %s: sau 15 giây thì báo mất mạng', async (_when, secondsLeft) => {
+  saveSession(secondsLeft)
+  const signals: (AbortSignal | null | undefined)[] = []
+  vi.stubGlobal('fetch', (_url: string, init: RequestInit) => { signals.push(init.signal); return new Promise(() => {}) })
+  for (const send of [() => store.saveReview('c1', null, after, false, '2026-12-23'), () => store.loadProgress('c1')]) {
+    const timer = new AbortController()
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(timer.signal)
+    const result = send().catch(e => e)
+    await new Promise(resolve => setTimeout(resolve, 20))
+    expect(timeout).toHaveBeenLastCalledWith(15_000)
+    if (secondsLeft > 0) expect(signals.at(-1)).toBe(timer.signal)
+    timer.abort()
+    expect(await result).toMatchObject({ message: 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.', unexpected: false })
+  }
+})
+
 test('lỗi lạ của máy chủ: giữ lỗi gốc trong cause và đánh dấu unexpected', async () => {
   serve(() => json({ code: 'XX000', message: 'boom', details: null, hint: null }, 500))
   await expect(store.listDecks()).rejects.toMatchObject({ code: 'unknown', unexpected: true, cause: { code: 'XX000', message: 'boom' } })

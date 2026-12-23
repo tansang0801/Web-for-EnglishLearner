@@ -1,10 +1,10 @@
-import { type FormEvent, useId, useRef, useState } from 'react'
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
 import { formatInterval, previewDue, type Progress, type Rating, review } from '../schedule.ts'
 import { advance, localDay, type SessionCard } from '../session.ts'
-import { speak, useHasEnglishVoice } from '../speech.ts'
-import { loadProgress, saveReview, sessionCards } from '../store.ts'
+import { speak, stopSpeaking, useHasEnglishVoice } from '../speech.ts'
+import { loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
 import { Alert, useAction, useLoad } from '../useLoad.tsx'
 
 const LABELS: Record<Rating, string> = { again: 'Quên', hard: 'Khó', good: 'Nhớ', easy: 'Dễ' }
@@ -12,6 +12,13 @@ const RATINGS = Object.keys(LABELS) as Rating[]
 
 // Dùng làm ref: đưa tiêu điểm tới phần vừa hiện ra mà không kéo trang.
 const focus = (element: HTMLElement | null) => element?.focus({ preventScroll: true })
+
+// Sau một thẻ dài, trang còn đang cuộn xuống: đưa phần cần đọc của thẻ mới vào màn hình nếu chưa thấy.
+function useInView() {
+  const element = useRef<HTMLParagraphElement>(null)
+  useEffect(() => { element.current!.scrollIntoView({ block: 'nearest' }) }, [])
+  return element
+}
 
 export function Study({ mode }: { mode: 'flip' | 'type' }) {
   const { data, view } = useLoad(() => sessionCards(localDay(new Date())), [mode])
@@ -28,7 +35,7 @@ export function Study({ mode }: { mode: 'flip' | 'type' }) {
 }
 
 function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' }) {
-  const [{ queue, answered, turn }, setSession] = useState({ queue: cards, answered: [] as string[], turn: 0 })
+  const [{ queue, answered, step }, setSession] = useState({ queue: cards, answered: [] as string[], step: 0 })
   const [notice, setNotice] = useState('')
   const card = queue[0]
 
@@ -37,7 +44,7 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
     setSession({
       queue: advance(queue, progress, now),
       answered: progress ? [...answered, card.id] : answered,
-      turn: turn + 1,
+      step: step + 1,
     })
   }
 
@@ -51,7 +58,7 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
       )}
       <p className="message" role="status">{notice}</p>
       {card ? (
-        <Turn key={turn} card={card} typing={mode === 'type' && card.progress !== null} setNotice={setNotice} next={next} />
+        <Review key={step} card={card} typing={mode === 'type' && card.progress !== null} setNotice={setNotice} next={next} />
       ) : (
         <>
           <h1 tabIndex={-1} ref={focus}>Xong buổi học</h1>
@@ -63,22 +70,29 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
   )
 }
 
-type Answer = { after: Progress; forgot: boolean; now: Date; day: string }
+type Answer = { rating: Rating; after: Progress; now: Date; day: string }
 
 // Một lượt ôn. Kết quả chỉ tính một lần, thử lại thì gửi đúng kết quả đó.
-function Turn({ card, typing, setNotice, next }: {
+function Review({ card, typing, setNotice, next }: {
   card: SessionCard; typing: boolean; setNotice(notice: string): void; next(progress: Progress | null, now: Date): void
 }) {
   const { error, run } = useAction()
   const [answer, setAnswer] = useState<Answer>()
   const [settled, setSettled] = useState<{ progress: Progress | null }>()
   const sending = useRef(false) // hai lần bấm nhanh có thể tới trước khi React vẽ lại
+  const wrongDay = useRef(false)
+  const left = useRef(false)
+
+  useEffect(() => {
+    left.current = false // StrictMode chạy effect hai lần
+    return () => { left.current = true }
+  }, [])
 
   function rate(rating: Rating) {
     if (sending.current) return
     const now = new Date()
     setNotice('')
-    send({ after: review(card.progress, rating, now), forgot: rating === 'again', now, day: localDay(now) })
+    send({ rating, after: review(card.progress, rating, now), now, day: localDay(now) })
   }
 
   function send(answer: Answer) {
@@ -87,20 +101,32 @@ function Turn({ card, typing, setNotice, next }: {
     setAnswer(answer)
     run(async () => {
       try {
-        let progress: Progress | null = answer.after
-        if (await saveReview(card.id, card.progress, answer.after, answer.forgot, answer.day) === 'stale') {
+        const { after } = answer
+        const result = await saveReview(card.id, card.progress, after, answer.rating === 'again', answer.day).catch(e => {
+          if (left.current) window.alert('Lượt ôn vừa rồi chưa lưu được. Thẻ sẽ hiện lại ở buổi học sau.')
+          throw e
+        })
+        let progress: Progress | null = after
+        if (result === 'stale') {
           progress = await loadProgress(card.id)
-          setNotice(progress
-            ? 'Thẻ này vừa được ôn ở thiết bị khác, nên web lấy tiến độ mới và đi tiếp.'
-            : 'Thẻ này không còn nữa, nên web bỏ qua và đi tiếp.')
+          // Trùng với kết quả vừa gửi: lần gửi trước đã lưu được, chỉ mất câu trả lời.
+          const ours = progress?.reviews === after.reviews && progress.dueAt.getTime() === after.dueAt.getTime()
+          if (!progress) setNotice('Thẻ này không còn nữa, nên web bỏ qua và đi tiếp.')
+          else if (!ours) setNotice('Thẻ này đã được ôn ở nơi khác, nên web lấy tiến độ mới và đi tiếp.')
         }
         if (typing) setSettled({ progress })
         else next(progress, answer.now)
+      } catch (e) {
+        wrongDay.current = e instanceof StoreError && e.code === 'bad_day'
+        throw e
       } finally {
         sending.current = false
       }
     })
   }
+
+  // Sai ngày thì chưa lưu gì, và kết quả cũ tính theo giờ sai: tính lại theo giờ đã chỉnh.
+  const retry = (answer: Answer) => wrongDay.current ? rate(answer.rating) : send(answer)
 
   return (
     <>
@@ -111,7 +137,7 @@ function Turn({ card, typing, setNotice, next }: {
         <div className="message error" role="alert">
           <p>Chưa lưu được. {error}</p>
           <div className="actions">
-            <button className="button" ref={focus} onClick={() => send(answer)}>Thử lại</button>
+            <button className="button" ref={focus} onClick={() => retry(answer)}>Thử lại</button>
             <button className="button" onClick={() => next(null, answer.now)}>Bỏ qua thẻ này</button>
           </div>
         </div>
@@ -131,11 +157,12 @@ function Turn({ card, typing, setNotice, next }: {
 function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boolean; rate(rating: Rating): void }) {
   const [flippedAt, setFlippedAt] = useState<Date>()
   const wordId = useId()
+  const word = useInView()
   const due = flippedAt && previewDue(card.progress, flippedAt)
   return (
     <>
       <div className="flashcard">
-        <p className="word" lang="en" id={wordId}>{card.word}</p>
+        <p className="word" lang="en" id={wordId} ref={word}>{card.word}</p>
         {card.ipa && <p className="muted">{card.ipa}</p>}
         <Listen card={card} />
         {flippedAt && <p tabIndex={-1} ref={focus}>{card.meaning}</p>}
@@ -160,8 +187,10 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
 
 function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; rate(rating: Rating): void }) {
   const [typed, setTyped] = useState('')
-  const [vietnamese, setVietnamese] = useState(false)
+  const [wrong, setWrong] = useState(false)
+  const [reminders, setReminders] = useState(0) // số lần nhắc tắt bộ gõ tiếng Việt
   const input = useRef<HTMLInputElement>(null)
+  const meaning = useInView()
   const shown = hint(card.word)
   const letters = [...shown].filter(c => /[\p{L}_]/u.test(c)).length
 
@@ -169,8 +198,9 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
     event.preventDefault()
     if (!typed.trim()) return
     const result = checkAnswer(typed, card.word)
-    setVietnamese(result === 'vietnamese')
+    setWrong(result === 'wrong')
     if (result !== 'vietnamese') return rate(result === 'correct' ? 'good' : 'again')
+    setReminders(reminders + 1)
     input.current!.focus()
     input.current!.select()
   }
@@ -178,14 +208,14 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
   return (
     <>
       <div className="flashcard">
-        <p>{card.meaning}</p>
+        <p ref={meaning}>{card.meaning}</p>
         {!answer && <p className="hint" role="img" aria-label={`Bắt đầu bằng ${shown[0]}, ${letters} chữ cái`}>{shown}</p>}
         <div role="status">
           {answer && (
             <>
-              {answer.forgot && <p>Bạn gõ: {typed.trim() ? <span lang="en">{typed}</span> : '(để trống)'}</p>}
+              {answer.rating === 'again' && <p>{wrong && 'Sai. '}Bạn gõ: {typed.trim() ? <span lang="en">{typed}</span> : '(để trống)'}</p>}
               <p>
-                {answer.forgot ? 'Đúng: ' : 'Đúng rồi: '}
+                {answer.rating === 'again' ? 'Đúng: ' : 'Đúng rồi: '}
                 <span className="word" lang="en">{card.word}</span> <span className="muted">{card.ipa}</span>
               </p>
               {card.example && <p lang="en">{card.example}</p>}
@@ -196,7 +226,8 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
       </div>
       {!answer && (
         <form onSubmit={submit}>
-          <Alert error={vietnamese ? 'Có vẻ bộ gõ tiếng Việt đang bật. Tắt bộ gõ rồi gõ lại.' : undefined} />
+          {/* key: nhắc lần nữa thì là phần tử mới, để trình đọc màn hình đọc lại */}
+          <Alert key={reminders} error={reminders ? 'Có vẻ bộ gõ tiếng Việt đang bật. Tắt bộ gõ rồi gõ lại.' : undefined} />
           <label className="field">
             Từ tiếng Anh
             {/* Tắt mọi gợi ý để bàn phím không nhắc đáp án. */}
@@ -218,6 +249,7 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
 function Listen({ card }: { card: SessionCard }) {
   const hasVoice = useHasEnglishVoice()
   const [failed, setFailed] = useState(false)
+  useEffect(() => stopSpeaking, []) // không để tiếng của thẻ này đọc lên ở thẻ sau
   if (!card.isSample && !hasVoice) return null
 
   function listen() {

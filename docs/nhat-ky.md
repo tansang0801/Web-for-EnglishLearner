@@ -87,3 +87,9 @@
 - Kiểm tra: `npx vitest run tests/Study.test.tsx`, `npm test`, `npm run build`; cố ý làm hỏng code theo 7 cách rồi chạy lại test; chạy bản build bằng `vite preview`, tải file qua HTTP và chạy trong Node với jsdom, máy chủ dữ liệu giả.
 - Kết quả: trước khi có code 21 test fail, 1 pass (đường dẫn lạ đã đúng sẵn); sau đó 22/22 pass. Cả 7 cách làm hỏng đều bị test phát hiện. `npm test` 10 file, 137 test pass; build không lỗi, không cảnh báo. Bản build chạy được `await` ở đầu `src/schedule.ts`: lật thẻ hiện 1 phút, 6 phút, 10 phút, 8 ngày, và gửi đúng một lượt ôn.
 - Chưa kiểm: chưa xem trên trình duyệt thật, chưa nghe âm thanh thật (chưa có file MP3), chưa chạy với Supabase thật.
+
+## 2026-12-23: Task 7, sửa sau review vòng 1
+
+- Làm: thoát buổi học khi lượt ôn đang lưu mà lưu lỗi thì hiện hộp thoại báo; đồng hồ sai ngày thì "Thử lại" tính lại theo giờ đã chỉnh; gửi lại sau khi mất câu trả lời thì nhận ra lượt ôn của chính mình, không báo nhầm; lưu lượt ôn và tải tiến độ quá 15 giây thì báo mất mạng; dừng tiếng khi qua thẻ khác hoặc thoát; nhắc tắt bộ gõ được đọc lại ở lần sau; gõ sai hiện "Sai."; thẻ mới luôn nằm trong màn hình; bỏ khung quanh phần chữ nhận tiêu điểm. Sửa câu báo tương ứng trong kế hoạch.
+- Kiểm tra: `npx vitest run tests/Study.test.tsx tests/store.test.ts`, `npm test`, `npm run build`; cố ý làm hỏng code theo 8 cách rồi chạy lại test.
+- Kết quả: trước khi sửa 10 test fail, 46 pass; sau khi sửa 56/56 pass. Cả 8 cách làm hỏng đều bị test phát hiện. `npm test` 10 file, 148 test pass; build không lỗi, không cảnh báo. Vị trí cuộn, khung tiêu điểm và âm thanh chưa xem lại trên trình duyệt.

@@ -65,6 +65,8 @@ p { margin: 0 0 1rem; }
 a { color: var(--ink); text-underline-offset: 0.2em; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* Phần chữ chỉ nhận tiêu điểm từ code, không phải nút để bấm. */
+[tabindex="-1"]:focus-visible { outline: none; }
 
 .brand, nav a, footer a {
   display: inline-flex;

@@ -77,6 +77,14 @@ async function run<T>(request: PromiseLike<{ data: T; error: Failure | null; sta
   return data
 }
 
+// Kết nối treo thì sau 15 giây coi như mất mạng, kể cả khi đang chờ làm mới phiên. Chỉ dùng cho lệnh gửi lại được.
+function orTimeout<T>(send: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const signal = AbortSignal.timeout(15_000)
+  return Promise.race([send(signal), new Promise<never>((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(new StoreError(OFFLINE, { cause: signal.reason })))
+  })])
+}
+
 // Dòng đã bị xóa hoặc không thuộc về người học thì lệnh ghi trúng 0 dòng mà không báo lỗi.
 async function mustChange(request: Parameters<typeof run<unknown[] | null>>[0], what: string): Promise<void> {
   if (!(await run(request))?.length) throw new StoreError(`${what} này không còn nữa hoặc bạn không sửa được.`)
@@ -155,16 +163,16 @@ export async function sessionCards(day: string): Promise<SessionCard[]> {
 export async function saveReview(
   cardId: string, before: Progress | null, after: Progress, forgot: boolean, day: string,
 ): Promise<'saved' | 'stale'> {
-  const saved = await run(connect().rpc('save_review', {
+  const saved = await orTimeout(signal => run(connect().rpc('save_review', {
     p_card_id: cardId, p_expected_reviews: before?.reviews ?? 0, p_due_at: after.dueAt.toISOString(),
     p_strength_days: after.strengthDays, p_fsrs: after.fsrs, p_forgot: forgot, p_day: day,
-  }))
+  }).abortSignal(signal)))
   return saved ? 'saved' : 'stale'
 }
 
 export async function loadProgress(cardId: string): Promise<Progress | null> {
-  return toProgress(await run(connect().from('card_progress')
-    .select('reviews, due_at, strength_days, fsrs').eq('card_id', cardId).maybeSingle()))
+  return toProgress(await orTimeout(signal => run(connect().from('card_progress')
+    .select('reviews, due_at, strength_days, fsrs').eq('card_id', cardId).abortSignal(signal).maybeSingle())))
 }
 
 // Bộ từ

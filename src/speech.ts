@@ -19,17 +19,21 @@ export const useHasEnglishVoice = (): boolean => useSyncExternalStore(onVoicesCh
 
 let playing: HTMLAudioElement | undefined
 
-// Ném lỗi khi không phát được bằng cách nào.
-export async function speak(card: { id: string; word: string; isSample: boolean }): Promise<void> {
+export function stopSpeaking(): void {
   playing?.pause()
   playing = undefined
   synth()?.cancel()
+}
+
+// Ném lỗi khi không phát được bằng cách nào.
+export async function speak(card: { id: string; word: string; isSample: boolean }): Promise<void> {
+  stopSpeaking()
   if (card.isSample) {
     const audio = playing = new Audio(`/audio/${card.id}.mp3`)
     try {
       return await audio.play()
     } catch {
-      if (playing !== audio) return // bị lần bấm sau dừng, không phải hỏng
+      if (playing !== audio) return // đã bị dừng, không phải hỏng
     }
   }
   const lang = englishLang()
