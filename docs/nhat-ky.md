@@ -106,3 +106,11 @@
 - Làm: dòng bộ đang học ghi "N thẻ cần học hôm nay"; ngừng học hết bộ vẫn hiện chuỗi và các mức nếu còn tiến độ; khóa dòng nguồn âm thanh theo vị trí; test chia cho 0 kiểm đúng `0%`, test ngày giả đồng hồ, thêm test `<App />` cho `/`, `/account`, `/audio-credits`; `Study.test.tsx` giả `homeSummary`.
 - Kiểm tra: `npx vitest run tests/Home.test.tsx tests/app.test.tsx tests/Study.test.tsx`, `npm test`, `npm run build`; bỏ thử phần chống chia cho 0 và khóa trùng, test fail như mong đợi.
 - Kết quả: 3 file trên pass; `npm test` 200 pass, 2 fail do việc dở của Task 9 (`samples.test.ts`, `scripts.test.ts`); build không lỗi.
+
+## 2026-12-23: Task 9, bộ mẫu Giao tiếp cơ bản
+
+- Làm: soạn 50 thẻ (`samples/`), người dùng duyệt nội dung và đồng ý tải; `scripts/fetch-audio.ts` (tải MP3 và ghi nguồn từ Wikimedia Commons), `scripts/load-samples.ts` (nạp bộ mẫu vào Supabase), phần kiểm chung `scripts/samples.ts`; sửa câu lệnh API Commons trong kế hoạch.
+- Kiểm tra: `npm run audio` (2 lần), `npx vitest run tests/samples.test.ts tests/scripts.test.ts`, `npm test`, `npm run build`; kiểm file bằng ffmpeg.
+- Kết quả: 50 file MP3, 759.150 byte (47 CC BY-SA 3.0, 3 phạm vi công cộng); lần chạy hai không tải thêm. Trước khi có âm thanh 1 test fail, 14 pass; sau đó 33/33 pass. `npm test` 13 file, 202 test pass; build không lỗi, không cảnh báo. File của "turn" dài 1,57 giây do khoảng lặng, không phải đọc lặp.
+- Trình duyệt phát hết file "hello" qua nút Nghe, không lỗi; trang nguồn âm thanh hiện đúng.
+- Chưa kiểm: chưa ai nghe các file; `load-samples` chưa chạy với Supabase thật.
