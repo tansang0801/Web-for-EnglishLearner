@@ -1,7 +1,12 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { StoreError } from './store.ts'
 
-type Result<T> = { key: object; loaded?: { data: T }; failed?: { error: unknown } }
+type Result<T> = { key: object; loaded?: { data: T }; failed?: string }
+function explain(error: unknown): string {
+  if (!(error instanceof StoreError) || error.unexpected) console.error(error)
+  return error instanceof StoreError ? error.message : 'Có lỗi xảy ra. Thử lại, hoặc tải lại trang.'
+}
+
 type Load<T> = {
   data?: T
   view: ReactNode | null // hiện thay cho màn hình khi chưa có dữ liệu: đang tải, hoặc lỗi
@@ -20,8 +25,8 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
       data => { if (current) setResult({ key, loaded: { data } }) },
       error => {
         if (!current) return
-        if (!(error instanceof StoreError) || error.unexpected) console.error(error)
-        setResult(r => ({ key, loaded: r?.key === key ? r.loaded : undefined, failed: { error } }))
+        const failed = explain(error)
+        setResult(r => ({ key, loaded: r?.key === key ? r.loaded : undefined, failed }))
       },
     )
     return () => { current = false }
@@ -36,7 +41,7 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
   const { loaded, failed } = result?.key === key ? result : {}
   const problem = failed ? (
     <div className="message error" role="alert">
-      <p>{failed.error instanceof StoreError ? failed.error.message : 'Có lỗi xảy ra. Thử lại, hoặc tải lại trang.'}</p>
+      <p>{failed}</p>
       <button className="button" onClick={reload}>Thử lại</button>
     </div>
   ) : null
@@ -45,3 +50,24 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[]): Load<T> {
 }
 
 export const Loading = () => <p className="message" role="status">Đang tải…</p>
+
+// Một thao tác ghi: khóa nút trong lúc chạy, giữ câu báo lỗi nếu hỏng.
+export function useAction() {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string>()
+  async function run(action: () => Promise<void>) {
+    setBusy(true)
+    setError(undefined)
+    try {
+      await action()
+    } catch (e) {
+      setError(explain(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return { busy, error, setError, run }
+}
+
+export const Alert = ({ error }: { error?: string }) =>
+  error ? <p className="message error" role="alert">{error}</p> : null

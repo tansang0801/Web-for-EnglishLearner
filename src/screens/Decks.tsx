@@ -1,0 +1,116 @@
+import { type FormEvent, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { createDeck, type Deck, listDecks, setEnrolled, StoreError } from '../store.ts'
+import { Alert, useAction, useLoad } from '../useLoad.tsx'
+
+export function Decks() {
+  const { data, view, reloadError, reload } = useLoad(listDecks, [])
+  if (view) return view
+  const decks = data!
+  return (
+    <>
+      <h1>Bộ từ</h1>
+      {reloadError}
+      <NewDeck decks={decks} reload={reload} />
+      <h2>Bộ mẫu</h2>
+      <DeckList decks={decks.filter(d => d.isSample)} empty="Chưa có bộ mẫu nào." reload={reload} />
+      <h2>Bộ riêng</h2>
+      <DeckList decks={decks.filter(d => !d.isSample)} empty="Bạn chưa có bộ riêng nào." reload={reload} />
+    </>
+  )
+}
+
+function DeckList({ decks, empty, reload }: { decks: Deck[]; empty: string; reload(): void }) {
+  if (!decks.length) return <p className="muted">{empty}</p>
+  return (
+    <ul className="list">
+      {decks.map(deck => (
+        <li key={deck.id}>
+          <p><Link id={`deck-${deck.id}`} to={`/decks/${deck.id}`}>{deck.name}</Link></p>
+          {deck.description && <p className="muted">{deck.description}</p>}
+          <EnrollButton deck={deck} reload={reload} describedBy={`deck-${deck.id}`} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function EnrollButton({ deck, reload, describedBy }: { deck: Deck; reload(): void; describedBy?: string }) {
+  const { busy, error, run } = useAction()
+  const toggle = () => run(async () => {
+    try {
+      await setEnrolled(deck.id, !deck.enrolled)
+    } finally {
+      reload()
+    }
+  })
+  return (
+    <>
+      <div className="actions">
+        <button className={deck.enrolled ? 'button' : 'button primary'} disabled={busy} aria-describedby={describedBy} onClick={toggle}>
+          {deck.enrolled ? 'Ngừng học' : 'Học bộ này'}
+        </button>
+        {deck.enrolled && <span className="muted">Ngừng học vẫn giữ tiến độ.</span>}
+      </div>
+      <Alert error={error} />
+    </>
+  )
+}
+
+function NewDeck({ decks, reload }: { decks: Deck[]; reload(): void }) {
+  const navigate = useNavigate()
+  const [savedOn, setSavedOn] = useState<Deck[]>() // lỗi thì chờ danh sách mới rồi mới cho tạo tiếp
+  const [created, setCreated] = useState<string>()
+  const [form, setForm] = useState(0)
+
+  async function save(name: string, description: string) {
+    setCreated(undefined)
+    try {
+      navigate(`/decks/${await createDeck(name, description)}`)
+    } catch (e) {
+      setSavedOn(decks)
+      reload()
+      // createDeck gói lỗi chọn học trong một StoreError khác: bộ từ đã có, xóa ô để không tạo bộ thứ hai.
+      if (!(e instanceof StoreError && e.cause instanceof StoreError)) throw e
+      setCreated(e.message)
+      setForm(n => n + 1)
+    }
+  }
+
+  return (
+    <details>
+      <summary className="button">Tạo bộ từ</summary>
+      <Alert error={created} />
+      <DeckForm key={form} submit="Tạo" blocked={savedOn === decks} save={save} />
+    </details>
+  )
+}
+
+export function DeckForm({ deck, submit, blocked, save }: {
+  deck?: Deck; submit: string; blocked?: boolean; save(name: string, description: string): Promise<void>
+}) {
+  const [name, setName] = useState(deck?.name ?? '')
+  const [description, setDescription] = useState(deck?.description ?? '')
+  const { busy, error, setError, run } = useAction()
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (!name.trim()) return setError('Thiếu tên bộ từ')
+    run(() => save(name, description))
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      <label className="field">
+        Tên bộ từ
+        <input className="input" maxLength={100} value={name} onChange={e => setName(e.target.value)} />
+      </label>
+      <label className="field">
+        Mô tả
+        <input className="input" maxLength={500} value={description} onChange={e => setDescription(e.target.value)} />
+      </label>
+      <Alert error={error} />
+      <button className="button primary" disabled={busy || blocked}>{submit}</button>
+    </form>
+  )
+}

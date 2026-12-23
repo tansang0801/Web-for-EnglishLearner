@@ -14,6 +14,7 @@ beforeEach(() => {
   vi.mocked(store.onLearnerChange).mockImplementation(cb => { tell = cb; return () => {} })
   vi.mocked(store.signInProblem).mockResolvedValue(null)
   vi.mocked(store.signIn).mockResolvedValue()
+  vi.mocked(store.listDecks).mockResolvedValue([])
   history.replaceState(null, '', '/decks')
 })
 afterEach(() => {

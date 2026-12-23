@@ -65,3 +65,11 @@
 - Làm: `StoreError` giữ lỗi gốc trong `cause`, `useLoad` ghi console với lỗi ngoài dự kiến; nội dung trống hoặc quá dài có câu báo riêng; `useLoad` giữ dữ liệu đang hiện khi tải lại bị lỗi và trả thêm `reloadError`; bấm Quay lại không bị kéo lên đầu trang; thêm khoảng cách dưới nút đăng nhập. Thêm test cho `deleteAccount`, `loadProgress`, `setEnrolled(false)`, `listDecks`.
 - Kiểm tra: `npx vitest run tests/store.test.ts tests/app.test.tsx`, `npm test`, `npm run build`.
 - Kết quả: trước khi sửa 6 test fail, 26 pass; sau khi sửa 32/32 test của Task 5 pass, `npm test` 8 file, 90 test pass, build không lỗi, không cảnh báo. Khoảng cách dưới nút chưa xem trên trình duyệt.
+
+## 2026-12-23: Task 6, màn hình bộ từ
+
+- Làm: thêm `src/screens/Decks.tsx` (bộ mẫu, bộ riêng, tạo bộ, học và ngừng học) và `src/screens/DeckDetail.tsx` (danh sách thẻ, thêm, sửa, xóa thẻ, dán danh sách, sửa và xóa bộ); thêm đường dẫn `/decks`, `/decks/:id`; thêm `useAction`, `Alert` vào `src/useLoad.tsx`; thêm 3 lớp CSS. Test viết trước: `tests/DeckDetail.test.tsx`; `tests/app.test.tsx` giả thêm `listDecks`.
+- Thêm ngoài kế hoạch: sau mỗi lần lưu thẻ (kể cả lỗi) phải tải lại xong mới cho lưu tiếp; còn dòng lỗi thì giữ đoạn đã dán.
+- Kiểm tra: `npx vitest run tests/DeckDetail.test.tsx`, `npm test`, `npm run build`.
+- Kết quả: trước khi có code file test fail vì thiếu module; sau đó 16/16 pass. `npm test` 9 file, 106 test pass; build không lỗi, không cảnh báo (JS 495 kB, gzip 144 kB).
+- Còn lại: vị trí thẻ mới lấy bằng số thẻ đang có, nên sau khi xóa thẻ, thẻ thêm sau có thể xen vào giữa thẻ cũ. Chưa xem giao diện trên trình duyệt; chưa chạy với Supabase thật.
