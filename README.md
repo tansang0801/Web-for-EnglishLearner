@@ -59,11 +59,11 @@ npx supabase db push --remote
 ```
 
 5. Nạp bộ mẫu (mục dưới).
-6. Tạo dự án Cloudflare Pages. `hoc-tu-vung` là tên dự án, cũng là phần đầu của địa chỉ web; tên đã có người dùng thì Cloudflare thêm vài ký tự vào địa chỉ:
+6. Tạo dự án Cloudflare Pages. `newvocab` là tên dự án, cũng là phần đầu của địa chỉ web; tên đã có người dùng thì Cloudflare thêm vài ký tự vào địa chỉ:
 
 ```powershell
 npx wrangler login
-npx wrangler pages project create hoc-tu-vung --production-branch main
+npx wrangler pages project create newvocab --production-branch main
 ```
 
 7. Đưa web lên (mục "Đưa web lên lại").
@@ -114,7 +114,7 @@ Có thẻ mới thì đưa web lên lại, vì file MP3 đi cùng web.
 
 ```powershell
 npm run build
-npx wrangler pages deploy dist --project-name hoc-tu-vung --branch main
+npx wrangler pages deploy dist --project-name newvocab --branch main
 ```
 
 - `build` đóng gói hai biến `VITE_` trong `.env.local` vào web, nên phải build trên máy có file đó.

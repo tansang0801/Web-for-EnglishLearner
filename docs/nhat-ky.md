@@ -176,3 +176,9 @@
 - Kết quả: migration `20261223000000_init.sql` đã có trên mạng. Sau hai lần nạp vẫn đúng 1 bộ, 50 thẻ, đủ 50 file MP3 tương ứng. Cả 14 lần gọi khi chưa đăng nhập (đọc và ghi 5 bảng, 4 hàm) đều bị từ chối, mã 42501.
 - Lỗi gặp: Google báo `invalid_client` vì Client ID dán vào Supabase thiếu dấu `-` ở giữa.
 - Chưa kiểm: đăng nhập Google thật, quyền giữa hai người học trên Supabase thật.
+
+## 2026-12-24: Kiểm tra trước khi đưa web lên Cloudflare
+
+- Cấu hình: dự án Cloudflare Pages tên `newvocab`, địa chỉ `https://newvocab.pages.dev` (`hoc-tu-vung.pages.dev` là web của người khác). README và kế hoạch đã đổi theo.
+- Kết quả: Google nhận Client ID, hết lỗi `invalid_client`. Supabase chỉ chuyển hướng về `newvocab.pages.dev` và `localhost:5173`, địa chỉ lạ bị đưa về Site URL. Bản build 66 file, 1.351.469 byte, đủ 50 MP3, không chứa khóa bí mật.
+- Chưa kiểm: đăng nhập Google tới cùng; web chưa đưa lên.

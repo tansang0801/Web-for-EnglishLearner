@@ -401,7 +401,7 @@ export function useHasEnglishVoice(): boolean
 - [ ] **Step 2:** `npx supabase link`, xem trước bằng `npx supabase db push --remote --dry-run`, rồi `npx supabase db push --remote`. Kiểm cờ lệnh bằng `--help` vì CLI 3 khác bản cũ.
 - [ ] **Step 3:** `npm run load-samples`. Expected: 1 bộ, 50 thẻ. Chạy lại lần hai vẫn 50.
 - [ ] **Step 4: Kiểm quyền trên Supabase thật.** Gọi API chỉ với khóa công khai, không đăng nhập: cả 5 bảng và 4 hàm đều bị từ chối.
-- [ ] **Step 5:** `npm run build`, `npx wrangler pages project create hoc-tu-vung --production-branch main`, `npx wrangler pages deploy dist --project-name hoc-tu-vung --branch main`. Thêm `https://<tên>.pages.dev/**` và `http://localhost:5173/**` vào danh sách chuyển hướng của Supabase. Kiểu tải lên trực tiếp này không chuyển sang tự động theo GitHub được; muốn đổi phải tạo dự án mới và địa chỉ web sẽ khác.
+- [ ] **Step 5:** `npm run build`, `npx wrangler pages project create newvocab --production-branch main`, `npx wrangler pages deploy dist --project-name newvocab --branch main`. Thêm `https://<tên>.pages.dev/**` và `http://localhost:5173/**` vào danh sách chuyển hướng của Supabase. Kiểu tải lên trực tiếp này không chuyển sang tự động theo GitHub được; muốn đổi phải tạo dự án mới và địa chỉ web sẽ khác.
 - [ ] **Step 6: Kiểm luồng chính** trên web thật, cỡ 375px và 1280px, người dùng tự đăng nhập Google:
   - chọn học bộ mẫu, nghe được phát âm; tạo bộ, dán danh sách; học hết một buổi bằng lật thẻ rồi bằng gõ từ; số ở trang chính khớp.
   - học hết một buổi chỉ bằng bàn phím; mở thẳng `/decks` không lỗi 404.
