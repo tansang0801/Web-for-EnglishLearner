@@ -1,6 +1,7 @@
 import { type FormEvent, useDeferredValue, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { cardError, type NewCard, normalizeWord, parseList } from '../importList.ts'
+import { cardError, matchesCard, type NewCard, normalizeWord, parseList } from '../importList.ts'
+import { Listen } from '../Listen.tsx'
 import {
   addCards, type Card, countProgress, type Deck, deleteCard, deleteDeck, getDeck, updateCard, updateDeck,
 } from '../store.ts'
@@ -37,6 +38,7 @@ export function DeckDetail() {
           <h1>{deck.name}</h1>
           <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {cards.length.toLocaleString('vi-VN')} thẻ</p>
           {deck.description && <p>{deck.description}</p>}
+          {cards.length > 0 && <DeckProgress cards={cards} />}
           <EnrollButton deck={deck} reload={reload} />
         </div>
       </div>
@@ -49,11 +51,57 @@ export function DeckDetail() {
       <h2 ref={heading} tabIndex={-1}>Thẻ</h2>
       <p className="message" role="status">{done}</p>
       {!cards.length && <p className="muted">Chưa có thẻ nào.</p>}
+      <CardList cards={cards} isSample={deck.isSample} reload={reload} onDone={setDone} onDeleted={() => heading.current?.focus()} />
+    </>
+  )
+}
+
+const LEVELS = ['Chưa học', 'Mức 1', 'Mức 2', 'Mức 3', 'Mức 4', 'Mức 5']
+const countLevels = (cards: Card[]) => LEVELS.map((_, level) => cards.filter(card => card.level === level).length)
+
+function DeckProgress({ cards }: { cards: Card[] }) {
+  const [unseen, ...learned] = countLevels(cards)
+  return (
+    <>
+      <p className="learned">Đã học {(cards.length - unseen).toLocaleString('vi-VN')} / {cards.length.toLocaleString('vi-VN')} thẻ</p>
+      <div className="bar parts" aria-hidden="true">
+        {learned.map((count, i) => <span key={i} className={`level-${i + 1}`} style={{ width: `${(count / cards.length) * 100}%` }} />)}
+      </div>
+    </>
+  )
+}
+
+function CardList({ cards, isSample, ...actions }: { cards: Card[]; isSample: boolean } & Pick<Parameters<typeof CardItem>[0], 'reload' | 'onDone' | 'onDeleted'>) {
+  const [query, setQuery] = useState('')
+  const [level, setLevel] = useState<number>() // undefined: mọi mức
+  const search = useDeferredValue(query) // bộ dài không làm ô gõ bị giật
+  const counts = useMemo(() => countLevels(cards), [cards])
+  const matched = useMemo(() => new Set(cards.filter(card => (level === undefined || card.level === level) && matchesCard(card, search))), [cards, level, search])
+  const filtering = level !== undefined || search.trim() !== ''
+
+  return (
+    <>
+      {cards.length > 0 && (
+        <div className="filters">
+          <label className="field">
+            Tìm thẻ
+            <input className="input" type="search" placeholder="Từ hoặc nghĩa" value={query} onChange={e => setQuery(e.target.value)} />
+          </label>
+          <fieldset className="chips">
+            <legend>Độ thuộc</legend>
+            {[undefined, 0, 1, 2, 3, 4, 5].filter(l => l === undefined || l === level || counts[l]).map(l => (
+              <label key={l ?? 'all'} className={l === undefined ? undefined : `level-${l}`}>
+                <input type="radio" name="level" checked={l === level} onChange={() => setLevel(l)} />
+                {l === undefined ? 'Tất cả' : LEVELS[l]} <small>{(l === undefined ? cards.length : counts[l]).toLocaleString('vi-VN')}</small>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      )}
+      <p className="message" role="status">{filtering && (matched.size ? `${matched.size.toLocaleString('vi-VN')} thẻ khớp` : 'Không có thẻ nào khớp.')}</p>
+      {/* Chỉ ẩn chứ không gỡ thẻ không khớp, để không mất chữ đang sửa. */}
       <ul className="cards">
-        {cards.map(card => (
-          <CardItem key={card.id} card={card} editable={!deck.isSample} reload={reload} onDone={setDone}
-            onDeleted={() => heading.current?.focus()} />
-        ))}
+        {cards.map(card => <CardItem key={card.id} card={card} isSample={isSample} hidden={!matched.has(card)} {...actions} />)}
       </ul>
     </>
   )
@@ -245,8 +293,8 @@ function PasteList({ words, blocked, save }: { words: string[]; blocked: boolean
   )
 }
 
-function CardItem({ card, editable, reload, onDone, onDeleted }: {
-  card: Card; editable: boolean; reload(): void; onDone(message: string): void; onDeleted(): void
+function CardItem({ card, isSample, hidden, reload, onDone, onDeleted }: {
+  card: Card; isSample: boolean; hidden: boolean; reload(): void; onDone(message: string): void; onDeleted(): void
 }) {
   const [editing, setEditing] = useState<boolean>() // undefined: chưa mở lần nào, nên không giành tiêu điểm
   const { busy, error, run } = useAction()
@@ -267,7 +315,7 @@ function CardItem({ card, editable, reload, onDone, onDeleted }: {
 
   if (editing) {
     return (
-      <li>
+      <li hidden={hidden}>
         <CardForm card={card} submit="Lưu thẻ" autoFocus cancel={() => setEditing(false)} save={async next => {
           onDone('')
           await updateCard(card.id, next)
@@ -279,11 +327,14 @@ function CardItem({ card, editable, reload, onDone, onDeleted }: {
     )
   }
   return (
-    <li>
+    <li hidden={hidden}>
+      {/* shortcut: bộ mẫu tải sẵn mọi file phát âm (khoảng 12 KB mỗi thẻ), tải dần khi cuộn nếu có bộ mẫu dài hơn vài trăm thẻ */}
+      <Listen card={{ ...card, isSample }} compact />
       <p><strong lang="en">{card.word}</strong> <span className="ipa">{card.ipa}</span></p>
       <p>{card.meaning}</p>
       {card.example && <p className="muted" lang="en">{card.example}</p>}
-      {editable && (
+      <p className={`mastery level-${card.level}`}>{LEVELS[card.level]}</p>
+      {!isSample && (
         <div className="actions">
           <button className="button" autoFocus={editing === false} aria-label={`Sửa thẻ ${card.word}`} onClick={() => setEditing(true)}>Sửa</button>
           <button className="button danger" disabled={busy} aria-label={`Xóa thẻ ${card.word}`} onClick={remove}>Xóa</button>

@@ -278,6 +278,8 @@ test('gõ sai: lưu Quên, hiện từ đã gõ và từ đúng, thẻ quay lạ
   await answer('achieve')
   await click('Tiếp tục')
   expect(screen.getByText('Bạn đã ôn 2 thẻ.')).toBeTruthy() // ba lượt ôn, hai thẻ
+  const counts = screen.getByRole('list', { name: 'Số lượt ôn theo mức nhớ' })
+  expect([...counts.children].map(li => li.textContent)).toEqual(['Quên 1', 'Khó 0', 'Nhớ 2', 'Dễ 0'])
 })
 
 test('Không nhớ: lưu Quên; để trống mà bấm Trả lời thì không chấm', async () => {
@@ -335,6 +337,15 @@ test('qua nửa đêm: lượt ôn sau ghi vào ngày mới', async () => {
   await click('Lật thẻ')
   await click(/^Nhớ/)
   expect(saves().map(call => call[4])).toEqual(['2026-12-23', '2026-12-24'])
+})
+
+test('học xong mà không tải được cây: vẫn hiện kết quả, không báo lỗi', async () => {
+  vi.mocked(store.homeSummary).mockRejectedValue(OFFLINE)
+  await open('flip', [learned('achieve')])
+  await click('Lật thẻ')
+  await click(/^Nhớ/)
+  expect(screen.getByText('Bạn đã ôn 1 thẻ.')).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
 })
 
 test('hết thẻ và không có thẻ nào', async () => {

@@ -28,7 +28,8 @@ function DeckList({ decks, empty, reload }: { decks: Deck[]; empty: string; relo
         <li key={deck.id}>
           <DeckCover deck={deck} />
           <h3><Link id={`deck-${deck.id}`} to={`/decks/${deck.id}`}>{deck.name}</Link></h3>
-          {deck.description && <p className="muted">{deck.description}</p>}
+          <p className="muted">{deck.cardCount.toLocaleString('vi-VN')} thẻ</p>
+          {deck.description && <p>{deck.description}</p>}
           <EnrollButton deck={deck} reload={reload} describedBy={`deck-${deck.id}`} />
         </li>
       ))}

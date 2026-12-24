@@ -1,11 +1,11 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
-import { Icon } from '../Icon.tsx'
+import { Listen } from '../Listen.tsx'
+import { Plant } from '../Plant.tsx'
 import { formatInterval, previewDue, type Progress, type Rating, review } from '../schedule.ts'
 import { advance, localDay, type SessionCard } from '../session.ts'
-import { useHasEnglishVoice, useSpeak } from '../speech.ts'
-import { loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
+import { homeSummary, loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
 import { Alert, useAction, useLoad, useReloadOnReturn } from '../useLoad.tsx'
 
 const LABELS: Record<Rating, string> = { again: 'Quên', hard: 'Khó', good: 'Nhớ', easy: 'Dễ' }
@@ -42,15 +42,15 @@ function Empty({ reloadError, reload }: { reloadError: ReactNode; reload(): void
 }
 
 function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' }) {
-  const [{ queue, answered, step }, setSession] = useState({ queue: cards, answered: [] as string[], step: 0 })
+  const [{ queue, answered, step }, setSession] = useState({ queue: cards, answered: [] as { id: string; rating: Rating }[], step: 0 })
   const [notice, setNotice] = useState('')
   const card = queue[0]
 
   // progress là null khi bỏ qua hoặc thẻ đã bị xóa: rời buổi học, không tính là đã ôn.
-  function next(progress: Progress | null, now: Date) {
+  function next(progress: Progress | null, { rating, now }: Answer) {
     setSession({
       queue: advance(queue, progress, now),
-      answered: progress ? [...answered, card.id] : answered,
+      answered: progress ? [...answered, { id: card.id, rating }] : answered,
       step: step + 1,
     })
   }
@@ -71,7 +71,17 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
         <div className="finish">
           {answered.length > 0 && <div className="confetti" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.12}s` }} />)}</div>}
           <h1 tabIndex={-1} ref={focus}>Xong buổi học</h1>
-          <p>Bạn đã ôn {new Set(answered).size} thẻ.</p>
+          <p>Bạn đã ôn {new Set(answered.map(a => a.id)).size} thẻ.</p>
+          {answered.length > 0 && (
+            <>
+              <ul className="counts" aria-label="Số lượt ôn theo mức nhớ">
+                {RATINGS.map(rating => (
+                  <li key={rating} className={rating}>{LABELS[rating]} <strong>{answered.filter(a => a.rating === rating).length}</strong></li>
+                ))}
+              </ul>
+              <GrownPlant />
+            </>
+          )}
           <Link className="button primary" to="/">Về trang chính</Link>
         </div>
       )}
@@ -79,11 +89,17 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
   )
 }
 
+// Chỉ để khích lệ: mọi lượt ôn đã lưu xong, nên không tải được cây thì bỏ qua.
+function GrownPlant() {
+  const { data } = useLoad(() => homeSummary(localDay(new Date())), [])
+  return data ? <Plant levels={data.levels} /> : null
+}
+
 type Answer = { rating: Rating; after: Progress; now: Date; day: string }
 
 // Một lượt ôn. Kết quả chỉ tính một lần, thử lại thì gửi đúng kết quả đó.
 function Review({ card, typing, setNotice, next }: {
-  card: SessionCard; typing: boolean; setNotice(notice: string): void; next(progress: Progress | null, now: Date): void
+  card: SessionCard; typing: boolean; setNotice(notice: string): void; next(progress: Progress | null, answer: Answer): void
 }) {
   const { error, run } = useAction()
   const [answer, setAnswer] = useState<Answer>()
@@ -127,7 +143,7 @@ function Review({ card, typing, setNotice, next }: {
           else if (!ours) setNotice('Thẻ này đã được ôn ở nơi khác, nên web lấy tiến độ mới và đi tiếp.')
         }
         if (typing) setSettled({ progress })
-        else next(progress, answer.now)
+        else next(progress, answer)
       } catch (e) {
         wrongDay.current = e instanceof StoreError && e.code === 'bad_day'
         throw e
@@ -150,14 +166,14 @@ function Review({ card, typing, setNotice, next }: {
           <p>Chưa lưu được. {error}</p>
           <div className="actions">
             <button className="button" ref={focus} onClick={() => retry(answer)}>Thử lại</button>
-            <button className="button" onClick={() => next(null, answer.now)}>Bỏ qua thẻ này</button>
+            <button className="button" onClick={() => next(null, answer)}>Bỏ qua thẻ này</button>
           </div>
         </div>
       )}
       {typing && answer && (
         <button
           className="button primary" disabled={!settled} ref={settled && focus}
-          onClick={() => { setNotice(''); next(settled!.progress, answer.now) }}
+          onClick={() => { setNotice(''); next(settled!.progress, answer) }}
         >
           Tiếp tục
         </button>
@@ -254,26 +270,6 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
           </div>
         </form>
       )}
-    </>
-  )
-}
-
-// hidden: chưa hiện nút nhưng đã tải sẵn file.
-function Listen({ card, hidden }: { card: SessionCard; hidden?: boolean }) {
-  const hasVoice = useHasEnglishVoice()
-  const [failed, setFailed] = useState(false)
-  const speak = useSpeak(card)
-  if (hidden || (!card.isSample && !hasVoice)) return null
-
-  function listen() {
-    setFailed(false)
-    speak().catch(() => setFailed(true))
-  }
-
-  return (
-    <>
-      <p><button className="button" onClick={listen}><Icon name="speaker" />Nghe</button></p>
-      <Alert error={failed ? 'Chưa phát được âm thanh trên thiết bị này.' : undefined} />
     </>
   )
 }

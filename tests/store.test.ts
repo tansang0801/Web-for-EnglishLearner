@@ -39,27 +39,28 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const deckRow = { id: 'd1', name: 'Từ ở lớp', description: '', owner_id: 'u1', enrollments: [{ deck_id: 'd1' }] }
+const deckRow = { id: 'd1', name: 'Từ ở lớp', description: '', owner_id: 'u1', enrollments: [{ deck_id: 'd1' }], cards: [{ count: 7 }] }
 const after = { reviews: 3, dueAt: new Date('2026-12-24T01:00:00Z'), strengthDays: 2.5, fsrs: { s: 1 } }
 const card = { word: 'cat', meaning: 'con mèo', ipa: '', example: '' }
 
 test('getDeck: tải đủ 1.500 thẻ dù máy chủ chỉ trả 1.000 dòng mỗi lần', async () => {
-  const rows = Array.from({ length: 1500 }, (_, i) => ({ id: `c${i}`, ...card, position: i }))
+  const rows = Array.from({ length: 1500 }, (_, i) => ({ id: `c${i}`, ...card, position: i, card_progress: i === 1 ? [{ strength_days: 8 }] : [] }))
   serve(({ path, params }) => {
     if (path.endsWith('/decks')) return json([deckRow])
     const from = Number(params.get('offset'))
     return json(rows.slice(from, from + Math.min(1000, Number(params.get('limit')))))
   })
   const result = await store.getDeck('d1')
-  expect(result?.deck).toEqual({ id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true })
+  expect(result?.deck).toEqual({ id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true, cardCount: 7 })
   expect(new Set(result?.cards.map(c => c.id)).size).toBe(1500)
+  expect(result?.cards.slice(0, 2)).toEqual([{ id: 'c0', ...card, position: 0, level: 0 }, { id: 'c1', ...card, position: 1, level: 3 }])
   expect(calls.at(-1)!.params.get('select')!.split(',')).toContain('position')
 })
 
 test('getDeck: giới hạn thời gian tính riêng cho từng trang, và trang nào treo cũng báo mất mạng', async () => {
   const timers: AbortController[] = []
   vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => { timers.push(new AbortController()); return timers.at(-1)!.signal })
-  const rows = Array.from({ length: 1000 }, (_, i) => ({ id: `c${i}`, ...card, position: i }))
+  const rows = Array.from({ length: 1000 }, (_, i) => ({ id: `c${i}`, ...card, position: i, card_progress: [] }))
   const answers = [json([deckRow]), json(rows)]
   let requests = 0
   vi.stubGlobal('fetch', async () => {
@@ -200,7 +201,7 @@ test('sessionCards và homeSummary: đổi tên cột và ngày', async () => {
 test('listDecks: phân biệt bộ mẫu và bộ đang học', async () => {
   serve(() => json([{ ...deckRow, id: 's1', owner_id: null, enrollments: [] }, deckRow]))
   expect(await store.listDecks()).toMatchObject([
-    { id: 's1', isSample: true, enrolled: false }, { id: 'd1', isSample: false, enrolled: true },
+    { id: 's1', isSample: true, enrolled: false, cardCount: 7 }, { id: 'd1', isSample: false, enrolled: true, cardCount: 7 },
   ])
 })
 

@@ -5,6 +5,12 @@ export function normalizeWord(word: string): string {
   return word.normalize('NFC').replace(/[‘’]/g, "'").trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
+const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').trim()
+
+export function matchesCard({ word, meaning }: Pick<NewCard, 'word' | 'meaning'>, query: string): boolean {
+  return plain(word).includes(plain(query)) || plain(meaning).includes(plain(query))
+}
+
 export function cardError(card: NewCard): string | null {
   if (!card.word.trim()) return 'Thiếu từ'
   if (!card.meaning.trim()) return 'Thiếu nghĩa'

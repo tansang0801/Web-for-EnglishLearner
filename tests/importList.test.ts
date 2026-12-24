@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { cardError, parseList } from '../src/importList'
+import { matchesCard, cardError, parseList } from '../src/importList'
 
 test('parseList đọc cột bằng |', () => {
   expect(parseList('achieve | đạt được | /əˈtʃiːv/ | She achieved it.', []).cards)
@@ -68,4 +68,10 @@ test('cardError', () => {
   expect(cardError({ ...ok, ipa: 'x'.repeat(101) })).toBe('Phiên âm dài quá 100 ký tự')
   expect(cardError({ ...ok, example: 'x'.repeat(501) })).toBe('Ví dụ dài quá 500 ký tự')
   expect(cardError({ word: 'x'.repeat(100), meaning: 'x'.repeat(300), ipa: 'x'.repeat(100), example: 'x'.repeat(500) })).toBeNull()
+})
+
+test('tìm thẻ theo từ hoặc nghĩa, không cần dấu và chữ hoa', () => {
+  const card = { word: 'Street', meaning: 'con đường, phố' }
+  for (const query of ['', '  ', 'stre', 'STREET ', 'đường', 'duong', 'pho']) expect(matchesCard(card, query)).toBe(true)
+  for (const query of ['cat', 'đi']) expect(matchesCard(card, query)).toBe(false)
 })

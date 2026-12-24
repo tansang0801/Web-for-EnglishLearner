@@ -138,6 +138,21 @@ test('để tab qua đêm: mở lại thì tải theo ngày mới, lúc tab bị
 const account = () => show(<Account learner={{ id: 'u1', email: 'an@example.com' }} />)
 const press = (name: string) => act(async () => { fireEvent.click(screen.getByRole('button', { name })) })
 
+test('chọn nền: áp dụng ngay, nhớ trên thiết bị; Theo máy thì theo cài đặt của máy', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  await account()
+  const pick = (name: string) => fireEvent.click(screen.getByRole('radio', { name }))
+  const theme = () => document.documentElement.dataset.theme
+  expect((screen.getByRole('radio', { name: 'Theo máy' }) as HTMLInputElement).checked).toBe(true)
+  pick('Sáng')
+  expect([theme(), localStorage.getItem('theme')]).toEqual(['light', 'light'])
+  cleanup()
+  await account()
+  expect((screen.getByRole('radio', { name: 'Sáng' }) as HTMLInputElement).checked).toBe(true)
+  pick('Theo máy')
+  expect([theme(), localStorage.getItem('theme')]).toEqual(['dark', null])
+})
+
 test('tài khoản: hiện email, đăng xuất gọi signOut', async () => {
   vi.mocked(store.signOut).mockResolvedValue()
   await account()

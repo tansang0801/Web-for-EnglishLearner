@@ -1,11 +1,11 @@
 import { createClient, isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js'
 import type { NewCard } from './importList.ts'
 import type { Progress } from './schedule.ts'
-import { type SessionCard, weekOf } from './session.ts'
+import { masteryLevel, type SessionCard, weekOf } from './session.ts'
 
 export type Learner = { id: string; email: string }
-export type Deck = { id: string; name: string; description: string; isSample: boolean; enrolled: boolean }
-export type Card = NewCard & { id: string; position: number }
+export type Deck = { id: string; name: string; description: string; isSample: boolean; enrolled: boolean; cardCount: number }
+export type Card = NewCard & { id: string; position: number; level: number } // level: độ thuộc, 0 là chưa học
 export type HomeSummary = {
   streak: number; levels: number[]; due: number; fresh: number
   decks: { id: string; name: string; isSample: boolean; waiting: number }[]
@@ -99,10 +99,10 @@ const trimCard = ({ word, meaning, ipa, example }: NewCard): NewCard =>
 const toProgress = (row: any): Progress | null =>
   row && { reviews: row.reviews, dueAt: new Date(row.due_at), strengthDays: row.strength_days, fsrs: row.fsrs }
 
-const DECK_COLUMNS = 'id, name, description, owner_id, enrollments(deck_id)'
+const DECK_COLUMNS = 'id, name, description, owner_id, enrollments(deck_id), cards(count)'
 const toDeck = (row: any): Deck => ({
   id: row.id, name: row.name, description: row.description,
-  isSample: row.owner_id === null, enrolled: row.enrollments.length > 0,
+  isSample: row.owner_id === null, enrolled: row.enrollments.length > 0, cardCount: row.cards[0].count,
 })
 
 // Đăng nhập
@@ -226,11 +226,11 @@ export async function getDeck(id: string): Promise<{ deck: Deck; cards: Card[] }
   })
   if (!row) return null
   const cards: Card[] = []
-  for (let page: Card[]; ; ) {
+  for (;;) {
     // Giới hạn thời gian tính cho từng trang, để mạng chậm vẫn tải hết được bộ lớn.
-    page = (await orTimeout(signal => run(db.from('cards').select('id, word, meaning, ipa, example, position').eq('deck_id', id)
+    const page = (await orTimeout(signal => run(db.from('cards').select('id, word, meaning, ipa, example, position, card_progress(strength_days)').eq('deck_id', id)
       .order('position').order('id').range(cards.length, cards.length + PAGE - 1).abortSignal(signal))))!
-    cards.push(...page)
+    cards.push(...page.map(({ card_progress: [progress], ...card }) => ({ ...card, level: progress ? masteryLevel(progress.strength_days) : 0 })))
     if (page.length < PAGE) return { deck: toDeck(row), cards }
   }
 }

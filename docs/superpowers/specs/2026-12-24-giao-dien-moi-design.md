@@ -39,3 +39,14 @@ Cộng mức độ thuộc của mọi thẻ đã học (thẻ mức 3 góp 3). 
 ## Lịch tuần
 
 Đọc `daily_stats` từ thứ Hai của tuần này, đã có quyền chỉ đọc dữ liệu của mình. Không cần migration.
+
+## Đợt hai
+
+- Trạng thái: **đã duyệt** (2026-12-24), sau khi xem thêm trang lộ trình, chủ đề và học liệu của forumflashstudy.com.
+- **Trang bộ từ:** số thẻ đã học trên tổng số, thanh chia theo độ thuộc; tìm theo từ hoặc nghĩa (không cần gõ dấu); lọc theo độ thuộc; mỗi thẻ có độ thuộc và nút nghe. Thẻ không khớp chỉ bị ẩn chứ không gỡ khỏi trang, để không mất chữ đang sửa.
+- **Danh sách bộ từ:** hiện số thẻ.
+- **Trang giới thiệu:** thêm cách web hẹn ôn lại, 6 mốc của cây, khối mời bắt đầu. Các khoảng thời gian trong ví dụ là số thật của lịch ôn, có test giữ cho khớp.
+- **Học xong:** số lượt ôn theo mức nhớ và cây hiện tại. Không tải được cây thì bỏ qua, vì buổi học đã lưu xong.
+- **Tài khoản:** nền Sáng, Tối hoặc Theo máy, lưu trên từng thiết bị.
+- **Phương án dữ liệu:** đọc kèm `card_progress` khi tải thẻ (chọn, một lần gọi, quyền chỉ đọc của mình đã có) thay vì thêm hàm SQL (phải thêm migration).
+- **Không làm:** khóa bài bắt học tuần tự, học liệu, thi vượt cấp. Nghe viết và trắc nghiệm để bàn riêng.

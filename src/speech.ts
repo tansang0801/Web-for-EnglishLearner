@@ -69,7 +69,8 @@ async function speak(word: string, file: string | null): Promise<void> {
 }
 
 // Tải sẵn cả file phát âm mẫu khi thẻ hiện ra: Safari có thể không phát thẳng từ Cloudflare Pages, vì ở đó không tải được từng đoạn.
-export function useSpeak({ id, word, isSample }: SessionCard): () => Promise<void> {
+export type Spoken = Pick<SessionCard, 'id' | 'word' | 'isSample'>
+export function useSpeak({ id, word, isSample }: Spoken): () => Promise<void> {
   const path = `/audio/${id}.mp3`
   const file = useRef(isSample ? path : null) // chưa tải xong thì phát thẳng từ đường dẫn; null: dùng giọng trình duyệt
 

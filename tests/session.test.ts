@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { advance, localDay, type SessionCard, weekOf } from '../src/session.ts'
+import { advance, localDay, masteryLevel, type SessionCard, weekOf } from '../src/session.ts'
 
 const now = new Date('2026-12-23T10:00:00Z')
 const card = (id: string): SessionCard => ({ id, isSample: false, progress: null, word: id, meaning: id, ipa: '', example: '' })
@@ -27,4 +27,8 @@ test('weekOf: bảy ngày từ thứ Hai, kể cả Chủ nhật và lúc qua n�
   expect(weekOf('2026-12-28')).toEqual(week)
   expect(weekOf('2027-01-01')).toEqual(week)
   expect(weekOf('2027-01-03')).toEqual(week)
+})
+
+test('độ thuộc: đúng các mốc 3, 7, 21, 60 ngày như home_summary', () => {
+  expect([0.1, 2.9, 3, 6.9, 7, 20.9, 21, 59.9, 60, 900].map(masteryLevel)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5])
 })

@@ -16,7 +16,7 @@ export function Privacy() {
           <strong>Thông tin kỹ thuật:</strong> địa chỉ IP, loại trình duyệt và thời điểm đăng nhập hay truy cập,
           do các dịch vụ bên dưới ghi lại để vận hành và bảo mật.
         </li>
-        <li><strong>Trên máy của bạn:</strong> trình duyệt giữ phiên đăng nhập để bạn không phải đăng nhập lại. Web không có quảng cáo và không theo dõi bạn trên web khác.</li>
+        <li><strong>Trên máy của bạn:</strong> trình duyệt giữ phiên đăng nhập để bạn không phải đăng nhập lại, và nền sáng hay tối bạn chọn. Web không có quảng cáo và không theo dõi bạn trên web khác.</li>
       </ul>
 
       <h2>Ai xem được</h2>

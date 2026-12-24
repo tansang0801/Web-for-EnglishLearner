@@ -1,5 +1,6 @@
 import { DefaultScheduler } from 'ts-fsrs'
 import { expect, test } from 'vitest'
+import { EXAMPLE_INTERVALS } from '../src/screens/Landing.tsx'
 import { formatInterval, previewDue, review, type Progress, type Rating } from '../src/schedule.ts'
 
 const now = new Date('2026-12-23T10:00:00Z')
@@ -67,4 +68,16 @@ test('formatInterval', () => {
   const day = 86400
   expect([30, 6 * 60, 3 * 3600, 8 * day, 60 * day, 730 * day].map(show))
     .toEqual(['<1 phút', '6 phút', '3 giờ', '8 ngày', '2 tháng', '2 năm'])
+})
+
+test('ví dụ trên trang giới thiệu đúng với lịch ôn thật khi lần nào cũng chọn Nhớ', () => {
+  let p: Progress | null = null
+  let at = now
+  const intervals = EXAMPLE_INTERVALS.map(() => {
+    p = review(p, 'good', at)
+    const shown = formatInterval(at, p.dueAt)
+    at = p.dueAt
+    return shown
+  })
+  expect(intervals).toEqual(EXAMPLE_INTERVALS)
 })

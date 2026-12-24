@@ -109,7 +109,7 @@ test('đã đăng nhập: "/" là trang chính, "/account" là tài khoản', as
 
 test('tên tab theo màn hình; trang giới thiệu giữ tên của web', async () => {
   document.head.innerHTML = '<title>Học từ vựng</title>' // như index.html
-  vi.mocked(store.getDeck).mockResolvedValue({ deck: { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true }, cards: [] })
+  vi.mocked(store.getDeck).mockResolvedValue({ deck: { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true, cardCount: 0 }, cards: [] })
   vi.mocked(store.sessionCards).mockResolvedValue([])
   vi.stubGlobal('fetch', async () => ({ json: async () => [] }))
   for (const [path, title] of [

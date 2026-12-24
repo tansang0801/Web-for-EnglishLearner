@@ -199,3 +199,12 @@
 - Kiểm tra: `npm test`, `npm run build`; xem trên trình duyệt bằng dữ liệu giả ở 1280 px và 375 px. Đo tương phản và tràn ngang trên 9 trang (thêm mặt sau thẻ và kết quả gõ từ): nền tối ở 375 px, nền sáng ở 320 px.
 - Kết quả: `npm test` 14 file, 247 test pass; build không lỗi. Không chữ nào dưới 4,5:1, không trang nào tràn ngang, không lỗi console.
 - Chưa kiểm: lịch tuần với Supabase thật, iPhone và Safari thật, trình đọc màn hình. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-24: Giao diện mới, đợt hai
+
+- Lý do: chủ dự án muốn tham khảo và thiết kế thêm. Đã xem trang lộ trình, chủ đề từ vựng, học liệu của forumflashstudy.com khi chưa đăng nhập. Thiết kế: mục "Đợt hai" trong `docs/superpowers/specs/2026-12-24-giao-dien-moi-design.md`.
+- Làm: trang bộ từ có tiến độ, tìm không cần dấu, lọc theo độ thuộc, nút nghe từng thẻ; danh sách bộ hiện số thẻ; trang giới thiệu thêm lịch ôn mẫu, 6 mốc của cây, khối mời bắt đầu; học xong hiện số lượt ôn theo mức nhớ và cây; chọn nền Sáng, Tối, Theo máy. Không đổi database, không thêm thư viện.
+- Số liệu: lịch ôn mẫu lấy từ `src/schedule.ts` khi lần nào cũng chọn Nhớ: 10 phút, 2 ngày, 11 ngày, 2 tháng, 5 tháng. Có test giữ cho khớp.
+- Kiểm tra: `npm test`, `npm run build`; xem trên trình duyệt bằng dữ liệu giả; đo tương phản và tràn ngang trên 10 trang ở 320 px và 1100 px, cả hai nền. Gọi Supabase thật bằng khóa công khai, chưa đăng nhập, để thử cú pháp đọc kèm số thẻ và tiến độ.
+- Kết quả: 9 test và 1 file test fail trước khi làm; sau đó `npm test` 14 file, 255 test pass; build không lỗi. Không chữ nào dưới 4,5:1, không tràn ngang, không lỗi console. Supabase nhận cú pháp rồi chặn vì chưa đăng nhập (42501), đúng như mong đợi.
+- Chưa kiểm: số thẻ, tiến độ và lịch tuần khi đăng nhập thật; iPhone và Safari thật; trình đọc màn hình. Chưa đưa lên `newvocab.pages.dev`.

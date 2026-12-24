@@ -20,3 +20,6 @@ export function weekOf(day: string): string[] {
   const monday = date.getTime() - ((date.getUTCDay() + 6) % 7) * 86_400_000
   return Array.from({ length: 7 }, (_, i) => new Date(monday + i * 86_400_000).toISOString().slice(0, 10))
 }
+
+// Độ thuộc theo số ngày trí nhớ bền. Các mốc phải khớp với home_summary trong database.
+export const masteryLevel = (strengthDays: number): number => 1 + [3, 7, 21, 60].filter(days => strengthDays >= days).length

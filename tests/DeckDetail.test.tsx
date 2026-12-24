@@ -8,8 +8,8 @@ import * as store from '../src/store.ts'
 
 vi.mock('../src/store.ts', { spy: true })
 
-const deck: store.Deck = { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true }
-const card = (word: string, i = 0): store.Card => ({ id: `c${i}`, word, meaning: 'nghĩa', ipa: '', example: '', position: i })
+const deck: store.Deck = { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true, cardCount: 0 }
+const card = (word: string, i = 0): store.Card => ({ id: `c${i}`, word, meaning: 'nghĩa', ipa: '', example: '', position: i, level: 0 })
 
 // Mỗi lần tải trả mảng mới, như getDeck thật.
 const serve = (cards: store.Card[], over: Partial<store.Deck> = {}) =>
@@ -188,7 +188,8 @@ test('bộ mẫu: chỉ xem, học hoặc ngừng học', async () => {
   expect(screen.getByText('cat')).toBeTruthy()
   expect(screen.queryByRole('button', { name: /Sửa|Xóa|Thêm|Lưu/ })).toBeNull()
   expect(screen.queryByLabelText(PASTE)).toBeNull()
-  expect(screen.getAllByRole('button')).toHaveLength(1)
+  expect(screen.getAllByRole('button').map(b => b.textContent)).toEqual(['Học bộ này', '']) // nút trống là nút nghe
+  expect(button('Nghe cat')).toBeTruthy()
   await click('Học bộ này')
   expect(store.setEnrolled).toHaveBeenCalledExactlyOnceWith('d1', true)
 })
@@ -223,6 +224,45 @@ test('không có bộ từ: báo không tìm thấy, có đường về danh sá
   await open('/decks/abc')
   expect(screen.getByRole('heading', { name: 'Không tìm thấy bộ từ' })).toBeTruthy()
   expect(screen.getByRole('link').getAttribute('href')).toBe('/decks')
+})
+
+test('tiến độ của bộ và lọc theo độ thuộc, tìm theo nghĩa không dấu', async () => {
+  serve([
+    { ...card('cat', 0), meaning: 'con mèo' }, { ...card('dog', 1), meaning: 'con chó', level: 1 }, { ...card('tree', 2), meaning: 'cái cây', level: 5 },
+  ], { isSample: true })
+  await open()
+  const shown = () => ['cat', 'dog', 'tree'].filter(word => !screen.getByText(word).closest('li')!.hidden)
+  expect(screen.getByText('Đã học 2 / 3 thẻ')).toBeTruthy()
+  expect(shown()).toEqual(['cat', 'dog', 'tree'])
+  expect(screen.getAllByRole('radio').map(r => r.parentElement!.textContent)).toEqual(['Tất cả 3', 'Chưa học 1', 'Mức 1 1', 'Mức 5 1'])
+  await act(async () => { fireEvent.click(screen.getByRole('radio', { name: /^Mức 5/ })) })
+  expect(shown()).toEqual(['tree'])
+  expect(statuses()).toContain('1 thẻ khớp')
+  await act(async () => { type('Tìm thẻ', 'cho') })
+  expect(shown()).toEqual([])
+  expect(statuses()).toContain('Không có thẻ nào khớp.')
+  await act(async () => { fireEvent.click(screen.getByRole('radio', { name: /^Tất cả/ })) })
+  expect(shown()).toEqual(['dog'])
+})
+
+test('đang sửa thẻ mà tìm thẻ khác: chữ đang sửa không mất', async () => {
+  serve([card('cat', 0), card('dog', 1)])
+  await open()
+  await click('Sửa thẻ cat')
+  const meaning = () => screen.getAllByLabelText('Nghĩa').at(-1) as HTMLInputElement
+  fireEvent.change(meaning(), { target: { value: 'đang sửa dở' } })
+  await act(async () => { type('Tìm thẻ', 'dog') })
+  expect(meaning().closest('li')!.hidden).toBe(true)
+  await act(async () => { type('Tìm thẻ', '') })
+  expect(meaning().closest('li')!.hidden).toBe(false)
+  expect(meaning().value).toBe('đang sửa dở')
+})
+
+test('bộ chưa có thẻ: không có ô tìm và tiến độ', async () => {
+  serve([])
+  await open()
+  expect(screen.queryByLabelText('Tìm thẻ')).toBeNull()
+  expect(screen.queryByText(/^Đã học/)).toBeNull()
 })
 
 test('danh sách bộ: tách bộ mẫu và bộ riêng, học và ngừng học', async () => {
