@@ -1,5 +1,6 @@
 import { Component, lazy, type ReactNode, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router'
+import { Icon } from './Icon.tsx'
 import { Account } from './screens/Account.tsx'
 import { AudioCredits } from './screens/AudioCredits.tsx'
 import { DeckDetail } from './screens/DeckDetail.tsx'
@@ -18,8 +19,9 @@ export function App() {
 }
 
 const titled = (name: string, screen: ReactNode) => <><title>{`${name} · Học từ vựng`}</title>{screen}</>
+const narrow = (name: string, screen: ReactNode) => titled(name, <div className="narrow">{screen}</div>)
 const study = (name: string, mode: 'flip' | 'type') =>
-  titled(name, <Suspense fallback={<Loading />}><Study mode={mode} /></Suspense>)
+  narrow(name, <Suspense fallback={<Loading />}><Study mode={mode} /></Suspense>)
 
 function Shell() {
   const [learner, setLearner] = useState<Learner | null>() // undefined: chưa biết đã đăng nhập hay chưa
@@ -33,12 +35,12 @@ function Shell() {
   return (
     <>
       <header>
-        <Link className="brand" to="/">Học từ vựng</Link>
+        <Link className="brand" to="/"><img src="/favicon.svg" alt="" width="32" height="32" />Học từ vựng</Link>
         {learner && (
           <nav aria-label="Chính">
-            <NavLink to="/" end>Trang chính</NavLink>
-            <NavLink to="/decks">Bộ từ</NavLink>
-            <NavLink to="/account">Tài khoản</NavLink>
+            <NavLink to="/" end><Icon name="home" />Trang chính</NavLink>
+            <NavLink to="/decks"><Icon name="decks" />Bộ từ</NavLink>
+            <NavLink to="/account"><Icon name="account" />Tài khoản</NavLink>
           </nav>
         )}
       </header>
@@ -46,18 +48,18 @@ function Shell() {
         {/* key: đổi người học thì mọi màn hình tải lại từ đầu */}
         <Routes key={learner?.id}>
           {/* Màn hình xem được khi chưa đăng nhập đặt ở đây. */}
-          <Route path="/audio-credits" element={titled('Nguồn âm thanh', <AudioCredits />)} />
-          <Route path="/privacy" element={titled('Quyền riêng tư', <Privacy />)} />
+          <Route path="/audio-credits" element={narrow('Nguồn âm thanh', <AudioCredits />)} />
+          <Route path="/privacy" element={narrow('Quyền riêng tư', <Privacy />)} />
           {learner ? (
             <>
               {/* Màn hình cần đăng nhập đặt ở đây. */}
               <Route path="/" element={titled('Trang chính', <Home />)} />
-              <Route path="/account" element={titled('Tài khoản', <Account learner={learner} />)} />
+              <Route path="/account" element={narrow('Tài khoản', <Account learner={learner} />)} />
               <Route path="/decks" element={titled('Bộ từ', <Decks />)} />
               <Route path="/decks/:id" element={<DeckDetail />} />
               <Route path="/study/flip" element={study('Lật thẻ', 'flip')} />
               <Route path="/study/type" element={study('Gõ từ', 'type')} />
-              <Route path="*" element={titled('Không tìm thấy trang', <NotFound />)} />
+              <Route path="*" element={narrow('Không tìm thấy trang', <NotFound />)} />
             </>
           ) : (
             <Route path="*" element={learner === null ? <Landing /> : <Loading />} />

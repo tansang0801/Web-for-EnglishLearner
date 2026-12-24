@@ -15,7 +15,7 @@ beforeEach(() => {
   vi.mocked(store.signInProblem).mockResolvedValue(null)
   vi.mocked(store.signIn).mockResolvedValue()
   vi.mocked(store.listDecks).mockResolvedValue([])
-  vi.mocked(store.homeSummary).mockResolvedValue({ streak: 3, levels: [1, 0, 0, 0, 0], due: 0, fresh: 0, decks: [] })
+  vi.mocked(store.homeSummary).mockResolvedValue({ streak: 3, levels: [1, 0, 0, 0, 0], due: 0, fresh: 0, decks: [], studied: [] })
   history.replaceState(null, '', '/decks')
 })
 afterEach(() => {
@@ -34,6 +34,14 @@ test('chưa đăng nhập: hiện trang giới thiệu mà không đổi URL', a
   expect(button()).not.toBeNull()
   expect(location.pathname).toBe('/decks')
   expect(screen.queryByRole('navigation')).toBeNull()
+})
+
+test('trang giới thiệu: thẻ mẫu lật thử được', async () => {
+  render(<App />)
+  await act(async () => tell(null))
+  expect(screen.queryByText('đạt được')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Lật thử' }))
+  expect(screen.getByText('đạt được')).toBeTruthy()
 })
 
 test('hết phiên giữa chừng: về trang giới thiệu tại chỗ', async () => {

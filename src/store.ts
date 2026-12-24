@@ -1,7 +1,7 @@
 import { createClient, isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js'
 import type { NewCard } from './importList.ts'
 import type { Progress } from './schedule.ts'
-import type { SessionCard } from './session.ts'
+import { type SessionCard, weekOf } from './session.ts'
 
 export type Learner = { id: string; email: string }
 export type Deck = { id: string; name: string; description: string; isSample: boolean; enrolled: boolean }
@@ -9,6 +9,7 @@ export type Card = NewCard & { id: string; position: number }
 export type HomeSummary = {
   streak: number; levels: number[]; due: number; fresh: number
   decks: { id: string; name: string; isSample: boolean; waiting: number }[]
+  studied: string[] // những ngày đã học trong tuần này
 }
 
 type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'not_enrolled' | 'signed_out' | 'unknown'
@@ -170,8 +171,15 @@ export async function deleteAccount(): Promise<void> {
 // Học
 
 export async function homeSummary(day: string): Promise<HomeSummary> {
-  const { decks, ...rest } = await orTimeout(signal => run(connect().rpc('home_summary', { p_day: day }).abortSignal(signal)))
-  return { ...rest, decks: decks.map(({ is_sample, ...deck }: any) => ({ ...deck, isSample: is_sample })) }
+  const [{ decks, ...rest }, days] = await orTimeout(signal => Promise.all([
+    run(connect().rpc('home_summary', { p_day: day }).abortSignal(signal)),
+    run(connect().from('daily_stats').select('day').gte('day', weekOf(day)[0]).lte('day', day).abortSignal(signal)),
+  ]))
+  return {
+    ...rest,
+    decks: decks.map(({ is_sample, ...deck }: any) => ({ ...deck, isSample: is_sample })),
+    studied: days!.map(row => row.day),
+  }
 }
 
 export async function sessionCards(day: string): Promise<SessionCard[]> {

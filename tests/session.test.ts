@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { advance, localDay, type SessionCard } from '../src/session.ts'
+import { advance, localDay, type SessionCard, weekOf } from '../src/session.ts'
 
 const now = new Date('2026-12-23T10:00:00Z')
 const card = (id: string): SessionCard => ({ id, isSample: false, progress: null, word: id, meaning: id, ipa: '', example: '' })
@@ -20,4 +20,11 @@ test('thẻ hẹn lại trong 20 phút quay lại cuối buổi học', () => {
 test('localDay theo giờ thiết bị', () => {
   expect(localDay(new Date('2026-12-23T16:59:59Z'))).toBe('2026-12-23')
   expect(localDay(new Date('2026-12-23T17:00:00Z'))).toBe('2026-12-24')
+})
+
+test('weekOf: bảy ngày từ thứ Hai, kể cả Chủ nhật và lúc qua năm mới', () => {
+  const week = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']
+  expect(weekOf('2026-12-28')).toEqual(week)
+  expect(weekOf('2027-01-01')).toEqual(week)
+  expect(weekOf('2027-01-03')).toEqual(week)
 })

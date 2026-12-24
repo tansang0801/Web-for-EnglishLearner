@@ -189,3 +189,13 @@
 - Kết quả: 66 file lên đủ. Vài phút đầu một số lần gọi báo 522, sau đó 24/24 lần gọi đạt. `/`, `/privacy`, `/decks`, `/study/flip`, `/audio-credits`, `/audio/credits.json` và đường dẫn lạ đều trả 200; 50/50 MP3 giống hệt bản trên máy. Trang giới thiệu hiện đúng trên trình duyệt máy tính, không lỗi console.
 - Đã xác nhận: Cloudflare Pages không trả từng đoạn file (gọi `Range: bytes=0-1` vẫn nhận 200 và cả file), nên cách tải sẵn cả file phát âm cho Safari là cần thiết.
 - Chưa kiểm: đăng nhập Google tới cùng, học thật, iPhone thật, tài khoản thứ hai, xóa tài khoản, sao lưu.
+
+## 2026-12-24: Giao diện mới
+
+- Lý do: chủ dự án thấy web quá đơn giản, muốn tham khảo forumflashstudy.com. Thiết kế: `docs/superpowers/specs/2026-12-24-giao-dien-moi-design.md`.
+- Làm: viết lại `src/styles.css`; trang giới thiệu có thẻ lật thử; trang chính có cây 6 mốc, lịch tuần, độ thuộc 5 màu; bộ từ dạng lưới bìa màu; buổi học có thẻ lật 3D, thanh tiến trình, mức nhớ có màu, màn hình xong có hoa giấy; điện thoại có thanh điều hướng dưới. Không thêm thư viện, không đổi database.
+- Dữ liệu: `homeSummary` đọc thêm `daily_stats` của tuần này cho lịch tuần.
+- Font: Baloo 2 và Nunito (giấy phép OFL) tải từ Google Fonts, đặt trong `public/fonts` cùng giấy phép; 4 file, 95.300 byte.
+- Kiểm tra: `npm test`, `npm run build`; xem trên trình duyệt bằng dữ liệu giả ở 1280 px và 375 px. Đo tương phản và tràn ngang trên 9 trang (thêm mặt sau thẻ và kết quả gõ từ): nền tối ở 375 px, nền sáng ở 320 px.
+- Kết quả: `npm test` 14 file, 247 test pass; build không lỗi. Không chữ nào dưới 4,5:1, không trang nào tràn ngang, không lỗi console.
+- Chưa kiểm: lịch tuần với Supabase thật, iPhone và Safari thật, trình đọc màn hình. Chưa đưa lên `newvocab.pages.dev`.

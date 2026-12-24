@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import { Account } from '../src/screens/Account.tsx'
@@ -10,7 +10,7 @@ import * as store from '../src/store.ts'
 vi.mock('../src/store.ts', { spy: true })
 
 const summary = (over: Partial<store.HomeSummary> = {}): store.HomeSummary => ({
-  streak: 5, levels: [12, 8, 21, 34, 45], due: 18, fresh: 10,
+  streak: 5, levels: [12, 8, 21, 34, 45], due: 18, fresh: 10, studied: [],
   decks: [
     { id: 'd1', name: 'Giao tiếp cơ bản', isSample: true, waiting: 12 },
     { id: 'd2', name: 'Từ ở lớp', isSample: false, waiting: 16 },
@@ -37,7 +37,7 @@ test('có dữ liệu: chuỗi ngày, 5 mức, số thẻ hôm nay, hai nút h�
   await home()
   expect(screen.getByText('Chuỗi: 5 ngày')).toBeTruthy()
   ;['Mức 1: 12 thẻ', 'Mức 2: 8 thẻ', 'Mức 3: 21 thẻ', 'Mức 4: 34 thẻ', 'Mức 5: 45 thẻ'].forEach(t => expect(screen.getByText(t)).toBeTruthy())
-  expect(screen.getByText('18 thẻ đến hạn · 10 thẻ mới')).toBeTruthy()
+  expect(screen.getByText('18 thẻ đến hạn, 10 thẻ mới')).toBeTruthy()
   expect(screen.getByText('Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Lật thẻ' }).getAttribute('href')).toBe('/study/flip')
   expect(screen.getByRole('link', { name: 'Gõ từ' }).getAttribute('href')).toBe('/study/type')
@@ -53,6 +53,15 @@ test('tải bằng ngày trên thiết bị (Asia/Saigon)', async () => {
   await home()
   vi.useRealTimers()
   expect(store.homeSummary).toHaveBeenCalledWith('2026-12-24')
+})
+
+test('lịch tuần: từ thứ Hai tới Chủ nhật, nói rõ ngày nào đã học và hôm nay là ngày nào', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T10:00:00Z') }) // thứ Tư
+  await home({ studied: ['2026-12-21'] })
+  vi.useRealTimers()
+  const days = within(screen.getByRole('list', { name: 'Tuần này' })).getAllByRole('listitem')
+  expect(days.map(d => d.textContent)).toEqual(['T2 đã học', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'])
+  expect(days.map(d => d.getAttribute('aria-current'))).toEqual([null, null, 'date', null, null, null, null])
 })
 
 test('chưa học bộ nào: lời dẫn và link tới /decks, không có nút học', async () => {

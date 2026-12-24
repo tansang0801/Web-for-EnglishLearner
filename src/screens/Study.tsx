@@ -1,6 +1,7 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
+import { Icon } from '../Icon.tsx'
 import { formatInterval, previewDue, type Progress, type Rating, review } from '../schedule.ts'
 import { advance, localDay, type SessionCard } from '../session.ts'
 import { useHasEnglishVoice, useSpeak } from '../speech.ts'
@@ -59,18 +60,20 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
       {card && (
         <div className="actions">
           <span className="muted">{answered.length + 1} / {answered.length + queue.length}</span>
-          <Link className="button push" to="/" aria-label="Thoát buổi học">✕</Link>
+          <progress value={answered.length} max={answered.length + queue.length} aria-hidden="true" />
+          <Link className="button" to="/" aria-label="Thoát buổi học">✕</Link>
         </div>
       )}
       <p className="message" role="status">{notice}</p>
       {card ? (
         <Review key={step} card={card} typing={mode === 'type' && card.progress !== null} setNotice={setNotice} next={next} />
       ) : (
-        <>
+        <div className="finish">
+          {answered.length > 0 && <div className="confetti" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.12}s` }} />)}</div>}
           <h1 tabIndex={-1} ref={focus}>Xong buổi học</h1>
           <p>Bạn đã ôn {new Set(answered).size} thẻ.</p>
           <Link className="button primary" to="/">Về trang chính</Link>
-        </>
+        </div>
       )}
     </>
   )
@@ -170,17 +173,17 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
   const due = flippedAt && previewDue(card.progress, flippedAt)
   return (
     <>
-      <div className="flashcard">
+      <div className={flippedAt ? 'flashcard flipped' : 'flashcard'} data-word={card.word}>
         <p className="word" lang="en" id={wordId} ref={word}>{card.word}</p>
-        {card.ipa && <p className="muted">{card.ipa}</p>}
+        {card.ipa && <p className="ipa">{card.ipa}</p>}
         <Listen card={card} />
-        {flippedAt && <p tabIndex={-1} ref={focus}>{card.meaning}</p>}
+        {flippedAt && <p className="meaning" tabIndex={-1} ref={focus}>{card.meaning}</p>}
         {flippedAt && card.example && <p lang="en">{card.example}</p>}
       </div>
       {due ? (
         <div className="ratings">
           {RATINGS.map(rating => (
-            <button key={rating} className="button" disabled={answered} onClick={() => rate(rating)}>
+            <button key={rating} className={`button ${rating}`} disabled={answered} onClick={() => rate(rating)}>
               {LABELS[rating]} <small>{formatInterval(flippedAt, due[rating])}</small>
             </button>
           ))}
@@ -217,7 +220,7 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
   return (
     <>
       <div className="flashcard">
-        <p ref={meaning}>{card.meaning}</p>
+        <p className="meaning" ref={meaning}>{card.meaning}</p>
         {!answer && <p className="hint" role="img" aria-label={`Bắt đầu bằng ${shown[0]}, ${letters} chữ cái`}>{shown}</p>}
         <div role="status">
           {answer && (
@@ -225,7 +228,7 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
               {answer.rating === 'again' && <p>{wrong && 'Sai. '}Bạn gõ: {typed.trim() ? <span lang="en">{typed}</span> : '(để trống)'}</p>}
               <p>
                 {answer.rating === 'again' ? 'Đúng: ' : 'Đúng rồi: '}
-                <span className="word" lang="en">{card.word}</span> <span className="muted">{card.ipa}</span>
+                <span className="word" lang="en">{card.word}</span> <span className="ipa">{card.ipa}</span>
               </p>
               {card.example && <p lang="en">{card.example}</p>}
             </>
@@ -269,7 +272,7 @@ function Listen({ card, hidden }: { card: SessionCard; hidden?: boolean }) {
 
   return (
     <>
-      <p><button className="button" onClick={listen}>Nghe</button></p>
+      <p><button className="button" onClick={listen}><Icon name="speaker" />Nghe</button></p>
       <Alert error={failed ? 'Chưa phát được âm thanh trên thiết bị này.' : undefined} />
     </>
   )

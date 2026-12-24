@@ -5,7 +5,7 @@ import {
   addCards, type Card, countProgress, type Deck, deleteCard, deleteDeck, getDeck, updateCard, updateDeck,
 } from '../store.ts'
 import { Alert, useAction, useListLock, useLoad } from '../useLoad.tsx'
-import { DeckForm, EnrollButton } from './Decks.tsx'
+import { DeckCover, DeckForm, EnrollButton } from './Decks.tsx'
 
 const FIELDS = [['word', 'Từ', 'en'], ['meaning', 'Nghĩa'], ['ipa', 'Phiên âm'], ['example', 'Câu ví dụ', 'en']] as const
 const PREVIEW = 20 // số thẻ và số dòng lỗi hiện trong phần xem trước
@@ -31,10 +31,15 @@ export function DeckDetail() {
     <>
       <title>{`${deck.name} · Học từ vựng`}</title>
       {reloadError}
-      <h1>{deck.name}</h1>
-      <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {cards.length.toLocaleString('vi-VN')} thẻ</p>
-      {deck.description && <p>{deck.description}</p>}
-      <EnrollButton deck={deck} reload={reload} />
+      <div className="deck-head">
+        <DeckCover deck={deck} />
+        <div>
+          <h1>{deck.name}</h1>
+          <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {cards.length.toLocaleString('vi-VN')} thẻ</p>
+          {deck.description && <p>{deck.description}</p>}
+          <EnrollButton deck={deck} reload={reload} />
+        </div>
+      </div>
       {!deck.isSample && (
         <>
           <EditDeck deck={deck} cardCount={cards.length} reload={reload} />
@@ -44,7 +49,7 @@ export function DeckDetail() {
       <h2 ref={heading} tabIndex={-1}>Thẻ</h2>
       <p className="message" role="status">{done}</p>
       {!cards.length && <p className="muted">Chưa có thẻ nào.</p>}
-      <ul className="list">
+      <ul className="cards">
         {cards.map(card => (
           <CardItem key={card.id} card={card} editable={!deck.isSample} reload={reload} onDone={setDone}
             onDeleted={() => heading.current?.focus()} />
@@ -275,7 +280,7 @@ function CardItem({ card, editable, reload, onDone, onDeleted }: {
   }
   return (
     <li>
-      <p><strong lang="en">{card.word}</strong> <span className="muted">{card.ipa}</span></p>
+      <p><strong lang="en">{card.word}</strong> <span className="ipa">{card.ipa}</span></p>
       <p>{card.meaning}</p>
       {card.example && <p className="muted" lang="en">{card.example}</p>}
       {editable && (

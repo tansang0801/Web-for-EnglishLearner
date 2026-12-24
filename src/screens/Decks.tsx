@@ -23,10 +23,11 @@ export function Decks() {
 function DeckList({ decks, empty, reload }: { decks: Deck[]; empty: string; reload(): void }) {
   if (!decks.length) return <p className="muted">{empty}</p>
   return (
-    <ul className="list">
+    <ul className="decks">
       {decks.map(deck => (
         <li key={deck.id}>
-          <p><Link id={`deck-${deck.id}`} to={`/decks/${deck.id}`}>{deck.name}</Link></p>
+          <DeckCover deck={deck} />
+          <h3><Link id={`deck-${deck.id}`} to={`/decks/${deck.id}`}>{deck.name}</Link></h3>
           {deck.description && <p className="muted">{deck.description}</p>}
           <EnrollButton deck={deck} reload={reload} describedBy={`deck-${deck.id}`} />
         </li>
@@ -34,6 +35,10 @@ function DeckList({ decks, empty, reload }: { decks: Deck[]; empty: string; relo
     </ul>
   )
 }
+
+// Màu theo mã bộ, nên một bộ có cùng màu ở mọi màn hình.
+export const DeckCover = ({ deck }: { deck: { id: string; name: string } }) =>
+  <span className={`cover cover-${parseInt(deck.id[0], 16) % 5}`} data-letter={[...deck.name][0]?.toLocaleUpperCase('vi')} aria-hidden="true" />
 
 export function EnrollButton({ deck, reload, describedBy }: { deck: Deck; reload(): void; describedBy?: string }) {
   const { busy, error, run } = useAction()

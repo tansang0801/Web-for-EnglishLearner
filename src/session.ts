@@ -13,3 +13,10 @@ export function advance(queue: SessionCard[], progress: Progress | null, now: Da
 export function localDay(now: Date): string {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
 }
+
+// Bảy ngày của tuần có ngày này, từ thứ Hai. Tính theo UTC trên ngày đã chốt, nên không dính múi giờ.
+export function weekOf(day: string): string[] {
+  const date = new Date(day)
+  const monday = date.getTime() - ((date.getUTCDay() + 6) % 7) * 86_400_000
+  return Array.from({ length: 7 }, (_, i) => new Date(monday + i * 86_400_000).toISOString().slice(0, 10))
+}

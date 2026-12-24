@@ -73,3 +73,7 @@ _Tránh_: bài kiểm tra, lesson
 **Chuỗi ngày** (`streak`):
 Số ngày liên tiếp có ít nhất một **lượt ôn**.
 _Tránh_: điểm danh
+
+**Cây** (`plant`):
+Hình trên trang chính lớn dần theo tổng **độ thuộc** của mọi **thẻ** đã học.
+_Tránh_: điểm, XP, cấp độ

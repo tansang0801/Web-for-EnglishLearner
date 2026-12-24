@@ -180,7 +180,7 @@ test('createDeck: tạo được mà chọn học lỗi thì nói rõ là bộ �
 })
 
 test('sessionCards và homeSummary: đổi tên cột và ngày', async () => {
-  serve(({ path }) => path.endsWith('session_cards')
+  serve(({ path }) => path.endsWith('daily_stats') ? json([{ day: '2026-12-21' }, { day: '2026-12-23' }]) : path.endsWith('session_cards')
     ? json([
       { id: 'c1', ...card, is_sample: true, progress: { reviews: 3, due_at: '2026-12-24T01:00:00+00:00', strength_days: 2.5, fsrs: { s: 1 } } },
       { id: 'c2', ...card, is_sample: false, progress: null },
@@ -192,7 +192,9 @@ test('sessionCards và homeSummary: đổi tên cột và ngày', async () => {
   ])
   expect(await store.homeSummary('2026-12-23')).toEqual({
     streak: 5, levels: [1, 0, 0, 0, 0], due: 1, fresh: 2, decks: [{ id: 'd1', name: 'Bộ', isSample: true, waiting: 3 }],
+    studied: ['2026-12-21', '2026-12-23'],
   })
+  expect(calls.find(c => c.path.endsWith('daily_stats'))!.params.getAll('day')).toEqual(['gte.2026-12-21', 'lte.2026-12-23'])
 })
 
 test('listDecks: phân biệt bộ mẫu và bộ đang học', async () => {
