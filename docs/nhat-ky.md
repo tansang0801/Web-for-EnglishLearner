@@ -182,3 +182,10 @@
 - Cấu hình: dự án Cloudflare Pages tên `newvocab`, địa chỉ `https://newvocab.pages.dev` (`hoc-tu-vung.pages.dev` là web của người khác). README và kế hoạch đã đổi theo.
 - Kết quả: Google nhận Client ID, hết lỗi `invalid_client`. Supabase chỉ chuyển hướng về `newvocab.pages.dev` và `localhost:5173`, địa chỉ lạ bị đưa về Site URL. Bản build 66 file, 1.351.469 byte, đủ 50 MP3, không chứa khóa bí mật.
 - Chưa kiểm: đăng nhập Google tới cùng; web chưa đưa lên.
+
+## 2026-12-24: Đưa web lên Cloudflare Pages lần đầu
+
+- Chạy: `npx wrangler pages deploy dist --project-name newvocab --branch main` (bản build từ mã nguồn ở `ad63263`), theo đồng ý của chủ dự án. Địa chỉ: https://newvocab.pages.dev
+- Kết quả: 66 file lên đủ. Vài phút đầu một số lần gọi báo 522, sau đó 24/24 lần gọi đạt. `/`, `/privacy`, `/decks`, `/study/flip`, `/audio-credits`, `/audio/credits.json` và đường dẫn lạ đều trả 200; 50/50 MP3 giống hệt bản trên máy. Trang giới thiệu hiện đúng trên trình duyệt máy tính, không lỗi console.
+- Đã xác nhận: Cloudflare Pages không trả từng đoạn file (gọi `Range: bytes=0-1` vẫn nhận 200 và cả file), nên cách tải sẵn cả file phát âm cho Safari là cần thiết.
+- Chưa kiểm: đăng nhập Google tới cùng, học thật, iPhone thật, tài khoản thứ hai, xóa tài khoản, sao lưu.
