@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { Confetti } from '../Confetti.tsx'
 import { Icon } from '../Icon.tsx'
+import { Meadow } from '../Meadow.tsx'
 import { Listen } from '../Listen.tsx'
 import { makeQuiz, MIN_CARDS, pickCards, type Question, shuffle } from '../practice.ts'
 import { useHasEnglishVoice } from '../speech.ts'
@@ -70,15 +71,19 @@ function Rounds({ children }: { children(round: Round): ReactNode }) {
 
 function Finish({ title, deck, again, children }: Omit<Round, 'cards'> & { title: string; children: ReactNode }) {
   return (
-    <div className="finish">
-      <Confetti />
-      <h1 tabIndex={-1} ref={focus}>{title}</h1>
-      {children}
-      <div className="actions">
-        <button className="button primary" onClick={again}>Luyện lại</button>
-        <Link className="button" to={`/decks/${deck.id}`}>Về bộ từ</Link>
+    <>
+      <Meadow calm />
+      <div className="finish">
+        <Confetti />
+        <h1 tabIndex={-1} ref={focus}>{title}</h1>
+        <span data-horizon />
+        {children}
+        <div className="actions">
+          <button className="button primary" onClick={again}>Luyện lại</button>
+          <Link className="button" to={`/decks/${deck.id}`}>Về bộ từ</Link>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
 

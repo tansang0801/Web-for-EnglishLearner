@@ -153,19 +153,49 @@ test('7 ngày tới: số thẻ đến hạn từng ngày, bắt đầu từ hô
 const account = () => show(<Account learner={{ id: 'u1', email: 'an@example.com' }} />)
 const press = (name: string) => act(async () => { fireEvent.click(screen.getByRole('button', { name })) })
 
-test('chọn nền: áp dụng ngay, nhớ trên thiết bị; Theo máy thì theo cài đặt của máy', async () => {
-  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+test('chọn nền: mặc định Theo giờ; chọn cảnh cố định thì áp dụng ngay và nhớ trên thiết bị', async () => {
+  localStorage.clear()
   await account()
   const pick = (name: string) => fireEvent.click(screen.getByRole('radio', { name }))
-  const theme = () => document.documentElement.dataset.theme
-  expect((screen.getByRole('radio', { name: 'Theo máy' }) as HTMLInputElement).checked).toBe(true)
-  pick('Sáng')
-  expect([theme(), localStorage.getItem('theme')]).toEqual(['light', 'light'])
+  const sky = () => document.documentElement.dataset.sky
+  const checked = (name: string) => (screen.getByRole('radio', { name }) as HTMLInputElement).checked
+  expect(checked('Theo giờ')).toBe(true)
+  pick('Hoàng hôn')
+  expect([sky(), localStorage.getItem('theme')]).toEqual(['dusk', 'dusk'])
+  expect(screen.queryByLabelText('Hoàng hôn từ')).toBeNull() // cảnh cố định thì không cần giờ
   cleanup()
   await account()
-  expect((screen.getByRole('radio', { name: 'Sáng' }) as HTMLInputElement).checked).toBe(true)
-  pick('Theo máy')
-  expect([theme(), localStorage.getItem('theme')]).toEqual(['dark', null])
+  expect(checked('Hoàng hôn')).toBe(true)
+  pick('Theo giờ')
+  expect(localStorage.getItem('theme')).toBeNull()
+  expect(screen.getByLabelText('Hoàng hôn từ')).toBeTruthy()
+})
+
+test('giờ đổi cảnh: đúng thì lưu, sai thì báo và không lưu, có nút về mặc định', async () => {
+  localStorage.clear()
+  await account()
+  const field = (name: string) => screen.getByLabelText(name) as HTMLInputElement
+  const set = (name: string, value: string) => fireEvent.change(field(name), { target: { value } })
+  set('Hoàng hôn từ', '17:15')
+  expect(JSON.parse(localStorage.getItem('hours')!).dusk).toBe('17:15')
+  set('Đêm từ', '12:00')
+  expect(screen.getByRole('alert').textContent).toContain('tăng dần')
+  expect(JSON.parse(localStorage.getItem('hours')!).night).toBe('18:30')
+  await press('Dùng giờ mặc định')
+  expect([field('Hoàng hôn từ').value, field('Đêm từ').value]).toEqual(['16:00', '18:30'])
+  expect(localStorage.getItem('hours')).toBeNull()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
+test('gió, mây và chim: tắt được và nhớ', async () => {
+  localStorage.clear()
+  await account()
+  fireEvent.click(screen.getByRole('radio', { name: 'Tắt' }))
+  cleanup()
+  await account()
+  expect((screen.getByRole('radio', { name: 'Tắt' }) as HTMLInputElement).checked).toBe(true)
+  fireEvent.click(screen.getByRole('radio', { name: 'Bật' }))
+  expect(localStorage.getItem('effects')).toBeNull()
 })
 
 test('tài khoản: hiện email, đăng xuất gọi signOut', async () => {

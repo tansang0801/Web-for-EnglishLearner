@@ -248,3 +248,19 @@
 - Làm: theo yêu cầu của chủ dự án, hai link liên hệ ở chân trang đổi từ chữ sang hình; bỏ email, thay bằng Instagram. Không thêm thư viện. Đưa lên `newvocab.pages.dev` (`https://874331ee.newvocab.pages.dev`).
 - Kiểm tra: `npm test` 16 file, 272 test pass; build không lỗi; xem chân trang trên máy ở màn hình rộng; gói JavaScript trên bản thật có Facebook, Instagram và không còn email.
 - Chưa kiểm: bấm thử hai link, điện thoại.
+
+## 2026-12-24: Giao diện Vườn cây và cài đặt nền theo giờ
+
+- Làm: theo bản thiết kế `docs/superpowers/specs/2026-12-24-giao-dien-vuon-cay-design.md` (mẫu B đã được chủ dự án chọn): đồng cỏ canvas ở trang chính, trang giới thiệu, học và học xong, có gió, mây, mặt trời, sao và chim; cảnh đổi theo giờ (sáng, hoàng hôn, đêm); cây bỏ chậu; đổi màu toàn web. Trang Tài khoản: nền Theo giờ (mặc định, thay Theo máy), Sáng, Hoàng hôn, Tối; chỉnh giờ đổi cảnh; bật tắt gió, mây và chim. Không thêm thư viện, không đổi database, font giữ nguyên.
+- Cấu hình: giờ mặc định 05:00, 16:00, 18:30; lưu trên thiết bị (`theme`, `hours`, `effects`). Nhánh `ban-dau`, nền là commit `26d246f`, phần mới chưa commit.
+- Kiểm tra: `npm test`, `npm run build`; xem trên trình duyệt với dữ liệu giả (không đăng nhập) các màn giới thiệu, trang chính, lật thẻ, gõ từ, học xong, trắc nghiệm, bộ từ, tài khoản, ở màn rộng và một phần ở 375px.
+- Kết quả: 17 file, 281 test pass (trước khi làm: 16 file, 272); build không lỗi (JS chính 246,07 kB, gzip 76,71; trước: 245,80 và 76,77). Trang chính, giới thiệu, tài khoản ở 375px không tràn ngang; không thấy lỗi console; cỏ chuyển động khi bật và đứng yên khi tắt.
+- Chưa kiểm: đăng nhập thật; điện thoại thật (độ mượt, pin); Safari; chế độ giảm chuyển động của máy trên trình duyệt. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-24: Đổi font sang Inter Tight
+
+- Làm: theo mẫu B đã chọn, thay Baloo 2 và Nunito bằng Inter Tight (giấy phép OFL) cho cả tiêu đề và chữ thường; xóa 4 file font và 2 file giấy phép cũ.
+- Cấu hình: tải `inter-tight-latin.woff2` (44.872 byte), `inter-tight-vietnamese.woff2` (10.480 byte) từ `fonts.gstatic.com` (Inter Tight v9, độ đậm 400–800) và `OFL-intertight.txt` (4.383 byte) từ GitHub `google/fonts`. Nhánh `ban-dau`, chưa commit.
+- Kết quả: `npm test` 17 file, 281 test pass; build không lỗi (CSS 22,59 kB, gzip 5,91). Font mới: 2 file, 55.352 byte; trước đó 4 file, 95.300 byte.
+- Kiểm tra: trên trình duyệt với dữ liệu giả, hai file font trả 200; xem trang giới thiệu và trang chính ở màn rộng, trang chính và bộ từ ở 375px (không tràn ngang).
+- Chưa kiểm: các màn còn lại sau khi đổi font; điện thoại thật; Safari. Chưa đưa lên `newvocab.pages.dev`.

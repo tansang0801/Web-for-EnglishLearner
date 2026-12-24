@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 import './styles.css'
-import { followSystem } from './theme.ts'
+import { followClock } from './theme.ts'
 
-followSystem()
+followClock()
 createRoot(document.getElementById('root')!).render(<App />)

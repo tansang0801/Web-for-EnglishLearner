@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
 import { Confetti } from '../Confetti.tsx'
 import { Listen } from '../Listen.tsx'
+import { Meadow } from '../Meadow.tsx'
 import { Plant } from '../Plant.tsx'
 import { previewDue, type Progress, type Rating, review } from '../schedule.ts'
 import { advance, formatInterval, localDay, type SessionCard } from '../session.ts'
@@ -55,6 +56,7 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
 
   return (
     <>
+      <Meadow calm />
       {card && (
         <div className="actions">
           <span className="muted">{answered.length + 1} / {answered.length + queue.length}</span>
@@ -69,6 +71,7 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
         <div className="finish">
           {answered.length > 0 && <Confetti />}
           <h1 tabIndex={-1} ref={focus}>Xong buổi học</h1>
+          <span data-horizon />
           <p>Bạn đã ôn {new Set(answered.map(a => a.id)).size} thẻ.</p>
           {answered.length > 0 && (
             <>

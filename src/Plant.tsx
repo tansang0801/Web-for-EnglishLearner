@@ -24,9 +24,10 @@ export function Plant({ levels }: { levels: number[] }) {
 
 export function PlantPicture({ stage }: { stage: number }) {
   return (
-    <svg viewBox="0 0 200 220" aria-hidden="true">
-      {stage === 0 && <ellipse className="seed" cx="100" cy="153" rx="9" ry="14" transform="rotate(28 100 153)" />}
-      {(stage === 1 || stage === 2) && <path className="stem" d={stage === 1 ? 'M100 162C100 145 98 135 100 122' : 'M100 162C104 130 94 100 100 66'} />}
+    <svg viewBox="0 0 200 180" aria-hidden="true">
+      <ellipse className="shadow" cx="108" cy="169" rx={20 + stage * 9} ry="8" />
+      {stage === 0 && <ellipse className="seed" cx="100" cy="156" rx="11" ry="16" transform="rotate(28 100 156)" />}
+      {(stage === 1 || stage === 2) && <path className="stem" d={stage === 1 ? 'M100 168C100 145 98 135 100 122' : 'M100 168C104 130 94 100 100 66'} />}
       {stage === 1 && <><Leaf at={[100, 124]} turn={-14} /><Leaf at={[100, 124]} turn={-150} size={0.85} /></>}
       {stage === 2 && (
         <>
@@ -36,7 +37,7 @@ export function PlantPicture({ stage }: { stage: number }) {
       )}
       {stage >= 3 && (
         <>
-          <path className="trunk" d="M91 163C96 140 95 120 92 96H108C105 120 104 140 109 163Z" />
+          <path className="trunk" d="M91 170C96 140 95 120 92 96H108C105 120 104 140 109 170Z" />
           {dots('crown', 34, [[66, 84], [134, 84], [100, 52]])}
           {dots('crown light', 28, [[100, 82], [78, 58], [122, 60]])}
         </>
@@ -48,8 +49,6 @@ export function PlantPicture({ stage }: { stage: number }) {
         </g>
       ))}
       {stage === 5 && dots('fruit', 8, [[58, 88], [98, 38], [140, 90], [104, 88], [80, 62], [126, 58]])}
-      <path className="pot" d="M62 172H138L128 214Q127 218 122 218H78Q73 218 72 214Z" />
-      <rect className="pot rim" x="54" y="160" width="92" height="18" rx="6" />
     </svg>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Meadow } from '../Meadow.tsx'
 import { PlantPicture, STAGES } from '../Plant.tsx'
 import { signIn, signInProblem, StoreError } from '../store.ts'
 
@@ -21,17 +22,25 @@ export function Landing() {
 
   return (
     <>
-      <section className="hero landing">
-        <div>
-          <h1>Học từ tiếng Anh bằng thẻ, ôn lại đúng lúc sắp quên</h1>
-          <p>
-            Lật thẻ để nhớ nghĩa, hoặc gõ từ để nhớ mặt chữ. Từ nào bạn nhớ thì lâu mới gặp lại, từ nào quên thì gặp lại sớm.
-            Học ngay với bộ mẫu có phát âm, hoặc tự tạo bộ riêng.
-          </p>
-          {problem && <p className="message error" role="alert">{problem}</p>}
-          <button className="button primary" onClick={start}>Tiếp tục với Google</button>
-          <p className="muted">Miễn phí. Tiến độ lưu theo tài khoản Google của bạn, nên học được trên cả điện thoại và máy tính.</p>
-        </div>
+      <Meadow />
+      <section className="garden" data-meadow-end>
+        <h1>Mỗi từ bạn nhớ, cây lớn thêm</h1>
+        <p>
+          Lật thẻ để nhớ nghĩa, hoặc gõ từ để nhớ mặt chữ. Từ nào bạn nhớ thì lâu mới gặp lại, từ nào quên thì gặp lại sớm.
+          Học ngay với bộ mẫu có phát âm, hoặc tự tạo bộ riêng.
+        </p>
+        {problem && <p className="message error" role="alert">{problem}</p>}
+        <button className="button primary" onClick={start}>Tiếp tục với Google</button>
+        <p className="small">Miễn phí. Tiến độ lưu theo tài khoản Google của bạn, nên học được trên cả điện thoại và máy tính.</p>
+        <span data-horizon />
+        <ol className="stages">
+          {STAGES.map(([, name], stage) => <li key={name}><PlantPicture stage={stage} />{name}</li>)}
+        </ol>
+        <p className="small">Cây kết trái khi bạn có 50 thẻ đều đạt độ thuộc cao nhất.</p>
+      </section>
+
+      <section className="explain">
+        <h2>Lật thử một thẻ</h2>
         <figure className="stack" aria-label="Ví dụ một thẻ">
           <div className={flipped ? 'flashcard flipped' : 'flashcard'} data-word="achieve" aria-live="polite">
             <p className="word" lang="en">achieve</p>
@@ -51,15 +60,7 @@ export function Landing() {
         </ol>
       </section>
 
-      <section className="explain">
-        <h2>Mỗi thẻ thuộc hơn, cây lớn thêm một chút</h2>
-        <p>Cây kết trái khi bạn có 50 thẻ đều đạt độ thuộc cao nhất.</p>
-        <ol className="stages">
-          {STAGES.map(([, name], stage) => <li key={name}><PlantPicture stage={stage} />{name}</li>)}
-        </ol>
-      </section>
-
-      <section className="hero closing">
+      <section className="explain closing">
         <h2>Bắt đầu với 1.050 từ theo 11 chủ đề</h2>
         <button className="button primary" onClick={start}>Đăng nhập và học ngay</button>
       </section>

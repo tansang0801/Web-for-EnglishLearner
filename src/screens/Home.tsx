@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { Icon } from '../Icon.tsx'
-import { Scene } from '../Scene.tsx'
+import { Meadow } from '../Meadow.tsx'
+import { Plant } from '../Plant.tsx'
 import { forecast, formatInterval, localDay, nextReview, weekOf } from '../session.ts'
 import { homeSummary } from '../store.ts'
 import { useLoad, useReloadOnReturn } from '../useLoad.tsx'
@@ -25,36 +26,38 @@ export function Home() {
   )
   return (
     <>
+      <Meadow />
       {reloadError}
-      <section className="hero today">
+      <section className="today">
         <div>
           {decks.length === 0 ? (
             <>
               <h1>Bạn đang không học bộ nào. Chọn một bộ để bắt đầu.</h1>
-              {links}
+              <div data-horizon>{links}</div>
             </>
           ) : (
             <>
               {due + fresh === 0 ? (
                 <>
                   <h1>Hiện không còn thẻ nào cần học.</h1>
+                  <span data-horizon />
                   {next && <p>Lượt ôn tiếp theo: {formatInterval(now, next.at)} nữa, {next.count} thẻ.</p>}
                   <div className="actions"><Link className="button primary" to="/practice">Luyện thêm</Link></div>
                 </>
               ) : (
                 <>
                   <h1>{due} thẻ đến hạn, {fresh} thẻ mới</h1>
-                  <div className="actions">
+                  <div className="actions" data-horizon>
                     <Link className="button primary" to="/study/flip">Lật thẻ</Link>
                     <Link className="button" to="/study/type">Gõ từ</Link>
                   </div>
                 </>
               )}
-              <p className="muted">Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.</p>
+              <p>Mỗi ngày học tối đa 10 thẻ mới, chia đều cho các bộ đang học.</p>
             </>
           )}
         </div>
-        <Scene levels={levels} />
+        <Plant levels={levels} />
       </section>
       {/* Ngừng học vẫn giữ tiến độ, nên chuỗi và các mức vẫn hiện. */}
       {(decks.length > 0 || levels.some(Boolean)) && (
