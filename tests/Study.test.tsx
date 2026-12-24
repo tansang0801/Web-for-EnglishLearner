@@ -76,7 +76,7 @@ beforeEach(() => {
   vi.mocked(store.onLearnerChange).mockImplementation(cb => { cb({ id: 'u1', email: 'an@example.com' }); return () => {} })
   vi.mocked(store.saveReview).mockResolvedValue('saved')
   vi.mocked(store.loadProgress).mockResolvedValue(null)
-  vi.mocked(store.homeSummary).mockResolvedValue({ streak: 0, levels: [0, 0, 0, 0, 0], due: 0, fresh: 0, decks: [], studied: [] }) // thoát buổi học về trang chính
+  vi.mocked(store.homeSummary).mockResolvedValue({ streak: 0, levels: [0, 0, 0, 0, 0], due: 0, fresh: 0, decks: [], studied: [], upcoming: [] }) // thoát buổi học về trang chính
 })
 afterEach(() => {
   cleanup()
@@ -619,4 +619,31 @@ test('mỗi thẻ mới: phần cần đọc nằm trong màn hình, đang thấ
   expect(scrolled).toHaveBeenCalledTimes(1)
   await click('Tiếp tục')
   expect(scrolled).toHaveBeenLastCalledWith('dog', { block: 'nearest' })
+})
+
+const press = (key: string, target: Element = document.body) => act(async () => { fireEvent.keyDown(target, { key }) })
+
+test('phím tắt: Space lật, 1 tới 4 chọn mức nhớ; chưa lật thì số không làm gì', async () => {
+  await open('flip', [learned('tree'), learned('dog')])
+  await press('3')
+  expect(saves()).toHaveLength(0)
+  await press(' ')
+  expect(screen.getByText('cái cây')).toBeTruthy()
+  await press('3')
+  expect(saves()).toHaveLength(1)
+  expect(saves()[0][0]).toBe('id-tree')
+  expect(screen.getByText('dog')).toBeTruthy()
+})
+
+test('phím tắt: để nút tự xử lý Space, bỏ qua tổ hợp phím và lúc đang lưu', async () => {
+  vi.mocked(store.saveReview).mockReturnValue(new Promise(() => {}))
+  await open('flip', [learned('tree')])
+  await press(' ', button('Lật thẻ'))
+  expect(screen.queryByText('cái cây')).toBeNull()
+  await press(' ')
+  await act(async () => { fireEvent.keyDown(document.body, { key: '1', ctrlKey: true }) })
+  expect(saves()).toHaveLength(0)
+  await press('1')
+  await press('4')
+  expect(saves()).toHaveLength(1)
 })

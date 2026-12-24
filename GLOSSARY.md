@@ -70,6 +70,18 @@ _Tránh_: chính tả, kiểm tra
 Chuỗi **lượt ôn** liên tiếp, gồm **thẻ** đến hạn và **thẻ mới** trong hạn mức ngày.
 _Tránh_: bài kiểm tra, lesson
 
+**Luyện thêm** (`practice`):
+Học ngoài **buổi học** bằng **ghép cặp** hoặc **trắc nghiệm**. Không tạo **lượt ôn**, không đổi **tiến độ**.
+_Tránh_: ôn tập, trò chơi
+
+**Ghép cặp** (`match`):
+Kiểu **luyện thêm** nối từ với nghĩa, có tính giờ.
+_Tránh_: nối từ, game
+
+**Trắc nghiệm** (`quiz`):
+Kiểu **luyện thêm** xem hoặc nghe từ rồi chọn một trong bốn nghĩa.
+_Tránh_: kiểm tra, bài thi
+
 **Chuỗi ngày** (`streak`):
 Số ngày liên tiếp có ít nhất một **lượt ôn**.
 _Tránh_: điểm danh

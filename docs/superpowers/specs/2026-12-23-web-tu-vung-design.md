@@ -195,6 +195,8 @@ Mỗi bộ là một file TSV (cột cách nhau bằng tab) trong dự án, đ�
 
 Bản đầu có **một bộ mẫu "Giao tiếp cơ bản" khoảng 50 thẻ** do tôi soạn nháp, bạn duyệt nội dung trước khi nạp. **[Đề xuất]**
 
+**Mở rộng ngày 2026-12-24 [Bạn]:** thêm 10 bộ mẫu theo lĩnh vực, mỗi bộ 100 thẻ, tổng 11 bộ và 1.050 thẻ. Nghĩa và câu ví dụ do Claude soạn nháp, bạn duyệt trước khi nạp. Phiên âm đổi từ [CMUdict](https://github.com/cmusphinx/cmudict) sang IPA. Chỉ chọn từ có bản ghi dùng được trên Wikimedia Commons.
+
 ### Phát âm mẫu
 - Mỗi thẻ trong bộ mẫu có file `audio/<mã thẻ>.mp3`, nên database không cần thêm cột.
 - Nguồn: Wikimedia Commons. Thử 50 từ giao tiếp thông dụng thì có 46 bản ghi, trong đó 43 theo giấy phép CC BY-SA 3.0 và 3 thuộc phạm vi công cộng. Trung bình 12 KB mỗi file gốc.

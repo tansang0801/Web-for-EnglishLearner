@@ -80,11 +80,11 @@ Kiểu tải thẳng lên Cloudflare này sau không đổi sang tự động th
 npm run load-samples
 ```
 
-Kết quả mong đợi: 1 bộ, 50 thẻ. Chạy lại nhiều lần được, lệnh không xóa gì.
+Kết quả mong đợi: 11 bộ, 1.050 thẻ. Chạy lại nhiều lần được, lệnh không xóa gì.
 
 ## Sửa bộ mẫu
 
-Bộ mẫu nằm ở `samples/decks.json` (danh sách bộ) và `samples/giao-tiep-co-ban.tsv` (mỗi dòng một thẻ, 5 cột cách nhau bằng **tab**: `id`, `word`, `meaning`, `ipa`, `example`).
+Bộ mẫu nằm ở `samples/decks.json` (danh sách bộ) và mỗi bộ một file `.tsv` trong `samples/` (mỗi dòng một thẻ, 5 cột cách nhau bằng **tab**: `id`, `word`, `meaning`, `ipa`, `example`).
 
 **Một id thẻ thuộc về một từ mãi mãi**, vì tiến độ của người học và file MP3 đi theo id.
 
@@ -98,7 +98,7 @@ Bộ mẫu nằm ở `samples/decks.json` (danh sách bộ) và `samples/giao-ti
 - Thẻ mới: từ đó phải có bản ghi `En-us-<từ>.ogg` trên Wikimedia Commons.
 - Bỏ một thẻ khỏi file: database vẫn giữ thẻ đó; `load-samples` chỉ liệt kê ra.
 - Bỏ **cả một bộ** khỏi `decks.json`: **không có lệnh nào báo**, bộ vẫn còn trong database. Muốn xóa thì xóa trong Table Editor của Supabase; xóa thẻ hay bộ là mất luôn tiến độ của người học trên đó.
-- `tests/samples.test.ts` đang đòi đúng 1 bộ và 50 thẻ. Đổi số lượng thì sửa số trong test và mô tả trong `decks.json`.
+- `tests/samples.test.ts` đang đòi đúng 11 bộ: bộ đầu 50 thẻ, 10 bộ sau mỗi bộ 100 thẻ, không từ nào lặp giữa các bộ. Đổi số lượng thì sửa số trong test và mô tả trong `decks.json`.
 
 Sau khi sửa:
 
@@ -175,6 +175,6 @@ Khôi phục: mở [trang quản lý](https://supabase.com/dashboard), chọn t�
 
 ## Phát âm mẫu và giấy phép
 
-50 file MP3 là giọng người thật lấy từ Wikimedia Commons: 47 file theo giấy phép CC BY-SA 3.0, 3 file thuộc phạm vi công cộng. Người đọc, giấy phép và đường dẫn gốc của từng file ghi trong `public/audio/credits.json` và hiện ở trang **Nguồn âm thanh** của web.
+1.050 file MP3 là giọng người thật lấy từ Wikimedia Commons: 958 file theo giấy phép CC BY-SA 3.0, 36 file CC BY-SA 4.0, 1 file CC BY 3.0, 7 file CC0 và 48 file thuộc phạm vi công cộng. Người đọc, giấy phép và đường dẫn gốc của từng file ghi trong `public/audio/credits.json` và hiện ở trang **Nguồn âm thanh** của web.
 
 Giấy phép CC BY-SA yêu cầu ghi công, nên đừng bỏ trang đó hay file `credits.json`. Nếu cắt, ghép hay chỉnh file âm thanh thì bản đã chỉnh phải giữ cùng giấy phép và ghi rõ là đã sửa.

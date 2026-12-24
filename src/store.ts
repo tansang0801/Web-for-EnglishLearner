@@ -10,6 +10,7 @@ export type HomeSummary = {
   streak: number; levels: number[]; due: number; fresh: number
   decks: { id: string; name: string; isSample: boolean; waiting: number }[]
   studied: string[] // những ngày đã học trong tuần này
+  upcoming: Date[] // giờ đến hạn của các thẻ sắp tới trong 7 ngày kể từ đầu hôm nay, xếp theo giờ
 }
 
 type ErrorCode = 'limit_decks' | 'limit_cards' | 'bad_day' | 'not_enrolled' | 'signed_out' | 'unknown'
@@ -171,14 +172,20 @@ export async function deleteAccount(): Promise<void> {
 // Học
 
 export async function homeSummary(day: string): Promise<HomeSummary> {
-  const [{ decks, ...rest }, days] = await orTimeout(signal => Promise.all([
+  const end = new Date(`${day}T00:00`) // 0 giờ trên thiết bị
+  end.setDate(end.getDate() + 7)
+  const [{ decks, ...rest }, days, upcoming] = await orTimeout(signal => Promise.all([
     run(connect().rpc('home_summary', { p_day: day }).abortSignal(signal)),
     run(connect().from('daily_stats').select('day').gte('day', weekOf(day)[0]).lte('day', day).abortSignal(signal)),
+    // shortcut: tối đa 1.000 thẻ (giới hạn mỗi lần của Supabase), đếm bằng SQL nếu có người cần ôn hơn thế trong một tuần
+    run(connect().from('card_progress').select('due_at, cards!inner(decks!inner(enrollments!inner(deck_id)))')
+      .gt('due_at', new Date().toISOString()).lt('due_at', end.toISOString()).order('due_at').abortSignal(signal)),
   ]))
   return {
     ...rest,
     decks: decks.map(({ is_sample, ...deck }: any) => ({ ...deck, isSample: is_sample })),
     studied: days!.map(row => row.day),
+    upcoming: upcoming!.map(row => new Date(row.due_at)),
   }
 }
 

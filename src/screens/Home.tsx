@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Icon } from '../Icon.tsx'
-import { Plant } from '../Plant.tsx'
-import { localDay, weekOf } from '../session.ts'
+import { Scene } from '../Scene.tsx'
+import { forecast, formatInterval, localDay, nextReview, weekOf } from '../session.ts'
 import { homeSummary } from '../store.ts'
 import { useLoad, useReloadOnReturn } from '../useLoad.tsx'
 import { DeckCover } from './Decks.tsx'
@@ -12,9 +12,11 @@ export function Home() {
   const { data, view, reloadError, reload } = useLoad(() => homeSummary(localDay(new Date())), [])
   useReloadOnReturn(reload)
   if (view) return view
-  const { streak, levels, due, fresh, decks, studied } = data!
+  const { streak, levels, due, fresh, decks, studied, upcoming } = data!
   const biggest = Math.max(...levels, 1) // 1 để mọi mức bằng 0 không chia cho 0
-  const today = localDay(new Date())
+  const now = new Date()
+  const today = localDay(now)
+  const next = nextReview(upcoming)
   const links = (
     <div className="actions">
       <Link className="button" to="/decks">Tạo bộ từ</Link>
@@ -24,7 +26,7 @@ export function Home() {
   return (
     <>
       {reloadError}
-      <section className="hero">
+      <section className="hero today">
         <div>
           {decks.length === 0 ? (
             <>
@@ -33,7 +35,13 @@ export function Home() {
             </>
           ) : (
             <>
-              {due + fresh === 0 ? <h1>Hiện không còn thẻ nào cần học.</h1> : (
+              {due + fresh === 0 ? (
+                <>
+                  <h1>Hiện không còn thẻ nào cần học.</h1>
+                  {next && <p>Lượt ôn tiếp theo: {formatInterval(now, next.at)} nữa, {next.count} thẻ.</p>}
+                  <div className="actions"><Link className="button primary" to="/practice">Luyện thêm</Link></div>
+                </>
+              ) : (
                 <>
                   <h1>{due} thẻ đến hạn, {fresh} thẻ mới</h1>
                   <div className="actions">
@@ -46,7 +54,7 @@ export function Home() {
             </>
           )}
         </div>
-        <Plant levels={levels} />
+        <Scene levels={levels} />
       </section>
       {/* Ngừng học vẫn giữ tiến độ, nên chuỗi và các mức vẫn hiện. */}
       {(decks.length > 0 || levels.some(Boolean)) && (
@@ -73,6 +81,7 @@ export function Home() {
               ))}
             </ul>
           </section>
+          {decks.length > 0 && <Forecast counts={forecast(due, upcoming, now)} weekday={now.getDay()} />}
         </div>
       )}
       {decks.length > 0 && (
@@ -93,5 +102,23 @@ export function Home() {
         </>
       )}
     </>
+  )
+}
+
+function Forecast({ counts, weekday }: { counts: number[]; weekday: number }) {
+  const most = Math.max(...counts, 1)
+  return (
+    <section className="panel forecast">
+      <h2 id="forecast">Thẻ đến hạn trong 7 ngày tới</h2>
+      <ul aria-labelledby="forecast">
+        {counts.map((count, i) => (
+          <li key={i}>
+            <span>{i === 0 ? 'Hôm nay' : WEEKDAYS[(weekday + i + 6) % 7]}</span>{' '}
+            <strong>{count}<span className="hidden"> thẻ</span></strong>
+            <span className="column" aria-hidden="true" style={{ height: `${(count / most) * 7}rem` }} />
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

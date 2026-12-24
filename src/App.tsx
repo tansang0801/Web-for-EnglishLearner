@@ -7,6 +7,7 @@ import { DeckDetail } from './screens/DeckDetail.tsx'
 import { Decks } from './screens/Decks.tsx'
 import { Home } from './screens/Home.tsx'
 import { Landing } from './screens/Landing.tsx'
+import { Match, Practice, Quiz } from './screens/Practice.tsx'
 import { Privacy } from './screens/Privacy.tsx'
 import { type Learner, onLearnerChange, StoreError } from './store.ts'
 import { Loading } from './useLoad.tsx'
@@ -57,6 +58,9 @@ function Shell() {
               <Route path="/account" element={narrow('Tài khoản', <Account learner={learner} />)} />
               <Route path="/decks" element={titled('Bộ từ', <Decks />)} />
               <Route path="/decks/:id" element={<DeckDetail />} />
+              <Route path="/practice" element={titled('Luyện thêm', <Practice />)} />
+              <Route path="/decks/:id/match" element={narrow('Ghép cặp', <Match />)} />
+              <Route path="/decks/:id/quiz" element={narrow('Trắc nghiệm', <Quiz />)} />
               <Route path="/study/flip" element={study('Lật thẻ', 'flip')} />
               <Route path="/study/type" element={study('Gõ từ', 'type')} />
               <Route path="*" element={narrow('Không tìm thấy trang', <NotFound />)} />
@@ -69,6 +73,8 @@ function Shell() {
       <footer>
         <Link to="/privacy">Quyền riêng tư</Link>
         <Link to="/audio-credits">Nguồn âm thanh</Link>
+        <a href="https://www.facebook.com/thuynguyen216" rel="noreferrer" aria-label="Facebook" title="Facebook"><Icon name="facebook" /></a>
+        <a href="https://www.instagram.com/itzz_narty/" rel="noreferrer" aria-label="Instagram" title="Instagram"><Icon name="instagram" /></a>
       </footer>
     </>
   )

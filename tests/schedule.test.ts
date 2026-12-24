@@ -1,7 +1,8 @@
 import { DefaultScheduler } from 'ts-fsrs'
 import { expect, test } from 'vitest'
 import { EXAMPLE_INTERVALS } from '../src/screens/Landing.tsx'
-import { formatInterval, previewDue, review, type Progress, type Rating } from '../src/schedule.ts'
+import { previewDue, review, type Progress, type Rating } from '../src/schedule.ts'
+import { formatInterval } from '../src/session.ts'
 
 const now = new Date('2026-12-23T10:00:00Z')
 const mins = (p: Progress) => (p.dueAt.getTime() - now.getTime()) / 60000

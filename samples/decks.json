@@ -4,5 +4,65 @@
     "name": "Giao tiếp cơ bản",
     "description": "50 từ tiếng Anh thường gặp hằng ngày: chào hỏi, ăn uống, mua sắm, hỏi đường, thời gian, cảm xúc, công việc và học tập.",
     "file": "giao-tiep-co-ban.tsv"
+  },
+  {
+    "id": "00fb1e7f-0796-425f-80bf-88216143c7e2",
+    "name": "Ăn uống",
+    "description": "100 từ tiếng Anh chủ đề ăn uống: món ăn, đồ uống, nguyên liệu và cách nấu.",
+    "file": "an-uong.tsv"
+  },
+  {
+    "id": "4a5b906c-dae2-4795-81d0-9ef9478c2ceb",
+    "name": "Gia đình và nhà cửa",
+    "description": "100 từ tiếng Anh chủ đề gia đình và nhà cửa: người thân, phòng ốc, đồ đạc và đồ dùng trong nhà.",
+    "file": "nha-cua.tsv"
+  },
+  {
+    "id": "4c45e978-bf51-4980-829e-2dbda454f13b",
+    "name": "Sức khỏe và cơ thể",
+    "description": "100 từ tiếng Anh chủ đề sức khỏe và cơ thể: bộ phận cơ thể, bệnh thường gặp và khám chữa.",
+    "file": "suc-khoe.tsv"
+  },
+  {
+    "id": "3aa72853-3e6a-459a-9617-2d4e936eb62d",
+    "name": "Công việc và kinh doanh",
+    "description": "100 từ tiếng Anh chủ đề công việc và kinh doanh: nghề nghiệp, công sở, tiền bạc và thị trường.",
+    "file": "cong-viec.tsv"
+  },
+  {
+    "id": "4dc85880-b56d-4bb6-b0dc-3a3b8e4d2994",
+    "name": "Học tập",
+    "description": "100 từ tiếng Anh chủ đề học tập: trường lớp, môn học, đồ dùng và việc học.",
+    "file": "hoc-tap.tsv"
+  },
+  {
+    "id": "ec41c291-c35b-493c-a405-4c4a7e0fb12a",
+    "name": "Công nghệ",
+    "description": "100 từ tiếng Anh chủ đề công nghệ: máy tính, điện thoại, mạng và thiết bị.",
+    "file": "cong-nghe.tsv"
+  },
+  {
+    "id": "7897fea4-2288-41a2-8b7d-50458ac18f6d",
+    "name": "Du lịch và giao thông",
+    "description": "100 từ tiếng Anh chủ đề du lịch và giao thông: phương tiện, đường sá, chỗ ở và nơi tham quan.",
+    "file": "du-lich.tsv"
+  },
+  {
+    "id": "417cc94b-d126-429f-8b1d-d8a82ced54d9",
+    "name": "Thiên nhiên và động vật",
+    "description": "100 từ tiếng Anh chủ đề thiên nhiên và động vật: thời tiết, địa hình, cây cối và con vật.",
+    "file": "thien-nhien.tsv"
+  },
+  {
+    "id": "3f30539c-e8e0-4fb6-8c36-feabd5b40179",
+    "name": "Thể thao và giải trí",
+    "description": "100 từ tiếng Anh chủ đề thể thao và giải trí: môn thể thao, âm nhạc, phim ảnh và vui chơi.",
+    "file": "giai-tri.tsv"
+  },
+  {
+    "id": "f9bcad91-39e1-4a77-bc39-b32365fbce3f",
+    "name": "Mua sắm và quần áo",
+    "description": "100 từ tiếng Anh chủ đề mua sắm và quần áo: cửa hàng, giá cả, quần áo và phụ kiện.",
+    "file": "mua-sam.tsv"
   }
 ]

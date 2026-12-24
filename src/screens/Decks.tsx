@@ -37,9 +37,28 @@ function DeckList({ decks, empty, reload }: { decks: Deck[]; empty: string; relo
   )
 }
 
-// Màu theo mã bộ, nên một bộ có cùng màu ở mọi màn hình.
-export const DeckCover = ({ deck }: { deck: { id: string; name: string } }) =>
-  <span className={`cover cover-${parseInt(deck.id[0], 16) % 5}`} data-letter={[...deck.name][0]?.toLocaleUpperCase('vi')} aria-hidden="true" />
+// Màu và hoa văn suy từ mã bộ, nên một bộ có cùng bìa ở mọi màn hình.
+export function DeckCover({ deck }: { deck: { id: string; name: string } }) {
+  const digits = [...deck.id.replaceAll('-', '')].map(c => parseInt(c, 16) || 0)
+  const digit = (i: number) => digits[i % digits.length]
+  return (
+    <span className={`cover cover-${digits[0] % 5}`} data-letter={[...deck.name][0]?.toLocaleUpperCase('vi')} aria-hidden="true">
+      <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">
+        {Array.from({ length: 7 }, (_, i) => {
+          const [kind, x, y, size] = [0, 1, 2, 3].map(n => digit(i * 4 + n + 1))
+          const r = 10 + size * 1.6
+          // Chia bề ngang cho bảy hình để không dồn vào một chỗ.
+          return (
+            <g key={i} className={kind % 2 ? 'ring' : undefined} transform={`translate(${i * 46 + x * 3} ${y * 10}) rotate(${size * 24})`}>
+              {kind % 3 === 0 ? <circle r={r} /> : kind % 3 === 1 ? <rect x={-r} y={-r} width={2 * r} height={2 * r} rx={r / 3} />
+                : <path d={`M0 ${-r}Q${r * 1.3} 0 0 ${r}Q${-r * 1.3} 0 0 ${-r}Z`} />}
+            </g>
+          )
+        })}
+      </svg>
+    </span>
+  )
+}
 
 export function EnrollButton({ deck, reload, describedBy }: { deck: Deck; reload(): void; describedBy?: string }) {
   const { busy, error, run } = useAction()

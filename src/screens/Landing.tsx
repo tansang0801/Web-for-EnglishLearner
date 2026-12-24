@@ -60,7 +60,7 @@ export function Landing() {
       </section>
 
       <section className="hero closing">
-        <h2>Bắt đầu với 50 từ giao tiếp cơ bản</h2>
+        <h2>Bắt đầu với 1.050 từ theo 11 chủ đề</h2>
         <button className="button primary" onClick={start}>Đăng nhập và học ngay</button>
       </section>
     </>

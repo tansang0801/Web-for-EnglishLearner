@@ -208,3 +208,43 @@
 - Kiểm tra: `npm test`, `npm run build`; xem trên trình duyệt bằng dữ liệu giả; đo tương phản và tràn ngang trên 10 trang ở 320 px và 1100 px, cả hai nền. Gọi Supabase thật bằng khóa công khai, chưa đăng nhập, để thử cú pháp đọc kèm số thẻ và tiến độ.
 - Kết quả: 9 test và 1 file test fail trước khi làm; sau đó `npm test` 14 file, 255 test pass; build không lỗi. Không chữ nào dưới 4,5:1, không tràn ngang, không lỗi console. Supabase nhận cú pháp rồi chặn vì chưa đăng nhập (42501), đúng như mong đợi.
 - Chưa kiểm: số thẻ, tiến độ và lịch tuần khi đăng nhập thật; iPhone và Safari thật; trình đọc màn hình. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-24: Giao diện đợt ba và luyện thêm
+
+- Lý do: chủ dự án muốn web đẹp hơn, tham khảo thêm web học online. Đã đọc trang giới thiệu của Quizlet, MochiMochi và bài so sánh có Drops; chưa dùng thử bên trong. Thiết kế: mục "Đợt ba" trong `docs/superpowers/specs/2026-12-24-giao-dien-moi-design.md`.
+- Làm: trang chính có cây trong khung cảnh ngày/đêm, số thẻ đến hạn trong 7 ngày, lượt ôn tiếp theo và nút Luyện thêm khi hết thẻ; trang Luyện thêm với Ghép cặp và Trắc nghiệm (xem hoặc nghe từ); bìa bộ từ có hoa văn theo mã bộ; phần sửa, xóa bộ chuyển xuống cuối trang; buổi học có phím tắt Space và 1–4, thẻ mới trượt vào. Không đổi database, không thêm thư viện. Luyện thêm không ghi lượt ôn.
+- Dữ liệu: `homeSummary` đọc thêm `card_progress` của các bộ đang học, đến hạn trong 7 ngày (tối đa 1.000 thẻ).
+- Kiểm tra: `npm test`, `npm run build`; xem trên trình duyệt bằng dữ liệu giả; đo tương phản và tràn ngang trên 8 trang và màn hình kết quả, ở 320 px và 1100 px, cả hai nền. Gọi Supabase thật bằng khóa công khai, chưa đăng nhập, để thử cú pháp truy vấn mới.
+- Kết quả: `npm test` 16 file, 272 test pass; build không lỗi. Không chữ nào dưới 4,5:1, không lỗi console. Lần đo đầu thấy thẻ trượt ngang làm trang 320 px rộng ra 347 px; đổi sang trượt dọc thì hết. Supabase nhận cú pháp rồi chặn vì chưa đăng nhập (42501), đúng như mong đợi.
+- Chưa kiểm: đăng nhập thật, số thẻ 7 ngày với dữ liệu thật, nghe từ trên iPhone và Safari thật, trình đọc màn hình. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-24: Thêm 1.000 từ mẫu theo 10 lĩnh vực
+
+- Lý do: chủ dự án muốn thêm khoảng 1.000 từ, chia đều các lĩnh vực; chọn cách làm bộ mẫu có phát âm.
+- Làm: 10 bộ mới, mỗi bộ 100 thẻ (ăn uống; gia đình và nhà cửa; sức khỏe và cơ thể; công việc và kinh doanh; học tập; công nghệ; du lịch và giao thông; thiên nhiên và động vật; thể thao và giải trí; mua sắm và quần áo). Thêm vào `samples/*.tsv` và `samples/decks.json`; trang giới thiệu đổi thành "1.050 từ theo 11 chủ đề". Không đổi database, không thêm thư viện.
+- Dữ liệu: nghĩa và câu ví dụ do Claude soạn nháp. Phiên âm đổi từ CMUdict (135.166 dòng) sang IPA; so với 50 thẻ cũ thì 42 thẻ trùng hệt, phần lệch là dấu trọng âm phụ (sau đó bỏ) và biến thể Mỹ chấp nhận được. Script chuyển đổi nằm ở thư mục tạm, không lưu vào dự án.
+- Phát âm: thêm 1.000 file MP3 từ Wikimedia Commons (`File:En-us-<từ>.ogg`), tổng 1.050 file, khoảng 20 MB. Giấy phép cả 1.050 file: 958 CC BY-SA 3.0, 36 CC BY-SA 4.0, 1 CC BY 3.0, 7 CC0, 48 công cộng.
+- Cách tải: `npm run audio` bị Wikimedia chặn (HTTP 429) sau 12 file mới. Chạy lại bằng bản bọc quanh `fetchAudio`, nghỉ 2 giây giữa các file và chờ lại khi lỗi mạng hoặc 429; tốc độ thực khoảng 4 file/phút. Lượt cuối: tải 583, bỏ qua 467 file đã có.
+- Kiểm tra: `npm test`, `npm run build`; đếm file MP3, không file nào dưới 1 KB, không còn file `.part`. Test mới trong `tests/samples.test.ts` fail trước khi thêm dữ liệu; test nạp bộ mẫu thật trong `tests/scripts.test.ts` đổi số mong đợi từ 50 thẻ, 1 bộ thành 1.050 thẻ, 11 bộ.
+- Kết quả: `npm test` 16 file, 272 test pass; build không lỗi.
+- Chưa kiểm: nghĩa, phiên âm, câu ví dụ chưa được người duyệt; chưa nghe thử bản ghi; chưa xem giao diện 11 bộ trên trình duyệt; chưa nạp vào Supabase (`npm run load-samples`), chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-24: Đưa giao diện đợt ba và 10 bộ mẫu mới lên mạng
+
+- Làm: `npm run build`, `npx wrangler pages deploy dist --project-name newvocab --branch main`, rồi `npm run load-samples`. Đưa web trước để file phát âm có sẵn khi thẻ mới xuất hiện.
+- Cấu hình: chạy từ máy, nhánh `ban-dau`, thay đổi chưa commit. Không có migration mới.
+- Kết quả: tải lên 1.013 file (60 file đã có sẵn), bản triển khai `https://9d87cee9.newvocab.pages.dev`; `load-samples` báo đã nạp, không liệt kê thẻ thừa.
+- Kiểm tra: đọc Supabase thật thấy 11 bộ mẫu, 1.050 thẻ (bộ cũ 50, mỗi bộ mới 100); `newvocab.pages.dev` trả 200, `credits.json` có 1.050 dòng, 3 file MP3 của bộ mới trả 200 `audio/mpeg`, gói JavaScript có chữ "1.050".
+- Chưa kiểm: đăng nhập thật rồi xem và học bộ mới, nghe phát âm trên trình duyệt và iPhone.
+
+## 2026-12-24: Thêm liên hệ vào chân trang
+
+- Làm: thêm link Facebook và email liên hệ vào chân trang (`src/App.tsx`), theo yêu cầu của chủ dự án; đưa lên `newvocab.pages.dev`.
+- Kiểm tra: `npm test` 16 file, 272 test pass; build không lỗi; gói JavaScript trên bản thật có cả hai địa chỉ.
+- Chưa kiểm: xem chân trang trên trình duyệt và điện thoại.
+
+## 2026-12-24: Chân trang dùng biểu tượng Facebook và Instagram
+
+- Làm: theo yêu cầu của chủ dự án, hai link liên hệ ở chân trang đổi từ chữ sang hình; bỏ email, thay bằng Instagram. Không thêm thư viện. Đưa lên `newvocab.pages.dev` (`https://874331ee.newvocab.pages.dev`).
+- Kiểm tra: `npm test` 16 file, 272 test pass; build không lỗi; xem chân trang trên máy ở màn hình rộng; gói JavaScript trên bản thật có Facebook, Instagram và không còn email.
+- Chưa kiểm: bấm thử hai link, điện thoại.

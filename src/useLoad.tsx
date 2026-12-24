@@ -78,6 +78,9 @@ export function useAction() {
   return { busy, error, setError, run }
 }
 
+// Dùng làm ref: đưa tiêu điểm tới phần vừa hiện ra mà không kéo trang.
+export const focus = (element: HTMLElement | null) => element?.focus({ preventScroll: true })
+
 export const Alert = ({ error }: { error?: string }) =>
   error ? <p className="message error" role="alert">{error}</p> : null
 

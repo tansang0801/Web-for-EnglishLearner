@@ -2,11 +2,13 @@ import { type FormEvent, useDeferredValue, useMemo, useRef, useState } from 'rea
 import { Link, useNavigate, useParams } from 'react-router'
 import { cardError, matchesCard, type NewCard, normalizeWord, parseList } from '../importList.ts'
 import { Listen } from '../Listen.tsx'
+import { MIN_CARDS, pickCards } from '../practice.ts'
 import {
   addCards, type Card, countProgress, type Deck, deleteCard, deleteDeck, getDeck, updateCard, updateDeck,
 } from '../store.ts'
 import { Alert, useAction, useListLock, useLoad } from '../useLoad.tsx'
 import { DeckCover, DeckForm, EnrollButton } from './Decks.tsx'
+import { PracticeLinks } from './Practice.tsx'
 
 const FIELDS = [['word', 'Từ', 'en'], ['meaning', 'Nghĩa'], ['ipa', 'Phiên âm'], ['example', 'Câu ví dụ', 'en']] as const
 const PREVIEW = 20 // số thẻ và số dòng lỗi hiện trong phần xem trước
@@ -39,19 +41,16 @@ export function DeckDetail() {
           <p className="muted">{deck.isSample ? 'Bộ mẫu' : 'Bộ riêng'} · {cards.length.toLocaleString('vi-VN')} thẻ</p>
           {deck.description && <p>{deck.description}</p>}
           {cards.length > 0 && <DeckProgress cards={cards} />}
+          {pickCards(cards, MIN_CARDS).length === MIN_CARDS && <PracticeLinks deckId={deck.id} />}
           <EnrollButton deck={deck} reload={reload} />
         </div>
       </div>
-      {!deck.isSample && (
-        <>
-          <EditDeck deck={deck} cardCount={cards.length} reload={reload} />
-          <AddCards deckId={deck.id} cards={cards} reload={reload} />
-        </>
-      )}
+      {!deck.isSample && <AddCards deckId={deck.id} cards={cards} reload={reload} />}
       <h2 ref={heading} tabIndex={-1}>Thẻ</h2>
       <p className="message" role="status">{done}</p>
       {!cards.length && <p className="muted">Chưa có thẻ nào.</p>}
       <CardList cards={cards} isSample={deck.isSample} reload={reload} onDone={setDone} onDeleted={() => heading.current?.focus()} />
+      {!deck.isSample && <EditDeck deck={deck} cardCount={cards.length} reload={reload} />}
     </>
   )
 }
@@ -134,6 +133,7 @@ function EditDeck({ deck, cardCount, reload }: { deck: Deck; cardCount: number; 
 
   return (
     <>
+      <h2>Quản lý bộ từ</h2>
       <details>
         <summary className="button">Sửa bộ từ</summary>
         <DeckForm deck={deck} submit="Lưu bộ từ" save={save} />

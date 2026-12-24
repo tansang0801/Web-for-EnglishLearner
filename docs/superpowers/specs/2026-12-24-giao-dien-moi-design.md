@@ -50,3 +50,16 @@ Cộng mức độ thuộc của mọi thẻ đã học (thẻ mức 3 góp 3). 
 - **Tài khoản:** nền Sáng, Tối hoặc Theo máy, lưu trên từng thiết bị.
 - **Phương án dữ liệu:** đọc kèm `card_progress` khi tải thẻ (chọn, một lần gọi, quyền chỉ đọc của mình đã có) thay vì thêm hàm SQL (phải thêm migration).
 - **Không làm:** khóa bài bắt học tuần tự, học liệu, thi vượt cấp. Nghe viết và trắc nghiệm để bàn riêng.
+
+## Đợt ba
+
+- Trạng thái: **đã duyệt** (2026-12-24), sau khi tham khảo Quizlet, MochiMochi và Drops (chỉ đọc trang giới thiệu và bài so sánh).
+- **Mục đích:** lúc nào mở web cũng có cái để học, và giao diện đẹp hơn.
+- **Phương án:** chỉ làm đẹp (hết thẻ vẫn không có gì làm); **làm đẹp và luyện thêm (chọn)**; trò chơi tính vào lịch ôn (đoán trúng cũng thành nhớ, làm sai lịch ôn).
+- **Trang chính:** số thẻ đến hạn từng ngày trong 7 ngày, tính từ hôm nay. Hết thẻ thì nói lượt ôn tiếp theo còn bao lâu, bao nhiêu thẻ (gộp các thẻ đến hạn trong vòng 1 giờ kể từ thẻ đầu tiên), kèm nút Luyện thêm. Cây đứng trong khung cảnh có trời và đất; nền tối là ban đêm.
+- **Luyện thêm:** không ghi gì vào database, không đổi tiến độ hay chuỗi ngày. Chọn thẻ đã học trước, thiếu mới lấy thẻ chưa học. Cần ít nhất 4 thẻ khác từ, khác nghĩa.
+  - **Ghép cặp:** nối 6 từ với 6 nghĩa, có tính giờ.
+  - **Trắc nghiệm:** 10 câu, xem hoặc nghe từ rồi chọn 1 trong 4 nghĩa; cuối lượt liệt kê từ sai.
+- **Trang bộ từ:** thêm hai nút luyện; phần sửa và xóa bộ chuyển xuống cuối trang. Bìa có hoa văn riêng, suy từ mã bộ.
+- **Buổi học:** Space để lật, 1–4 để chọn mức nhớ; thẻ mới trượt vào.
+- **Giữ nguyên:** màu, lịch ôn, database, chi phí 0đ, không thêm thư viện.

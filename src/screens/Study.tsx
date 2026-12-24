@@ -1,18 +1,16 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
+import { Confetti } from '../Confetti.tsx'
 import { Listen } from '../Listen.tsx'
 import { Plant } from '../Plant.tsx'
-import { formatInterval, previewDue, type Progress, type Rating, review } from '../schedule.ts'
-import { advance, localDay, type SessionCard } from '../session.ts'
+import { previewDue, type Progress, type Rating, review } from '../schedule.ts'
+import { advance, formatInterval, localDay, type SessionCard } from '../session.ts'
 import { homeSummary, loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
-import { Alert, useAction, useLoad, useReloadOnReturn } from '../useLoad.tsx'
+import { Alert, focus, useAction, useLoad, useReloadOnReturn } from '../useLoad.tsx'
 
 const LABELS: Record<Rating, string> = { again: 'Quên', hard: 'Khó', good: 'Nhớ', easy: 'Dễ' }
 const RATINGS = Object.keys(LABELS) as Rating[]
-
-// Dùng làm ref: đưa tiêu điểm tới phần vừa hiện ra mà không kéo trang.
-const focus = (element: HTMLElement | null) => element?.focus({ preventScroll: true })
 
 // Sau một thẻ dài, trang còn đang cuộn xuống: đưa phần cần đọc của thẻ mới vào màn hình nếu chưa thấy.
 function useInView() {
@@ -69,7 +67,7 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
         <Review key={step} card={card} typing={mode === 'type' && card.progress !== null} setNotice={setNotice} next={next} />
       ) : (
         <div className="finish">
-          {answered.length > 0 && <div className="confetti" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.12}s` }} />)}</div>}
+          {answered.length > 0 && <Confetti />}
           <h1 tabIndex={-1} ref={focus}>Xong buổi học</h1>
           <p>Bạn đã ôn {new Set(answered.map(a => a.id)).size} thẻ.</p>
           {answered.length > 0 && (
@@ -187,6 +185,22 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
   const wordId = useId()
   const word = useInView()
   const due = flippedAt && previewDue(card.progress, flippedAt)
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (answered || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+      const rating = RATINGS[Number(event.key) - 1]
+      if (flippedAt && rating) rate(rating)
+      // Nút đang có tiêu điểm thì tự nhận Space.
+      if (!flippedAt && event.key === ' ' && !(event.target as Element).closest('button')) {
+        event.preventDefault()
+        setFlippedAt(new Date())
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
   return (
     <>
       <div className={flippedAt ? 'flashcard flipped' : 'flashcard'} data-word={card.word}>
@@ -209,6 +223,7 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
           Lật thẻ
         </button>
       )}
+      <p className="keys muted">Phím tắt: Space để lật, 1 đến 4 để chọn mức nhớ.</p>
     </>
   )
 }

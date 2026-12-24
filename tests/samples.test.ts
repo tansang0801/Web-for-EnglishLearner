@@ -8,10 +8,13 @@ import { checkAudio, readDecks } from '../scripts/samples.ts'
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
 test('file mẫu trong dự án: không lỗi, không trùng, id là UUID không trùng', () => {
-  const [deck, ...rest] = readDecks(ROOT)
-  expect(rest).toEqual([])
-  expect(deck!.cards).toHaveLength(50)
-  expect(deck!.cards.map(c => c.position)).toEqual([...Array(50).keys()])
+  const decks = readDecks(ROOT)
+  expect(decks.map(deck => deck.cards.length)).toEqual([50, ...Array(10).fill(100)])
+  for (const { cards } of decks) expect(cards.map(c => c.position)).toEqual([...cards.keys()])
+  // readDecks chỉ bắt từ trùng trong một bộ.
+  const cards = decks.flatMap(deck => deck.cards)
+  expect(new Set(cards.map(c => c.word.toLowerCase())).size).toBe(cards.length)
+  expect(cards.filter(c => !c.ipa || !c.example)).toEqual([])
 })
 
 test('mỗi thẻ có file MP3 lớn hơn 1 KB và một dòng ghi nguồn đủ 5 trường', () => {

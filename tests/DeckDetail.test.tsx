@@ -408,3 +408,14 @@ test('lần tải khác xong trong lúc đang tạo bộ: lỗi thì vẫn chờ
   await act(async () => list.done([]))
   expect(button('Tạo').disabled).toBe(false)
 })
+
+test('luyện thêm: có nút khi bộ đủ 4 thẻ khác nghĩa', async () => {
+  serve(['a', 'b', 'c', 'd'].map((word, i) => ({ ...card(word, i), meaning: `nghĩa ${word}` })))
+  await open()
+  expect(screen.getByRole('link', { name: 'Ghép cặp' }).getAttribute('href')).toBe('/decks/d1/match')
+  expect(screen.getByRole('link', { name: 'Trắc nghiệm' }).getAttribute('href')).toBe('/decks/d1/quiz')
+  cleanup()
+  serve(['a', 'b', 'c', 'd'].map(card)) // cùng một nghĩa
+  await open()
+  expect(screen.queryByRole('link', { name: 'Ghép cặp' })).toBeNull()
+})

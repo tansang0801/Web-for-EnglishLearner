@@ -10,7 +10,7 @@ import * as store from '../src/store.ts'
 vi.mock('../src/store.ts', { spy: true })
 
 const summary = (over: Partial<store.HomeSummary> = {}): store.HomeSummary => ({
-  streak: 5, levels: [12, 8, 21, 34, 45], due: 18, fresh: 10, studied: [],
+  streak: 5, levels: [12, 8, 21, 34, 45], due: 18, fresh: 10, studied: [], upcoming: [],
   decks: [
     { id: 'd1', name: 'Giao tiếp cơ bản', isSample: true, waiting: 12 },
     { id: 'd2', name: 'Từ ở lớp', isSample: false, waiting: 16 },
@@ -131,6 +131,21 @@ test('để tab qua đêm: mở lại thì tải theo ngày mới, lúc tab bị
   vi.useRealTimers()
   expect(store.homeSummary).toHaveBeenLastCalledWith('2026-12-24')
   expect(screen.getByText('Chuỗi: 6 ngày')).toBeTruthy()
+})
+
+test('hết thẻ hôm nay: nói lượt ôn tiếp theo và mời luyện thêm', async () => {
+  const at = (hours: number) => new Date(Date.now() + hours * 3_600_000)
+  await home({ due: 0, fresh: 0, upcoming: [at(3), at(3.5), at(30)] })
+  expect(screen.getByText('Lượt ôn tiếp theo: 3 giờ nữa, 2 thẻ.')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Luyện thêm' }).getAttribute('href')).toBe('/practice')
+})
+
+test('7 ngày tới: số thẻ đến hạn từng ngày, bắt đầu từ hôm nay', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T10:00:00Z') }) // thứ Tư
+  await home({ upcoming: [new Date('2026-12-24T03:00:00Z')] })
+  vi.useRealTimers()
+  const days = within(screen.getByRole('list', { name: 'Thẻ đến hạn trong 7 ngày tới' })).getAllByRole('listitem')
+  expect(days.map(d => d.textContent)).toEqual(['Hôm nay 18 thẻ', 'T5 1 thẻ', 'T6 0 thẻ', 'T7 0 thẻ', 'CN 0 thẻ', 'T2 0 thẻ', 'T3 0 thẻ'])
 })
 
 // Tài khoản

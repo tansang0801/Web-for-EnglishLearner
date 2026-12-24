@@ -267,7 +267,7 @@ test.each([
   expect(db.posts.map(p => p.table)).toEqual(written)
 })
 
-test('dữ liệu gửi đi cho bộ mẫu thật vào được database bằng quyền service_role, hai lần vẫn 50 thẻ', async () => {
+test('dữ liệu gửi đi cho bộ mẫu thật vào được database bằng quyền service_role, hai lần vẫn 1.050 thẻ', async () => {
   const sent = supabase()
   await loadSamples(ROOT, ENV)
   const db = await createDb(false)
@@ -282,7 +282,7 @@ test('dữ liệu gửi đi cho bộ mẫu thật vào được database bằng 
   }
   const total = await db.query(`select count(*)::int as cards, count(distinct position)::int as positions,
     (select count(*)::int from decks where owner_id is null) as sample_decks from cards`)
-  expect(total.rows).toEqual([{ cards: 50, positions: 50, sample_decks: 1 }])
+  expect(total.rows).toEqual([{ cards: 1050, positions: 100, sample_decks: 11 }])
   await db.close()
 }, 60_000)
 

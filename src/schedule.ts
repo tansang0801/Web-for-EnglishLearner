@@ -27,14 +27,3 @@ export function previewDue(progress: Progress | null, now: Date): Record<Rating,
   const due = (rating: Rating) => review(progress, rating, now).dueAt
   return { again: due('again'), hard: due('hard'), good: due('good'), easy: due('easy') }
 }
-
-export function formatInterval(from: Date, to: Date): string {
-  const minutes = (to.getTime() - from.getTime()) / 60_000
-  if (minutes < 1) return '<1 phút'
-  if (Math.round(minutes) < 60) return `${Math.round(minutes)} phút`
-  if (Math.round(minutes / 60) < 24) return `${Math.round(minutes / 60)} giờ`
-  const days = minutes / 1440
-  if (Math.round(days) < 30) return `${Math.round(days)} ngày`
-  if (Math.round(days / 30) < 12) return `${Math.round(days / 30)} tháng`
-  return `${Math.round(days / 365)} năm`
-}
