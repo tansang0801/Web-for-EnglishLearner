@@ -47,7 +47,7 @@ afterEach(() => {
 test('thẻ mới: lật thẻ, có loại từ', async () => {
   await open([card(null)])
   expect(screen.getByRole('button', { name: 'Lật thẻ' })).toBeTruthy()
-  expect(screen.getByText('danh từ')).toBeTruthy()
+  expect(screen.getByText('(n)')).toBeTruthy()
 })
 
 test('bậc 1: nghe rồi chọn nghĩa, không lộ từ; chọn đúng thì lưu Khó và ở lại để xem đáp án', async () => {

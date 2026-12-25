@@ -625,7 +625,7 @@ main .flipped { transform-style: preserve-3d; animation: flip 0.5s ease-out; }
 }
 
 /* Loại từ, câu có chỗ trống */
-.word-class { display: inline-block; padding: 0 .55em; border: 1px solid; border-radius: 99px; font-size: .8125rem; opacity: .75; }
+.word-class { display: inline-block; color: var(--muted); font-style: italic; }
 .sentence { font-size: 1.25rem; line-height: 1.8; text-wrap: balance; }
 .gap { display: inline-block; width: 4.5em; border-bottom: 2px solid currentColor; }
 

@@ -40,7 +40,7 @@ test('chạm vào từ thì hiện loại từ và nghĩa', async () => {
   expect(page().textContent).not.toContain('sớm')
   await click('early')
   expect(page().textContent).toContain('sớm')
-  expect(page().textContent).toContain('tính từ')
+  expect(page().textContent).toContain('(a)')
 })
 
 test('chưa trả lời đủ thì không chấm; trả lời hết thì chấm và giải thích', async () => {

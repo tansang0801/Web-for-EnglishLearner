@@ -230,8 +230,7 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
     <>
       <div className={flippedAt ? 'flashcard flipped' : 'flashcard'} data-word={card.word}>
         <p className="word" lang="en" id={wordId} ref={word}>{card.word}</p>
-        {card.ipa && <p className="ipa">{card.ipa}</p>}
-        <WordClass value={card.word_class} />
+        {(card.ipa || card.word_class) && <p><span className="ipa">{card.ipa}</span> <WordClass value={card.word_class} /></p>}
         <Listen card={card} />
         {flippedAt && <p className="meaning" tabIndex={-1} ref={focus}>{card.meaning}</p>}
         {flippedAt && card.example && <p lang="en">{card.example}</p>}
