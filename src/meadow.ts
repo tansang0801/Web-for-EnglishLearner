@@ -195,7 +195,8 @@ export function paintMeadow(canvas: HTMLCanvasElement, { width, height, horizon,
   let frame = requestAnimationFrame(function tick(now) {
     frame = requestAnimationFrame(tick)
     const dt = (now - last) / 1000
-    if (dt < 1 / 30) return
+    // Tối đa khoảng 60 khung/giây. Trừ hao 2 ms: khung màn hình lệch một chút vẫn được vẽ, không phải đợi khung sau.
+    if (dt < 1 / 60 - 0.002) return
     last = now
     draw(now / 1000, Math.min(dt, 0.1))
   })

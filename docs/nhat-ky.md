@@ -283,3 +283,20 @@
 - Đưa lên mạng (người dùng tự chạy, 2026-12-25): `supabase db push --remote` áp dụng `20261225000000_word_class.sql`; `npm run load-samples` báo "Đã nạp bộ mẫu."; `npm run build` và `wrangler pages deploy` thành công (https://93912796.newvocab.pages.dev).
 - Kiểm sau khi đăng: `newvocab.pages.dev` trả về đúng bản build mới (trang chính, `/reading`, các file JS); hàm `choices` có trên database thật và từ chối người chưa đăng nhập (401, mã 42501).
 - Chưa kiểm: chưa đăng nhập thử các bài tập trên web thật; chưa nghe thử giọng đọc câu và đoạn; chưa thử điện thoại thật, Safari.
+
+## 2026-12-25: Đo lý do web hơi lag
+
+- Làm: đo trên `newvocab.pages.dev` bằng Chrome đang đăng nhập (màn 1707×898, tỉ lệ 1,5, màn hình 120 Hz, 16 luồng CPU). Chỉ đo, không sửa code, không đổi dữ liệu.
+- Kết quả: tải trang FCP 268 ms, một tác vụ dài 54 ms; chuyển trang 3 đến 524 ms; trang chính đứng yên 120 khung/giây. Đồng cỏ chỉ vẽ 24 đến 26 khung/giây, khoảng cách lúc 4 lúc 5 khung màn hình (33 ms và 42 ms) nên giật; `/decks`, `/reading` không có cỏ, cuộn đạt 121 khung/giây.
+- Nguyên nhân: `src/meadow.ts` bỏ qua khung khi `dt < 1/30`; trên màn 120 Hz, 4 khung hơi ngắn hơn 1/30 giây nên phải đợi khung thứ 5.
+- Chưa rõ: hai lần khựng 311 ms và 1.009 ms trong lúc đo cuộn trang chính, ba lượt đo sau đó không lặp lại.
+- Chưa kiểm: điện thoại, máy chạy pin, màn Học.
+
+## 2026-12-25: Sửa đồng cỏ giật
+
+- Làm: `src/meadow.ts` đổi ngưỡng bỏ khung từ `dt < 1/30` sang `dt < 1/60 - 0.002`; thêm `tests/meadow.test.ts`.
+- Cấu hình: nhánh `ban-dau`, nền là commit `2ec19cb`, phần mới chưa commit.
+- Kết quả: test mới trước khi sửa đếm 30 khung/giây ở màn 60 Hz và 27 ở màn 120 Hz, sau khi sửa đạt 60; `npm test` 22 file, 340 test pass; `npm run build` không lỗi.
+- Đo trên máy (`localhost:5173`, Chrome, màn 120 Hz): cỏ 60,2 khung/giây, 300 khoảng đều đúng 2 khung màn hình (trước: 25,8, lúc 4 lúc 5); màn hình vẫn 120,2 khung/giây.
+- Theo phép tính, màn 144 Hz vẽ khoảng 48 khung/giây, nhịp đều; chưa đo.
+- Chưa kiểm: điện thoại, pin, màn Học. Chưa đưa lên `newvocab.pages.dev`.
