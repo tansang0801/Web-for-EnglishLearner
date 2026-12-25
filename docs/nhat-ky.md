@@ -300,3 +300,10 @@
 - Đo trên máy (`localhost:5173`, Chrome, màn 120 Hz): cỏ 60,2 khung/giây, 300 khoảng đều đúng 2 khung màn hình (trước: 25,8, lúc 4 lúc 5); màn hình vẫn 120,2 khung/giây.
 - Theo phép tính, màn 144 Hz vẽ khoảng 48 khung/giây, nhịp đều; chưa đo.
 - Chưa kiểm: điện thoại, pin, màn Học. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-25: Đưa bản sửa đồng cỏ giật lên mạng
+
+- Làm: commit `e7e951a` trên nhánh `ban-dau` (chưa push); `npm run build`, rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Không đổi database.
+- Kết quả: tải lên 4 file (1.068 file đã có sẵn), bản triển khai `https://e94414fc.newvocab.pages.dev`; `npm test` 22 file, 340 test pass; build không lỗi.
+- Kiểm trên `newvocab.pages.dev` (Chrome, màn 120 Hz): trang dùng gói `index-ByG6BFKH.js`; cỏ 60,2 khung/giây, 300 khoảng đều đúng 2 khung màn hình; màn hình 120,2 khung/giây.
+- Chưa kiểm: điện thoại, pin, màn Học.
