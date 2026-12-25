@@ -1,3 +1,7 @@
+// Repo để riêng tư, nên kèm mã chuyển đổi vào web: dữ liệu theo GPL thì người dùng phải xem được mã.
+import buildDict from '../../scripts/build-dict.ts?url&no-inline'
+import dict from '../dict.ts?url&no-inline'
+
 export const DictCredits = () => (
   <>
     <h1>Nguồn từ điển</h1>
@@ -23,7 +27,8 @@ export const DictCredits = () => (
     <p>
       Web đổi ký hiệu phiên âm sang IPA, bỏ mục trống, nối dạng biến đổi về từ gốc, ghép hai nguồn, và đảo chiều Wiktionary để
       có thêm từ tương ứng tiếng Việt. Dữ liệu đã chuyển đổi nằm trong thư mục <code>/dict</code> của web; mã chuyển đổi
-      là <code>scripts/build-dict.ts</code> trong <a href="https://github.com/tansang0801/web_vocab" rel="noreferrer">mã nguồn</a>.
+      gồm <a href={buildDict} download="build-dict.ts">build-dict.ts</a> và phần chuẩn hóa chữ dùng
+      chung <a href={dict} download="dict.ts">dict.ts</a>, cũng theo giấy phép GPL.
     </p>
 
     <h2>Phát âm</h2>

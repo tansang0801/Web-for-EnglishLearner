@@ -411,3 +411,9 @@
 - Kết quả: tải lên 427 file (2.143 đã có sẵn), bản triển khai `https://0e141daa.newvocab.pages.dev`; 25 file, 404 test pass (chạy thành hai phần); build không lỗi.
 - Kiểm trên `newvocab.pages.dev`: 418 file trong `/dict` giống bản trên máy (3 file lệch ở lần tải song song đầu, tải lại hai lần đều khớp). Chrome đang đăng nhập: tra "achieve", "dep", "đẹp", "beautiful" đúng, không có lỗi console; bấm nghe thì giọng tiếng Việt chạy hết và bản ghi "beautiful" phát được (tắt tiếng khi thử).
 - Chưa kiểm: chưa nghe bằng tai giọng tiếng Việt, điện thoại thật, Safari, trình đọc màn hình.
+
+## 2026-12-25: Đưa mã chuyển đổi từ điển lên web
+
+- Lý do: repo để riêng tư nên link mã nguồn ở trang Nguồn từ điển không mở được với người khác, trong khi bộ Hồ Ngọc Đức theo giấy phép GPL.
+- Làm: trang `/dict-credits` cho tải `build-dict.ts` và `dict.ts`. Vite kèm thẳng hai file này mỗi lần build, không có bản chép tay. Đưa lên bằng `npx wrangler pages deploy dist --project-name newvocab --branch main`.
+- Kết quả: tải lên 4 file (2.568 đã có sẵn), bản triển khai `https://822888ec.newvocab.pages.dev`; 25 file, 404 test pass; build không lỗi. Hai file trên `newvocab.pages.dev` giống hệt mã trong dự án.
