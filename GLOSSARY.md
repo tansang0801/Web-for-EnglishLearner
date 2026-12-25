@@ -40,6 +40,10 @@ _Tránh_: bộ từ
 Bản ghi giọng người thật đọc từ của một **thẻ** trong **bộ mẫu**.
 _Tránh_: audio, giọng đọc máy
 
+**Bản đọc sẵn** (`narration`):
+File giọng AI tạo trước, đọc câu của một **thẻ** trong **bộ mẫu** hoặc một **bài đọc**. Khác **phát âm mẫu**, không phải người thật.
+_Tránh_: phát âm mẫu, TTS
+
 ## Việc học
 
 **Người học** (`learner`):

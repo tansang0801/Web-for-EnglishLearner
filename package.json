@@ -10,6 +10,7 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "audio": "node scripts/fetch-audio.ts",
+    "narration": "node scripts/make-narration.ts",
     "load-samples": "node --env-file-if-exists=.env.local scripts/load-samples.ts",
     "backup": "node scripts/backup.ts"
   },
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
+    "kokoro-js": "1.2.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

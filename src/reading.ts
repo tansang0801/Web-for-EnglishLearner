@@ -1,5 +1,6 @@
-import data from './reading.json'
-import topics from './topics.json'
+// "with": scripts/samples.ts chạy thẳng bằng Node cũng đọc được.
+import data from './reading.json' with { type: 'json' }
+import topics from './topics.json' with { type: 'json' }
 
 // Trong text, từ cần học viết là [dạng trong bài|từ của thẻ]. Đáp án đúng luôn đứng đầu, web trộn khi hiện.
 export type Gloss = { word: string; meaning: string; ipa: string; word_class: string }

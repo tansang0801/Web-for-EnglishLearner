@@ -353,3 +353,42 @@
 - Kết quả: tải lên 16 file (1.056 file đã có sẵn), bản triển khai `https://7f8d75d1.newvocab.pages.dev`.
 - Kiểm trên `newvocab.pages.dev` (Chrome đang đăng nhập): bài `time-1` chạm 6 từ, bộ "Giao tiếp cơ bản" 50 thẻ đều hiện dạng viết tắt; không có lỗi console.
 - Chưa kiểm: điện thoại thật, Safari.
+
+## 2026-12-25: Chọn giọng đọc dễ nghe hơn
+
+- Lý do: chủ dự án thấy giọng đọc khó nghe. Trên máy đó Chrome mặc định "Microsoft David", và web chỉ đặt ngôn ngữ nên giọng này đọc.
+- Làm: `src/speech.ts` ưu tiên lần lượt giọng Natural tiếng Anh-Mỹ, "Google US English", "Samantha"; không có thì để trình duyệt chọn như cũ. Phát âm mẫu (MP3) không đổi. Thêm 4 test vào `tests/Study.test.tsx` (3 ca fail trước khi sửa).
+- Kết quả: `npm test` 23 file, 366 test pass (gồm cả các thay đổi đang làm dở khác trong thư mục); `npm run build` không lỗi.
+- Chưa kiểm: nghe thật trên web, Edge, iPhone, Safari. Chưa commit, chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-25: Tra giọng AI miễn phí (chưa làm thử)
+
+- Lý do: chủ dự án muốn giọng đọc hay hơn hẳn, không chỉ đổi giọng trình duyệt.
+- Tìm được: Kokoro-82M, giấy phép Apache 2.0, chạy được trên CPU; bản ONNX đầy đủ 326 MB, bản 8 bit 92,4 MB; dùng được qua `kokoro-js` 1.2.1 ([trang mô hình](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)).
+- Máy có sẵn: Node 24.18.0, ffmpeg, Ryzen 7 8845HS, 31 GB RAM.
+- Chưa làm: chưa cài, chưa tải, chưa tạo hay nghe file nào.
+
+## 2026-12-25: Tạo bản nghe thử giọng Kokoro
+
+- Làm: cài `kokoro-js` 1.2.1 vào thư mục tạm ngoài dự án (411 MB `node_modules`), tải mô hình `onnx-community/Kokoro-82M-v1.0-ONNX` bản fp32 (`model.onnx`, 311 MiB); ba file giọng đi kèm gói npm.
+- Cấu hình: giọng `af_heart`, `af_bella`, `am_michael`; chạy CPU (Ryzen 7 8845HS); cắt khoảng lặng hai đầu, `loudnorm I=-18 TP=-1.5`, MP3 24 kHz mono 64 kb/s. Đoạn dài đọc từng câu, nghỉ giữa câu.
+- Nội dung thử: 4 từ (weather, comfortable, vegetable, schedule), 1 câu, đoạn bài `basic-1`. File ở `preview/giong-ai/`, trang so sánh `preview/nghe-thu-giong.html` (chưa đưa vào git).
+- Kết quả đo: mỗi giọng tạo 44–48 giây âm thanh trong khoảng 12–13 giây (lần chạy đầu trước khi cắt lặng cũng tương tự). Từ đơn sau khi cắt dài 0,5–0,85 giây (bản ghi người thật 0,56–0,78 giây).
+- Chưa kiểm: chưa ai nghe để đánh giá chất lượng và phát âm; chưa rà từ có hai cách đọc; chưa thay gì trong web.
+
+## 2026-12-25: Giọng AI Heart cho câu và bài đọc của bộ mẫu
+
+- Lý do: chủ dự án nghe thử và chọn Kokoro `af_heart`. Thiết kế và kế hoạch: `docs/superpowers/specs/2026-12-25-giong-doc-heart-design.md`, `docs/superpowers/plans/2026-12-25-giong-doc-heart.md`.
+- Làm: `npm run narration` (`scripts/make-narration.ts`) tạo bản đọc sẵn vào `public/narration/`; web phát file cho câu bộ mẫu và bài đọc, bộ riêng vẫn dùng giọng trình duyệt. Từng từ giữ bản ghi người thật. Bài đọc và câu nghe được cả khi máy không có giọng tiếng Anh. Không tách câu sau "Mr.". Thêm devDependency `kokoro-js` 1.2.1.
+- Cấu hình: `onnx-community/Kokoro-82M-v1.0-ONNX` fp32, CPU Ryzen 7 8845HS; cắt lặng hai đầu, `loudnorm I=-18 TP=-1.5`, MP3 24 kHz mono 64 kb/s, nghỉ 0,25 giây giữa các câu.
+- Kết quả: 1.078 file, 33 MB. Tốc độ đọc giữa 18,7 chữ/giây, khoảng 13,9–23,9; không file nào dưới 1 KB.
+- Phát âm: rà phiên âm máy của 79 câu có từ một mặt chữ hai cách đọc (và 12 câu lượt hai); 22 câu đọc sai (*use*, *close*, *live*, *read* quá khứ, *tear*), đã sửa bằng `scripts/pronunciations.ts` và tạo lại.
+- Kiểm: `npm test` 23 file, 374 test pass; build không lỗi; `npm audit --omit=dev` 0 lỗ hổng (các gói chỉ dùng lúc tạo giọng có cảnh báo mức cao: `sharp`, `tar`). Bản build trên máy trả đúng `audio/mpeg` và giải mã được.
+- Chưa kiểm: chưa ai nghe toàn bộ; chỉ rà các từ trong danh sách nên có thể còn từ đọc sai; chưa nghe trên web sau đăng nhập, Edge, iPhone, Safari. Chưa commit, chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-25: Đưa giọng Heart lên mạng
+
+- Làm: `npm run build`, rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Đưa từ thư mục chưa commit (chỉ có các thay đổi của phần giọng đọc). Không đổi database.
+- Kết quả: tải lên 1.084 file (1.066 đã có sẵn), bản triển khai `https://d247c393.newvocab.pages.dev`; `npm test` 23 file, 374 test pass; build không lỗi.
+- Kiểm trên `newvocab.pages.dev`: tải cả 1.078 file bản đọc sẵn, đúng loại `audio/*` và đúng cỡ; bài `basic-1` (Chrome đang đăng nhập) bấm "Nghe cả bài" phát được, tắt tiếng khi thử, không có lỗi.
+- Chưa kiểm: "Nghe câu" trên trang thật (không học thử để khỏi đổi tiến độ), iPhone, Safari, Edge; chưa ai nghe hết các file.

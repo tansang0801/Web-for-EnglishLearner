@@ -20,7 +20,11 @@ export function AudioCredits() {
   return (
     <>
       <h1>Nguồn âm thanh</h1>
-      <p>Giấy phép yêu cầu ghi rõ người đọc và nguồn của từng file phát âm.</p>
+      <p>
+        Câu ví dụ và bài đọc của bộ mẫu do <strong>giọng AI</strong> đọc, không phải người thật: mô hình Kokoro,
+        giọng Heart, giấy phép Apache 2.0.
+      </p>
+      <p>Từng từ là giọng người thật. Giấy phép yêu cầu ghi rõ người đọc và nguồn của từng file phát âm.</p>
       <ul className="list">
         {data!.map((c, i) => (
           <li key={i}>

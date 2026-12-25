@@ -5,7 +5,7 @@ import { normalizeWord } from '../importList.ts'
 import { Listen } from '../Listen.tsx'
 import { shuffle } from '../practice.ts'
 import { type Gloss, type Passage, PASSAGES, plainText, segments } from '../reading.ts'
-import { stopSpeaking, useHasEnglishVoice } from '../speech.ts'
+import { stopSpeaking } from '../speech.ts'
 import { getDeck, listDecks } from '../store.ts'
 import { focus, useLoad } from '../useLoad.tsx'
 import { WordClass } from '../WordClass.tsx'
@@ -58,25 +58,22 @@ function Loaded({ passage }: { passage: Passage & { deckId: string } }) {
 const GLUED = /([^\s[\]]*\[[^\]]+\][^\s[\]]*)/
 
 function Read({ passage, cards }: { passage: Passage; cards: Gloss[] }) {
-  const hasVoice = useHasEnglishVoice()
   const [listenFirst, setListenFirst] = useState(false)
   const [looked, setLooked] = useState<string>() // từ đang xem nghĩa
   const [round, setRound] = useState(0)
   const [graded, setGraded] = useState(false)
   const card = looked === undefined ? undefined : cards.find(c => normalizeWord(c.word) === normalizeWord(looked))
-  const hidden = listenFirst && hasVoice && !graded
+  const hidden = listenFirst && !graded
 
   return (
     <>
       <p><Link to="/reading">← Các bài đọc</Link></p>
       <h1 lang="en">{passage.title}</h1>
-      {hasVoice && (
-        <div className="actions">
-          <Listen card={{ id: passage.id, word: plainText(passage.text), isSample: false }} label="Nghe cả bài" />
-          <button className="button" onClick={stopSpeaking}>Dừng đọc</button>
-          <label className="check"><input type="checkbox" checked={listenFirst} onChange={e => setListenFirst(e.target.checked)} />Nghe trước, giấu chữ</label>
-        </div>
-      )}
+      <div className="actions">
+        <Listen card={{ id: passage.id, word: plainText(passage.text), isSample: true, narrated: true }} label="Nghe cả bài" />
+        <button className="button" onClick={stopSpeaking}>Dừng đọc</button>
+        <label className="check"><input type="checkbox" checked={listenFirst} onChange={e => setListenFirst(e.target.checked)} />Nghe trước, giấu chữ</label>
+      </div>
       {hidden
         ? <p className="passage muted">Bấm "Nghe cả bài", trả lời các câu dưới, rồi chữ sẽ hiện ra.</p>
         : (
