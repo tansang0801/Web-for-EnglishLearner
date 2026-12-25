@@ -77,13 +77,19 @@ test('bậc 3: chọn từ vào câu; chọn sai thì Quên, bấm thêm không 
 })
 
 test('bậc 4: gõ từ còn thiếu trong câu; không có giọng đọc thì cho thấy nghĩa', async () => {
-  await open([card(30)])
+  await open([card(30, { isSample: false })])
   expect(page().textContent).toContain('Farmers grow chỗ trống in wet fields.')
   expect(page().textContent).toContain('gạo')
   fireEvent.change(screen.getByLabelText('Từ tiếng Anh'), { target: { value: 'Rice' } })
   await click('Trả lời')
   expect(rating()).toBe(false)
   expect(page().textContent).toContain('Đúng rồi:')
+})
+
+test('bậc 4, bộ mẫu: nghe được câu nhờ bản đọc sẵn, không cần giọng trình duyệt', async () => {
+  await open([card(30)])
+  expect(screen.getByRole('button', { name: 'Nghe câu' })).toBeTruthy()
+  expect(page().textContent).not.toContain('gạo')
 })
 
 test('không tải được đáp án nhiễu: báo lỗi, không vào buổi học thiếu bài', async () => {

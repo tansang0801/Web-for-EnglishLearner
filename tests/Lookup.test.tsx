@@ -95,6 +95,19 @@ test('bản ghi giọng người thật: phát đúng file, ghi công; địa ch
   expect(screen.queryByRole('button', { name: 'Anh–Anh: run' })).toBeNull()
 })
 
+test('giọng ưu tiên của tiếng Anh-Mỹ không đọc tiếng Việt', async () => {
+  const spoken: { lang?: string; voice?: unknown; onend?(): void }[] = []
+  vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} })
+  vi.stubGlobal('speechSynthesis', {
+    getVoices: () => [{ lang: 'en-US', name: 'Google US English' }, { lang: 'vi-VN', name: 'An' }],
+    speak: (speech: typeof spoken[0]) => { spoken.push(speech); speech.onend?.() }, cancel() {},
+  })
+  await open('/lookup?from=vi&q=học')
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Nghe: học' })) })
+  expect(spoken).toMatchObject([{ lang: 'vi-VN' }])
+  expect(spoken[0]!.voice).toBeUndefined()
+})
+
 test('mất mạng: báo lỗi, bấm Thử lại thì được', async () => {
   online = false
   await open('/lookup?from=en&q=quixotic')

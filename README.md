@@ -107,11 +107,12 @@ Sau khi sửa:
 
 ```powershell
 npm run audio
+npm run narration
 npm test
 npm run load-samples
 ```
 
-Có thẻ mới thì đưa web lên lại, vì file MP3 đi cùng web.
+Có thẻ mới hay sửa câu, bài đọc thì đưa web lên lại, vì file MP3 đi cùng web.
 
 ## Đưa web lên lại
 
@@ -175,6 +176,22 @@ Khôi phục: mở [trang quản lý](https://supabase.com/dashboard), chọn t�
 - Mỗi người học tối đa 50 bộ riêng và 3.000 thẻ tự tạo. Một tài khoản cố tình nhồi đầy mọi giới hạn chiếm khoảng **42 MB** (đo trên PGlite, chưa đo trên Supabase), tức khoảng **12 tài khoản** như vậy là vượt 500 MB, hoặc sớm hơn nếu tính phần đã dùng sẵn.
 - Sửa đi sửa lại nhiều dòng (ôn nhiều lần) cũng làm file database phình ra cho tới khi Postgres tự dọn.
 - Xem dung lượng: trang [Database Reports](https://supabase.com/dashboard/project/_/observability/database). Vượt hạn mức lâu, Supabase có thể chặn yêu cầu (lỗi 402); đĩa đầy 95% thì database chuyển sang chỉ đọc ([chi tiết](https://supabase.com/docs/guides/platform/database-size)). Gói miễn phí có thể thay đổi.
+
+## Bản đọc sẵn (giọng AI)
+
+Câu luyện của bộ mẫu và các bài đọc do giọng AI đọc sẵn, file ở `public/narration/`. Dùng mô hình [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), giọng `af_heart`, qua gói `kokoro-js`; chạy trên máy của bạn, không tốn phí.
+
+Sửa câu trong `samples/*.tsv` hay sửa bài đọc thì chạy:
+
+```powershell
+npm run narration
+```
+
+- Cần `ffmpeg` trong PATH. Lần chạy đầu tải mô hình khoảng 326 MB.
+- Lệnh chỉ tạo file cho chữ mới và xóa file không còn dùng. Tên file đi theo chữ được đọc, nên câu đã sửa không phát nhầm bản cũ.
+- Giọng máy hay đọc sai từ một mặt chữ hai cách đọc (*use*, *close*, *live*, *read*, *tear*…). Lệnh in ra phiên âm của câu mới có các từ đó; sai thì thêm vào `scripts/pronunciations.ts` rồi chạy `npm run narration -- --fixed`.
+- Đổi giọng hay cách nén trong `scripts/make-narration.ts` thì xóa `public/narration` rồi chạy lại.
+- `npm audit` có cảnh báo ở các thư viện mà `kokoro-js` kéo theo. Chúng chỉ chạy trên máy lúc tạo giọng, không nằm trong web (`npm audit --omit=dev`).
 
 ## Từ điển
 

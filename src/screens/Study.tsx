@@ -259,9 +259,9 @@ const Gapped = ({ parts }: { parts: string[] }) => (
   <>{parts.map((part, i) => <Fragment key={i}>{i > 0 && <span className="gap"><span className="hidden">chỗ trống</span></span>}{part}</Fragment>)}</>
 )
 
-// Câu luôn đọc bằng giọng của trình duyệt, vì chỉ có file phát âm cho từ.
+// Câu của bộ mẫu có bản đọc sẵn; câu của bộ riêng đọc bằng giọng trình duyệt.
 const ListenSentence = ({ card, sentence, hidden }: { card: SessionCard; sentence: string; hidden?: boolean }) =>
-  <Listen card={{ id: card.id, word: sentence, isSample: false }} label="Nghe câu" hidden={hidden} />
+  <Listen card={{ id: card.id, word: sentence, isSample: card.isSample, narrated: true }} label="Nghe câu" hidden={hidden} />
 
 function TypeCard({ card, sentence, answer, rate }: { card: SessionCard; sentence?: Sentence; answer?: Answer; rate(rating: Rating): void }) {
   const hasVoice = useHasEnglishVoice()
@@ -290,7 +290,7 @@ function TypeCard({ card, sentence, answer, rate }: { card: SessionCard; sentenc
         {sentence && !answer
           ? <>
               <p className="sentence" lang="en" ref={meaning}><Gapped parts={sentence.parts} /></p>
-              {hasVoice ? <ListenSentence card={card} sentence={sentence.sentence} /> : <p>{card.meaning}</p>}
+              {hasVoice || card.isSample ? <ListenSentence card={card} sentence={sentence.sentence} /> : <p>{card.meaning}</p>}
             </>
           : <p className="meaning" ref={meaning}>{card.meaning}</p>}
         {!answer && <p className="hint" role="img" aria-label={`Bắt đầu bằng ${shown[0]}, ${letters} chữ cái`}>{shown}</p>}

@@ -1,7 +1,9 @@
-// Đọc và kiểm file bộ mẫu. Dùng chung cho test, fetch-audio.ts và load-samples.ts.
+// Đọc và kiểm file bộ mẫu. Dùng chung cho test, fetch-audio.ts, load-samples.ts và make-narration.ts.
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseList } from '../src/importList.ts'
+import { clozeSentence } from '../src/narration.ts'
+import { PASSAGES, plainText } from '../src/reading.ts'
 
 // Một id thẻ thuộc về một từ mãi mãi, vì tiến độ và file MP3 đi theo id: đổi từ thì cấp id mới.
 export type SampleCard = {
@@ -48,6 +50,12 @@ export function readDecks(root: string): SampleDeck[] {
     }
   })
 }
+
+// Mọi câu và bài đọc mà web phát bằng bản đọc sẵn.
+export const narrationTexts = (decks: SampleDeck[]): string[] => [...new Set([
+  ...decks.flatMap(deck => deck.cards.map(clozeSentence)),
+  ...PASSAGES.map(passage => plainText(passage.text)),
+])]
 
 export function checkAudio(root: string, decks: SampleDeck[]) {
   const credits: Record<string, unknown>[] = JSON.parse(read(root, 'public/audio/credits.json'))

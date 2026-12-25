@@ -1,10 +1,12 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, test } from 'vitest'
-import { checkAudio, readDecks } from '../scripts/samples.ts'
+import { FIXES } from '../scripts/pronunciations.ts'
+import { checkAudio, narrationTexts, readDecks } from '../scripts/samples.ts'
 import { blank } from '../src/ladder.ts'
+import { narrationPath, splitSentences } from '../src/narration.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -31,6 +33,23 @@ test('mỗi thẻ mẫu có loại từ và một câu luyện dùng được ch
 
 test('mỗi thẻ có file MP3 lớn hơn 1 KB và một dòng ghi nguồn đủ 5 trường', () => {
   expect(() => checkAudio(ROOT, readDecks(ROOT))).not.toThrow()
+})
+
+test('mỗi câu và bài đọc của bộ mẫu có bản đọc sẵn, không file thừa', () => {
+  const names = narrationTexts(readDecks(ROOT)).map(text => narrationPath(text).replace('/narration/', ''))
+  expect(new Set(names).size).toBe(names.length)
+  expect(readdirSync(join(ROOT, 'public/narration')).sort()).toEqual(names.sort())
+  expect(names.filter(name => statSync(join(ROOT, 'public/narration', name)).size <= 1024)).toEqual([])
+})
+
+test('mỗi câu cần sửa phát âm vẫn còn trong bộ mẫu hay bài đọc', () => {
+  const sentences = new Set(narrationTexts(readDecks(ROOT)).flatMap(splitSentences))
+  expect(Object.keys(FIXES).filter(sentence => !sentences.has(sentence))).toEqual([])
+})
+
+test('tách câu để đọc: không ngắt sau "Mr.", giữ dấu ngoặc kép với câu của nó', () => {
+  expect(splitSentences('Mr. Binh sews. "Wait!" he says. "You are late." Then he goes.'))
+    .toEqual(['Mr. Binh sews.', '"Wait!"', 'he says.', '"You are late."', 'Then he goes.'])
 })
 
 // Dưới đây: phần kiểm phải thật sự bắt được lỗi.

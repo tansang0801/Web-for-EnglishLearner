@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from '../src/App.tsx'
+import { narrationPath } from '../src/narration.ts'
 import { type Progress, review } from '../src/schedule.ts'
 import { localDay, type SessionCard } from '../src/session.ts'
 import * as store from '../src/store.ts'
@@ -494,6 +495,44 @@ test('nghe bộ riêng: ẩn nút tới khi trình duyệt tải xong giọng ti
   await click('Nghe')
   expect(synth.speak.mock.calls[0][0]).toMatchObject({ text: 'dog', lang: 'en-US' })
   expect(made).toHaveLength(0)
+})
+
+const DAVID = { name: 'Microsoft David - English (United States)', lang: 'en-US' }
+const GOOGLE = { name: 'Google US English', lang: 'en-US' }
+const ARIA = { name: 'Microsoft Aria Online (Natural) - English (United States)', lang: 'en-US' }
+const SAMANTHA = { name: 'Samantha', lang: 'en-US' }
+test.each([
+  ['Natural trước Google', [DAVID, GOOGLE, ARIA], ARIA],
+  ['Google trước Samantha', [DAVID, SAMANTHA, GOOGLE], GOOGLE],
+  ['Samantha trên máy Apple', [DAVID, SAMANTHA], SAMANTHA],
+  ['không có giọng hay hơn thì để trình duyệt chọn', [DAVID], undefined],
+])('chọn giọng đọc: %s', async (_case, voices, chosen) => {
+  const synth = stubVoices()
+  synth.voices = voices
+  await open('flip', [learned('dog', { isSample: false })])
+  await click('Nghe')
+  expect(synth.speak.mock.calls[0][0].voice).toBe(chosen)
+})
+
+test.each([
+  ['bộ mẫu phát bản đọc sẵn, không cần giọng trình duyệt', true],
+  ['bộ riêng đọc bằng giọng trình duyệt', false],
+])('nghe câu: %s', async (_case, isSample) => {
+  const made = stubAudio(() => Promise.resolve())
+  const synth = stubVoices(...(isSample ? [] : ['en-US']))
+  // Đã ôn nhiều lần nên lên mức 4 trở lên: bài nghe câu (chép chính tả).
+  const strong = review(null, 'easy', new Date(Date.now() - 100 * DAY))
+  vi.mocked(store.choices).mockResolvedValue({})
+  await open('ladder', [fresh('dog', { isSample, example: 'My dog is small.', progress: { ...strong, strengthDays: 30 } })])
+  await click('Nghe câu')
+  if (isSample) {
+    expect(fetch).toHaveBeenCalledWith(narrationPath('My dog is small.'), expect.anything())
+    expect(made[0].src).toBe('blob:sample')
+    expect(synth.speak).not.toHaveBeenCalled()
+  } else {
+    expect(fetch).not.toHaveBeenCalled()
+    expect(synth.speak.mock.calls[0][0]).toMatchObject({ text: 'My dog is small.' })
+  }
 })
 
 test('nghe: qua thẻ khác thì dừng, giọng thay thế đến muộn cũng không đọc', async () => {

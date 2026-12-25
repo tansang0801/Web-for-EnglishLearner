@@ -1,5 +1,6 @@
 // Học theo bậc: độ thuộc càng cao thì bài càng đòi hỏi nhiều hơn là nhận ra nghĩa.
 import { normalizeWord } from './importList.ts'
+import { clozeSentence } from './narration.ts'
 import { shuffle } from './practice.ts'
 import { previewDue, type Progress, type Rating } from './schedule.ts'
 import { type Choice, masteryLevel, REQUEUE_MS, type SessionCard } from './session.ts'
@@ -36,7 +37,7 @@ function options(card: Choice, others: Choice[]): Choice[] | null {
 export function exercise(card: SessionCard, others: Choice[], canListen: boolean): Exercise {
   if (!card.progress) return { kind: 'flip' }
   const level = masteryLevel(card.progress.strengthDays)
-  const sentence = card.cloze_example || card.example
+  const sentence = clozeSentence(card)
   const parts = blank(sentence, card.word)
   if (level >= 4) return parts ? { kind: 'dictation', sentence, parts } : { kind: 'type' }
   const picks = options(card, others)

@@ -2,7 +2,8 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from '../src/App.tsx'
-import { PASSAGES } from '../src/reading.ts'
+import { narrationPath } from '../src/narration.ts'
+import { PASSAGES, plainText } from '../src/reading.ts'
 import * as store from '../src/store.ts'
 
 vi.mock('../src/store.ts', { spy: true })
@@ -33,6 +34,23 @@ test('danh sách: hai bài của bộ, có liên kết', async () => {
   await open('/reading')
   expect(screen.getByRole('link', { name: 'A busy morning' }).getAttribute('href')).toBe('/reading/basic-1')
   expect(screen.getByRole('link', { name: 'Learning from mistakes' })).toBeTruthy()
+})
+
+test('nghe cả bài: phát bản đọc sẵn, máy không có giọng vẫn nghe được và giấu được chữ', async () => {
+  const made: string[] = []
+  vi.stubGlobal('speechSynthesis', undefined)
+  vi.stubGlobal('Audio', class { play = () => Promise.resolve(); pause() {} constructor(src: string) { made.push(src) } })
+  vi.stubGlobal('fetch', vi.fn(async () => new Response('mp3', { headers: { 'content-type': 'audio/mpeg' } })))
+  URL.createObjectURL = vi.fn(() => 'blob:narration')
+  URL.revokeObjectURL = vi.fn()
+  await open('/reading/basic-1')
+  await click('Nghe cả bài')
+  expect(fetch).toHaveBeenCalledWith(narrationPath(plainText(passage.text)), expect.anything())
+  expect(made).toEqual(['blob:narration'])
+  fireEvent.click(screen.getByLabelText('Nghe trước, giấu chữ'))
+  expect(page().textContent).not.toContain('Lan gets up')
+  cleanup()
+  vi.unstubAllGlobals()
 })
 
 test('chạm vào từ thì hiện loại từ và nghĩa', async () => {
