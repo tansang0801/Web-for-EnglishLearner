@@ -316,3 +316,11 @@
 - Kiểm tra: xem bài `time-1` qua trang tạm (không đăng nhập) ở 375px: chạm từ hiện loại từ và nghĩa, không tràn ngang, không lỗi console.
 - Nội dung bài, câu hỏi và nghĩa do Claude soạn nháp, **chưa được người duyệt**; chưa đối chiếu với phần định nghĩa trong sách (trang 227, 228).
 - Chưa kiểm: 5 bài còn lại trên trình duyệt, giọng đọc, điện thoại thật. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-25: Đưa bài đọc theo chủ đề lên mạng
+
+- Làm: commit `534a7c0` trên nhánh `ban-dau` (chưa push); `npm run build`, rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Không đổi database.
+- Kết quả: tải lên 3 file (1.069 file đã có sẵn), bản triển khai `https://f7f1a6a8.newvocab.pages.dev`; `npm test` 22 file, 349 test pass; build không lỗi.
+- Kiểm trên `newvocab.pages.dev` (Chrome đang đăng nhập): `/reading` có mục "Thời gian (Time)" và "Công việc (Work)"; mở bài `time-1`, chạm "antique" hiện nghĩa; không có lỗi console.
+- Thấy khi kiểm: dấu chấm sau một từ gạch chân có thể bị xuống đầu dòng (ví dụ sau "lifetime"); chưa sửa.
+- Chưa kiểm: 5 bài còn lại, giọng đọc, điện thoại thật, Safari.
