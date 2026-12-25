@@ -403,3 +403,11 @@
 - Kiểm tra: 25 file, 392 test pass (chạy thành hai phần); `npm run build` không lỗi. Test chạy trên dữ liệu thật: cả 1.050 từ của bộ mẫu đều tra được và có nghĩa; mọi đường dẫn "xem" đều tới nơi.
 - Xem trên trình duyệt với phiên đăng nhập giả: 320px, 375px (nền tối), 1280px (nền sáng): không tràn ngang, không lỗi console. Bản ghi "run" trên Wikimedia phát được.
 - Chưa kiểm: giọng tiếng Việt nghe có đúng không, điện thoại thật, Safari, trình đọc màn hình. Nghĩa lấy nguyên từ nguồn, **chưa có người duyệt**. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-25: Đưa phần Tra từ lên mạng
+
+- Làm: gộp `ban-dau` (`5b4af23`, giọng Heart) vào `tra-tu`, xử lý xung đột ở `src/speech.ts` và tài liệu, rồi chuyển `ban-dau` tới `58c7bbf` (chưa push). `npm run build`, rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Không đổi database.
+- Khi ghép `src/speech.ts`: giọng Mỹ ưu tiên chỉ dùng cho `en-US`, để không đọc tiếng Việt hay Anh–Anh; thêm 1 test cho việc này.
+- Kết quả: tải lên 427 file (2.143 đã có sẵn), bản triển khai `https://0e141daa.newvocab.pages.dev`; 25 file, 404 test pass (chạy thành hai phần); build không lỗi.
+- Kiểm trên `newvocab.pages.dev`: 418 file trong `/dict` giống bản trên máy (3 file lệch ở lần tải song song đầu, tải lại hai lần đều khớp). Chrome đang đăng nhập: tra "achieve", "dep", "đẹp", "beautiful" đúng, không có lỗi console; bấm nghe thì giọng tiếng Việt chạy hết và bản ghi "beautiful" phát được (tắt tiếng khi thử).
+- Chưa kiểm: chưa nghe bằng tai giọng tiếng Việt, điện thoại thật, Safari, trình đọc màn hình.
