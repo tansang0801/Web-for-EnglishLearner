@@ -353,3 +353,14 @@
 - Kết quả: tải lên 16 file (1.056 file đã có sẵn), bản triển khai `https://7f8d75d1.newvocab.pages.dev`.
 - Kiểm trên `newvocab.pages.dev` (Chrome đang đăng nhập): bài `time-1` chạm 6 từ, bộ "Giao tiếp cơ bản" 50 thẻ đều hiện dạng viết tắt; không có lỗi console.
 - Chưa kiểm: điện thoại thật, Safari.
+
+## 2026-12-25: Thêm phần Tra từ Anh–Việt và Việt–Anh
+
+- Yêu cầu: tra được cả hai chiều, chính xác, có phát âm. Thiết kế: `docs/superpowers/specs/2026-12-25-tra-tu-design.md`.
+- Làm: trang `/lookup` (gợi ý khi gõ, gõ không dấu, dạng biến đổi, sai chính tả, nhầm chiều), trang `/dict-credits`, thêm mục trên thanh điều hướng, cập nhật trang Quyền riêng tư. Không thêm thư viện, không đổi database.
+- Dữ liệu gốc: `VietAnh.zip` của OVDP (6.902.435 byte, bộ Hồ Ngọc Đức bản đóng gói 2008) và Wiktionary tiếng Anh, phần tiếng Việt, từ kaikki.org (83.424.329 byte, bản trích 2026-10-30). Không dùng `AnhViet.zip` bản 2009 vì phần chuyên ngành có mục sai.
+- Kết quả `npm run dict`: Anh → Việt 123.504 mục từ, 274 mảnh, 19,5 MB; Việt → Anh 51.619 mục từ, 141 mảnh, 9,3 MB.
+- Cấu hình: nhánh `tra-tu` (worktree `D:\web_vocab-tra-tu`), nền là commit `75fad64`.
+- Kiểm tra: 25 file, 392 test pass (chạy thành hai phần); `npm run build` không lỗi. Test chạy trên dữ liệu thật: cả 1.050 từ của bộ mẫu đều tra được và có nghĩa; mọi đường dẫn "xem" đều tới nơi.
+- Xem trên trình duyệt với phiên đăng nhập giả: 320px, 375px (nền tối), 1280px (nền sáng): không tràn ngang, không lỗi console. Bản ghi "run" trên Wikimedia phát được.
+- Chưa kiểm: giọng tiếng Việt nghe có đúng không, điện thoại thật, Safari, trình đọc màn hình. Nghĩa lấy nguyên từ nguồn, **chưa có người duyệt**. Chưa đưa lên `newvocab.pages.dev`.

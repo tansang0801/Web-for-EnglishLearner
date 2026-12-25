@@ -40,6 +40,16 @@ _Tránh_: bộ từ
 Bản ghi giọng người thật đọc từ của một **thẻ** trong **bộ mẫu**.
 _Tránh_: audio, giọng đọc máy
 
+## Từ điển
+
+**Tra từ** (`lookup`):
+Tìm một **mục từ** theo chiều Anh → Việt hoặc Việt → Anh. Không đổi **tiến độ**.
+_Tránh_: dịch, tìm kiếm
+
+**Mục từ** (`entry`):
+Một từ hoặc cụm từ trong từ điển cùng phiên âm, nghĩa, ví dụ. Không phải **thẻ**: không học theo lịch ôn.
+_Tránh_: thẻ, kết quả
+
 ## Việc học
 
 **Người học** (`learner`):

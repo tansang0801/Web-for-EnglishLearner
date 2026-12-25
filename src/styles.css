@@ -130,11 +130,12 @@ nav a[aria-current] { background: var(--surface); color: var(--ink); }
     position: fixed;
     inset: auto 0 0;
     z-index: 2;
+    gap: 0;
     padding: 0.25rem 0.5rem;
     border-top: 1px solid var(--line);
     background: var(--surface);
   }
-  nav a { flex: 1; flex-direction: column; justify-content: center; gap: 0; padding-inline: 0; font-size: 0.8125rem; }
+  nav a { flex: 1; flex-direction: column; justify-content: center; gap: 0; padding-inline: 0; font-size: clamp(0.6875rem, 3.2vw, 0.8125rem); white-space: nowrap; }
 }
 
 /* Nút và ô nhập */
@@ -648,3 +649,28 @@ main .flipped { transform-style: preserve-3d; animation: flip 0.5s ease-out; }
 .question label:has(:checked) { border-color: var(--ink); }
 .question label.right { border-color: var(--green); color: var(--green); }
 .question label.missed { border-color: var(--red); color: var(--red); }
+
+/* Tra từ */
+.search-box { position: relative; display: flex; gap: 0.5rem; margin-block: 1rem 1.5rem; }
+.search-box .input { flex: 1; min-width: 0; margin: 0; }
+#hints { position: absolute; z-index: 2; inset: calc(100% + 0.25rem) 0 auto; margin: 0; padding: 0.375rem; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); list-style: none; }
+#hints li { overflow: hidden; min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 10px; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+#hints li:is(:hover, [aria-selected="true"]) { background: var(--grid); }
+.result:focus { outline: none; }
+.entry { margin-bottom: 1.5rem; padding: 1.25rem; border-radius: 16px; background: var(--surface); }
+.entry .word { margin-top: 0; }
+.entry h3 { margin-top: 1.25rem; font-size: 1.125rem; }
+.entry .listen { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.entry .source { font-size: 0.9375rem; }
+.equivalents { font-size: 1.25rem; font-weight: 700; }
+.equivalents a, .result .list a { display: inline-block; padding-block: 0.25rem; }
+.senses { margin: 0 0 0.75rem; padding-left: 1.5rem; }
+.senses > li { margin-bottom: 0.5rem; }
+.senses ul { margin: 0.125rem 0 0; padding-left: 0; list-style: none; }
+.senses ul li { margin-block: 0.25rem; padding-left: 0.75rem; border-left: 2px solid var(--line); line-height: 1.45; }
+.senses ul .muted { display: block; }
+.entry details { margin-bottom: 0.5rem; }
+.entry summary:not(.button) { padding-block: 0.5rem; color: var(--ink); cursor: pointer; }
+.entry dl { margin: 0; }
+.entry dt { font-weight: 700; }
+.entry dd { margin: 0; }

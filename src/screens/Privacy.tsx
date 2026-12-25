@@ -2,7 +2,7 @@ export function Privacy() {
   return (
     <>
       <h1>Quyền riêng tư</h1>
-      <p className="muted">Cập nhật ngày 24/12/2026.</p>
+      <p className="muted">Cập nhật ngày 25/12/2026.</p>
       <p>Học từ vựng là web miễn phí giúp học từ tiếng Anh. Trang này nói web giữ những gì về bạn, để làm gì và cách xóa.</p>
 
       <h2>Web lưu gì</h2>
@@ -29,6 +29,10 @@ export function Privacy() {
           qua <a href="https://policies.google.com/privacy" rel="noreferrer">Google</a>.
         </li>
         <li>Thẻ bạn tạo được đọc bằng giọng của trình duyệt. Tùy trình duyệt, từ cần đọc có thể được gửi tới hãng làm ra trình duyệt đó.</li>
+        <li>
+          Khi bạn tra từ, web hỏi <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noreferrer">Wikimedia</a> xem
+          có bản ghi phát âm không, nên Wikimedia nhận được từ tiếng Anh đang tra và địa chỉ IP của bạn. Web không lưu các từ bạn đã tra.
+        </li>
         <li>Ngoài những bên trên, web không bán và không chia sẻ dữ liệu của bạn cho ai.</li>
       </ul>
 

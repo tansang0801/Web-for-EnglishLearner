@@ -7,6 +7,7 @@ Gồm ba phần, đều dùng gói miễn phí:
 - Web tĩnh (React + Vite), đặt trên Cloudflare Pages.
 - Database và đăng nhập trên Supabase. Cấu trúc database ở `supabase/migrations/`.
 - File phát âm mẫu ở `public/audio/`, đi cùng web.
+- Từ điển ở `public/dict/`, đi cùng web.
 
 **Chưa thử trên dịch vụ thật** (tính tới 2026-12-23): nạp bộ mẫu, đăng nhập Google, đưa lên mạng, sao lưu và khôi phục. Các lệnh dưới đây lấy từ `--help` và tài liệu của Supabase, Cloudflare. Gặp khác thì tin màn hình thật.
 
@@ -174,6 +175,20 @@ Khôi phục: mở [trang quản lý](https://supabase.com/dashboard), chọn t�
 - Mỗi người học tối đa 50 bộ riêng và 3.000 thẻ tự tạo. Một tài khoản cố tình nhồi đầy mọi giới hạn chiếm khoảng **42 MB** (đo trên PGlite, chưa đo trên Supabase), tức khoảng **12 tài khoản** như vậy là vượt 500 MB, hoặc sớm hơn nếu tính phần đã dùng sẵn.
 - Sửa đi sửa lại nhiều dòng (ôn nhiều lần) cũng làm file database phình ra cho tới khi Postgres tự dọn.
 - Xem dung lượng: trang [Database Reports](https://supabase.com/dashboard/project/_/observability/database). Vượt hạn mức lâu, Supabase có thể chặn yêu cầu (lỗi 402); đĩa đầy 95% thì database chuyển sang chỉ đọc ([chi tiết](https://supabase.com/docs/guides/platform/database-size)). Gói miễn phí có thể thay đổi.
+
+## Từ điển
+
+Dữ liệu tra từ đã có sẵn trong `public/dict/`, chỉ cần tạo lại khi đổi nguồn, sửa `scripts/build-dict.ts` hoặc sửa bộ mẫu. Chuẩn bị một thư mục gồm:
+
+- `AnhViet/` và `VietAnh/`: giải nén `VietAnh.zip` ở [OVDP, thư mục Stardict/English](https://sourceforge.net/projects/ovdp/files/Stardict/English/).
+- `kaikki.org-dictionary-Vietnamese.jsonl`: tải ở [kaikki.org](https://kaikki.org/dictionary/Vietnamese/).
+
+```powershell
+npm run dict -- D:\du-lieu-tu-dien
+npm test
+```
+
+Bộ Hồ Ngọc Đức theo giấy phép GPL, Wiktionary theo CC BY-SA 4.0. Đừng bỏ trang **Nguồn từ điển** hay file `public/dict/GPL-3.0.txt`. Tải bản Wiktionary mới thì sửa ngày trích trong `src/screens/DictCredits.tsx`.
 
 ## Phát âm mẫu và giấy phép
 

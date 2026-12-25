@@ -3,6 +3,7 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigation
 import { Icon } from './Icon.tsx'
 import { Account } from './screens/Account.tsx'
 import { AudioCredits } from './screens/AudioCredits.tsx'
+import { DictCredits } from './screens/DictCredits.tsx'
 import { DeckDetail } from './screens/DeckDetail.tsx'
 import { Decks } from './screens/Decks.tsx'
 import { Home } from './screens/Home.tsx'
@@ -17,6 +18,8 @@ const Study = lazy(async () => ({ default: (await import('./screens/Study.tsx'))
 // Tải riêng cùng các bài đọc.
 const ReadingList = lazy(async () => ({ default: (await import('./screens/Reading.tsx')).ReadingList }))
 const ReadingPage = lazy(async () => ({ default: (await import('./screens/Reading.tsx')).ReadingPage }))
+// Tải riêng: phần tra từ điển.
+const Lookup = lazy(async () => ({ default: (await import('./screens/Lookup.tsx')).Lookup }))
 
 export function App() {
   return <ErrorBoundary><BrowserRouter><Shell /></BrowserRouter></ErrorBoundary>
@@ -46,6 +49,7 @@ function Shell() {
             <NavLink to="/" end><Icon name="home" />Trang chính</NavLink>
             <NavLink to="/decks"><Icon name="decks" />Bộ từ</NavLink>
             <NavLink to="/reading"><Icon name="reading" />Đọc hiểu</NavLink>
+            <NavLink to="/lookup"><Icon name="lookup" />Tra từ</NavLink>
             <NavLink to="/account"><Icon name="account" />Tài khoản</NavLink>
           </nav>
         )}
@@ -55,6 +59,7 @@ function Shell() {
         <Routes key={learner?.id}>
           {/* Màn hình xem được khi chưa đăng nhập đặt ở đây. */}
           <Route path="/audio-credits" element={narrow('Nguồn âm thanh', <AudioCredits />)} />
+          <Route path="/dict-credits" element={narrow('Nguồn từ điển', <DictCredits />)} />
           <Route path="/privacy" element={narrow('Quyền riêng tư', <Privacy />)} />
           {learner ? (
             <>
@@ -68,6 +73,7 @@ function Shell() {
               <Route path="/decks/:id/quiz" element={narrow('Trắc nghiệm', <Quiz />)} />
               <Route path="/reading" element={later('Đọc hiểu', <ReadingList />)} />
               <Route path="/reading/:id" element={later('Đọc hiểu', <ReadingPage />)} />
+              <Route path="/lookup" element={later('Tra từ', <Lookup />)} />
               <Route path="/study/ladder" element={study('Học theo bậc', 'ladder')} />
               <Route path="/study/flip" element={study('Lật thẻ', 'flip')} />
               <Route path="/study/type" element={study('Gõ từ', 'type')} />
@@ -81,6 +87,7 @@ function Shell() {
       <footer>
         <Link to="/privacy">Quyền riêng tư</Link>
         <Link to="/audio-credits">Nguồn âm thanh</Link>
+        <Link to="/dict-credits">Nguồn từ điển</Link>
         <a href="https://www.facebook.com/thuynguyen216" rel="noreferrer" aria-label="Facebook" title="Facebook"><Icon name="facebook" /></a>
         <a href="https://www.instagram.com/itzz_narty/" rel="noreferrer" aria-label="Instagram" title="Instagram"><Icon name="instagram" /></a>
       </footer>

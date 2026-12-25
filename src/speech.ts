@@ -10,6 +10,9 @@ function englishLang(): string | undefined {
   return langs.find(lang => lang === 'en-US') ?? langs[0]
 }
 
+// Tra từ cần đúng vùng: 'en-US', 'en-GB', 'vi'.
+const hasVoice = (lang: string) => (synth()?.getVoices() ?? []).some(v => v.lang.replace('_', '-').toLowerCase().startsWith(lang.toLowerCase()))
+
 // Danh sách giọng tải chậm. Safari cũ có speechSynthesis nhưng không nghe được sự kiện này.
 function onVoicesChanged(changed: () => void) {
   synth()?.addEventListener?.('voiceschanged', changed)
@@ -17,6 +20,8 @@ function onVoicesChanged(changed: () => void) {
 }
 
 export const useHasEnglishVoice = (): boolean => useSyncExternalStore(onVoicesChanged, () => !!englishLang())
+
+export const useHasVoice = (lang: string): boolean => useSyncExternalStore(onVoicesChanged, () => hasVoice(lang))
 
 const START_MS = 4000 // quá chừng này mà chưa ra tiếng thì coi là hỏng
 let playing: HTMLAudioElement | undefined
@@ -36,9 +41,8 @@ function playFile(src: string): Promise<void> {
   })])
 }
 
-function readAloud(text: string): Promise<void> {
-  const lang = englishLang()
-  if (!lang) return Promise.reject(new Error('Không có giọng tiếng Anh'))
+function readAloud(text: string, lang = englishLang()): Promise<void> {
+  if (!lang) return Promise.reject(new Error('Không có giọng đọc'))
   // Đọc từng câu: một số giọng của Chrome tự tắt giữa chừng với đoạn dài.
   const sentences = text.split(/(?<=[.!?]["”]?)\s+/)
   return new Promise((resolve, reject) => {
@@ -56,15 +60,15 @@ function readAloud(text: string): Promise<void> {
 }
 
 // Ném lỗi khi không phát được bằng cách nào. Không chờ gì trước lệnh phát đầu tiên: iPhone chỉ cho phát ngay trong lần bấm.
-async function speak(word: string, file: string | null): Promise<void> {
+export async function speak(word: string, file: string | null, lang?: string): Promise<void> {
   stopSpeaking()
   const mine = turn
   try {
     await (file ? playFile(file).catch(() => {
       if (mine !== turn) return
       playing!.pause()
-      return readAloud(word)
-    }) : readAloud(word))
+      return readAloud(word, lang)
+    }) : readAloud(word, lang))
   } catch (e) {
     if (mine !== turn) return
     stopSpeaking()
