@@ -66,6 +66,13 @@ test('bài theo chủ đề: có trong danh sách, hiện nghĩa mà không cầ
   expect(store.getDeck).not.toHaveBeenCalled()
 })
 
+test('dấu câu dính liền từ gạch chân nằm chung một khối không ngắt dòng', async () => {
+  await open('/reading/time-1')
+  const term = screen.getByRole('button', { name: 'lifetime' })
+  expect(term.parentElement!.className).toBe('nobreak')
+  expect(term.parentElement!.textContent).toBe('lifetime.')
+})
+
 test('đường dẫn bài lạ: báo không tìm thấy', async () => {
   await open('/reading/khong-co')
   expect(screen.getByRole('heading', { name: 'Không tìm thấy bài đọc' })).toBeTruthy()

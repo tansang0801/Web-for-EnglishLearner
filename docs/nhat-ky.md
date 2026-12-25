@@ -324,3 +324,11 @@
 - Kiểm trên `newvocab.pages.dev` (Chrome đang đăng nhập): `/reading` có mục "Thời gian (Time)" và "Công việc (Work)"; mở bài `time-1`, chạm "antique" hiện nghĩa; không có lỗi console.
 - Thấy khi kiểm: dấu chấm sau một từ gạch chân có thể bị xuống đầu dòng (ví dụ sau "lifetime"); chưa sửa.
 - Chưa kiểm: 5 bài còn lại, giọng đọc, điện thoại thật, Safari.
+
+## 2026-12-25: Sửa dấu câu bị rớt dòng trong bài đọc
+
+- Nguyên nhân: từ gạch chân là `<button>`, trình duyệt cho xuống dòng sát trước và sau button dù không có dấu cách.
+- Làm: `src/screens/Reading.tsx` gói từ cùng dấu câu dính liền vào `<span class="nobreak">`.
+- Đo (6 bài theo chủ đề, bề rộng 280–700px cách 7px, 915 chỗ dính liền): trước khi sửa 15 chỗ bị tách, sau khi sửa 0, không tràn ngang.
+- Kết quả: `npm test` 22 file, 350 test pass; build không lỗi.
+- Chưa kiểm: 22 bài của bộ mẫu chưa đo riêng (dùng chung đoạn hiển thị), điện thoại thật, Safari. Chưa commit, chưa đưa lên `newvocab.pages.dev`.

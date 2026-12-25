@@ -636,6 +636,7 @@ main .flipped { transform-style: preserve-3d; animation: flip 0.5s ease-out; }
 .check { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
 .passage { padding: 1.25rem; border-radius: 16px; background: var(--surface); font-size: 1.1875rem; line-height: 1.9; }
 .term { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted 2px; text-underline-offset: .25em; cursor: pointer; }
+.nobreak { white-space: nowrap; }
 .term[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); text-decoration: none; }
 .actions .listen { margin: 0; }
 /* Đoạn văn dài: nghĩa của từ vừa chạm phải thấy ngay, không nằm khuất dưới đoạn. */

@@ -54,6 +54,9 @@ function Loaded({ passage }: { passage: Passage & { deckId: string } }) {
   return <Read passage={passage} cards={data?.cards ?? []} />
 }
 
+// Trình duyệt cho xuống dòng sát trước và sau một <button>, nên gói từ cùng dấu câu dính liền để dấu không rớt dòng.
+const GLUED = /([^\s[\]]*\[[^\]]+\][^\s[\]]*)/
+
 function Read({ passage, cards }: { passage: Passage; cards: Gloss[] }) {
   const hasVoice = useHasEnglishVoice()
   const [listenFirst, setListenFirst] = useState(false)
@@ -79,9 +82,13 @@ function Read({ passage, cards }: { passage: Passage; cards: Gloss[] }) {
         : (
           <>
             <p className="passage" lang="en">
-              {segments(passage.text).map((part, i) => typeof part === 'string' ? part : (
-                <button key={i} type="button" className="term" aria-pressed={looked === part.word} onClick={() => setLooked(part.word)}>{part.form}</button>
-              ))}
+              {passage.text.split(GLUED).map((chunk, i) => i % 2 ? (
+                <span key={i} className="nobreak">
+                  {segments(chunk).map((part, j) => typeof part === 'string' ? part : (
+                    <button key={j} type="button" className="term" aria-pressed={looked === part.word} onClick={() => setLooked(part.word)}>{part.form}</button>
+                  ))}
+                </span>
+              ) : chunk)}
             </p>
             <p className="looked" role="status">
               {card
