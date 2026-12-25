@@ -1,12 +1,12 @@
-// Đọc hiểu: đọc hoặc nghe một đoạn dùng từ của bộ mẫu rồi trả lời. Không đổi tiến độ, giống Luyện thêm.
+// Đọc hiểu: đọc hoặc nghe một đoạn dùng từ của bộ mẫu hay của một chủ đề rồi trả lời. Không đổi tiến độ, giống Luyện thêm.
 import { type FormEvent, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { normalizeWord } from '../importList.ts'
 import { Listen } from '../Listen.tsx'
 import { shuffle } from '../practice.ts'
-import { type Passage, PASSAGES, plainText, segments } from '../reading.ts'
+import { type Gloss, type Passage, PASSAGES, plainText, segments } from '../reading.ts'
 import { stopSpeaking, useHasEnglishVoice } from '../speech.ts'
-import { type Card, getDeck, listDecks } from '../store.ts'
+import { getDeck, listDecks } from '../store.ts'
 import { focus, useLoad } from '../useLoad.tsx'
 import { WordClass } from '../WordClass.tsx'
 
@@ -19,33 +19,42 @@ export function ReadingList() {
   return (
     <>
       <h1>Đọc hiểu</h1>
-      <p className="muted">Đọc hoặc nghe một đoạn có từ của bộ, rồi trả lời 4 câu. Kết quả không tính vào lịch ôn.</p>
+      <p className="muted">Đọc hoặc nghe một đoạn có từ của bộ hoặc chủ đề, rồi trả lời 4 câu. Kết quả không tính vào lịch ôn.</p>
       {decks.map(deck => (
         <section key={deck.id} className="readings">
           <h2>{deck.name}{deck.enrolled && <small className="muted"> · đang học</small>}</h2>
-          <ul>
-            {PASSAGES.filter(p => p.deckId === deck.id).map(p => <li key={p.id}><Link to={`/reading/${p.id}`} lang="en">{p.title}</Link></li>)}
-          </ul>
+          <Links passages={PASSAGES.filter(p => p.deckId === deck.id)} />
+        </section>
+      ))}
+      {[...new Set(PASSAGES.flatMap(p => p.topic ?? []))].map(topic => (
+        <section key={topic} className="readings">
+          <h2>{topic}</h2>
+          <Links passages={PASSAGES.filter(p => p.topic === topic)} />
         </section>
       ))}
     </>
   )
 }
 
+const Links = ({ passages }: { passages: Passage[] }) => (
+  <ul>{passages.map(p => <li key={p.id}><Link to={`/reading/${p.id}`} lang="en">{p.title}</Link></li>)}</ul>
+)
+
 export function ReadingPage() {
   const { id = '' } = useParams()
   const passage = PASSAGES.find(p => p.id === id)
   if (!passage) return <><h1>Không tìm thấy bài đọc</h1><p><Link to="/reading">Về danh sách bài đọc</Link></p></>
+  if (passage.words) return <Read key={passage.id} passage={passage} cards={passage.words} />
   return <Loaded key={passage.id} passage={passage} />
 }
 
-function Loaded({ passage }: { passage: Passage }) {
+function Loaded({ passage }: { passage: Passage & { deckId: string } }) {
   const { data, view } = useLoad(() => getDeck(passage.deckId), [passage.deckId])
   if (view) return view
   return <Read passage={passage} cards={data?.cards ?? []} />
 }
 
-function Read({ passage, cards }: { passage: Passage; cards: Card[] }) {
+function Read({ passage, cards }: { passage: Passage; cards: Gloss[] }) {
   const hasVoice = useHasEnglishVoice()
   const [listenFirst, setListenFirst] = useState(false)
   const [looked, setLooked] = useState<string>() // từ đang xem nghĩa

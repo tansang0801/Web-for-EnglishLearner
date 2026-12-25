@@ -307,3 +307,12 @@
 - Kết quả: tải lên 4 file (1.068 file đã có sẵn), bản triển khai `https://e94414fc.newvocab.pages.dev`; `npm test` 22 file, 340 test pass; build không lỗi.
 - Kiểm trên `newvocab.pages.dev` (Chrome, màn 120 Hz): trang dùng gói `index-ByG6BFKH.js`; cỏ 60,2 khung/giây, 300 khoảng đều đúng 2 khung màn hình; màn hình 120,2 khung/giây.
 - Chưa kiểm: điện thoại, pin, màn Học.
+
+## 2026-12-25: Thêm bài đọc theo chủ đề Time và Work
+
+- Làm: 6 bài đọc từ danh sách từ chủ đề trong sách (ảnh người dùng gửi): Time 40 từ trong 4 bài, Work 20 từ trong 2 bài (`src/topics.json`). Trang `/reading` thêm mục theo chủ đề. Không thêm thẻ, file phát âm hay đổi database.
+- Cấu hình: nhánh `ban-dau`, nền là commit `976fafd`, phần mới chưa commit.
+- Kết quả: `npm test` 22 file, 349 test pass; `npm run build` không lỗi.
+- Kiểm tra: xem bài `time-1` qua trang tạm (không đăng nhập) ở 375px: chạm từ hiện loại từ và nghĩa, không tràn ngang, không lỗi console.
+- Nội dung bài, câu hỏi và nghĩa do Claude soạn nháp, **chưa được người duyệt**; chưa đối chiếu với phần định nghĩa trong sách (trang 227, 228).
+- Chưa kiểm: 5 bài còn lại trên trình duyệt, giọng đọc, điện thoại thật. Chưa đưa lên `newvocab.pages.dev`.

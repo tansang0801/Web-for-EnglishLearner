@@ -45,6 +45,7 @@ Cách học thứ ba trong buổi học, là nút chính ở trang chính. Lật
 
 - **Bài đọc** 80–130 từ, dùng khoảng 8 từ của một bộ mẫu, 4 câu hỏi: ý chính, chi tiết, suy luận, nghĩa của từ trong ngữ cảnh. Câu hỏi và đáp án bằng tiếng Anh.
 - 2 bài mỗi bộ mẫu, tổng 22 bài.
+- Thêm 2026-12-25: bài theo **chủ đề** (`src/topics.json`), dùng từ chưa có thẻ, mang sẵn loại từ và nghĩa. Đầu tiên: Time (40 từ, 4 bài), Work (20 từ, 2 bài).
 - Từ trong bài được đánh dấu, chạm vào xem loại từ và nghĩa. Có nút nghe cả bài; chọn "Nghe trước" thì giấu chữ để làm nghe hiểu.
 - Trả lời xong 4 câu mới chấm, hiện câu đúng và giải thích ngắn tiếng Việt.
 - Không đổi tiến độ (giống Luyện thêm).

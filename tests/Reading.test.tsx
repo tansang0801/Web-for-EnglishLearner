@@ -57,6 +57,15 @@ test('chưa trả lời đủ thì không chấm; trả lời hết thì chấm 
   expect(page().textContent).not.toContain(first!.why)
 })
 
+test('bài theo chủ đề: có trong danh sách, hiện nghĩa mà không cần bộ từ', async () => {
+  await open('/reading')
+  expect(screen.getByRole('heading', { name: 'Thời gian (Time)' })).toBeTruthy()
+  await act(async () => { fireEvent.click(screen.getByRole('link', { name: 'Grandfather’s clock' })) })
+  await click('antique')
+  expect(page().textContent).toContain('đồ cổ')
+  expect(store.getDeck).not.toHaveBeenCalled()
+})
+
 test('đường dẫn bài lạ: báo không tìm thấy', async () => {
   await open('/reading/khong-co')
   expect(screen.getByRole('heading', { name: 'Không tìm thấy bài đọc' })).toBeTruthy()

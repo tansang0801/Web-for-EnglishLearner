@@ -29,8 +29,12 @@ Câu thứ hai của một **thẻ** trong **bộ mẫu**, dùng cho bài điề
 _Tránh_: ví dụ 2
 
 **Bài đọc** (`passage`):
-Đoạn tiếng Anh ngắn dùng từ của một **bộ mẫu**, kèm 4 câu hỏi.
+Đoạn tiếng Anh ngắn dùng từ của một **bộ mẫu** hoặc một **chủ đề**, kèm 4 câu hỏi.
 _Tránh_: bài khóa, truyện
+
+**Chủ đề** (`topic`):
+Một danh sách từ chỉ dùng cho **bài đọc**, có sẵn loại từ và nghĩa nhưng chưa phải **thẻ**: không học theo lịch ôn, không có **phát âm mẫu**.
+_Tránh_: bộ từ
 
 **Phát âm mẫu** (`sample audio`):
 Bản ghi giọng người thật đọc từ của một **thẻ** trong **bộ mẫu**.
