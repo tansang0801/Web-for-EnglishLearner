@@ -671,6 +671,7 @@ main .flipped { transform-style: preserve-3d; animation: flip 0.5s ease-out; }
 .senses ul .muted { display: block; }
 .entry details { margin-bottom: 0.5rem; }
 .entry summary:not(.button) { padding-block: 0.5rem; color: var(--ink); cursor: pointer; }
+.entry .source > summary { color: inherit; }
 .entry dl { margin: 0; }
 .entry dt { font-weight: 700; }
 .entry dd { margin: 0; }

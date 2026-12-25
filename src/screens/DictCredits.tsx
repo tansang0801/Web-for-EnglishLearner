@@ -5,7 +5,7 @@ import dict from '../dict.ts?url&no-inline'
 export const DictCredits = () => (
   <>
     <h1>Nguồn từ điển</h1>
-    <p>Phần Tra từ ghép từ hai nguồn mở. Mỗi mục từ ghi rõ nghĩa lấy từ đâu.</p>
+    <p>Phần Tra từ ghép từ hai nguồn mở. Bấm “Nguồn” ở cuối mỗi mục từ để xem nghĩa lấy từ đâu.</p>
 
     <h2>Bộ Hồ Ngọc Đức</h2>
     <p>
@@ -34,7 +34,7 @@ export const DictCredits = () => (
     <h2>Phát âm</h2>
     <p>
       Bản ghi giọng người thật lấy trực tiếp từ <a href="https://commons.wikimedia.org/" rel="noreferrer">Wikimedia Commons</a>; tên
-      người đọc và giấy phép hiện ngay dưới nút nghe. Từ không có bản ghi thì trình duyệt tự đọc.
+      người đọc và giấy phép nằm trong phần “Nguồn” ở cuối mục từ. Từ không có bản ghi thì trình duyệt tự đọc.
     </p>
   </>
 )

@@ -129,11 +129,20 @@ function Result({ from, q }: { from: Lang; q: string }) {
 
 function EntryView({ entry: { w, i, r, g, s, h, p, o }, lang }: { entry: Entry; lang: Lang }) {
   const to = other(lang)
+  const [files, setFiles] = useState<Recordings>({})
+  useEffect(() => {
+    if (lang !== 'en') return
+    let current = true
+    // Không hỏi được thì vẫn còn giọng của trình duyệt.
+    recordings(w).then(found => { if (current) setFiles(found) }, () => {})
+    return () => { current = false }
+  }, [])
+  const credits = [files.us, files.uk].filter(file => !!file)
   return (
     <article className="entry">
       <h2 className="word" lang={lang}>{w}</h2>
       {i && <p><span className="ipa">/{i}/</span> <span className="muted">Anh–Anh</span></p>}
-      {lang === 'en' ? <ListenEnglish key={w} word={w} /> : <ListenVietnamese word={w} />}
+      {lang === 'en' ? <ListenEnglish word={w} files={files} /> : <ListenVietnamese word={w} />}
       {o && <p className="muted">Cụm từ trong mục <Link to={address(lang, o)} lang={lang}>{o}</Link></p>}
       {r && (
         <p className="equivalents">
@@ -142,7 +151,6 @@ function EntryView({ entry: { w, i, r, g, s, h, p, o }, lang }: { entry: Entry; 
         </p>
       )}
       {g && <Groups groups={g} lang={lang} />}
-      {g && <p className="muted source">Nghĩa: {s ? 'Wiktionary' : 'bộ Hồ Ngọc Đức'}</p>}
       {h && (
         <details>
           <summary className="button">Nghĩa trong bộ Hồ Ngọc Đức</summary>
@@ -153,6 +161,16 @@ function EntryView({ entry: { w, i, r, g, s, h, p, o }, lang }: { entry: Entry; 
         <details>
           <summary className="button">Cụm từ và thành ngữ ({p.length})</summary>
           <dl>{p.map(([phrase, senses], n) => <div key={n}><dt lang={lang}>{phrase}</dt><dd><Senses senses={senses} lang={lang} /></dd></div>)}</dl>
+        </details>
+      )}
+      {/* Đóng sẵn cho gọn, nhưng không bỏ: giấy phép CC BY-SA buộc ghi tên người đọc. */}
+      {(g || credits.length > 0) && (
+        <details className="muted source">
+          <summary>Nguồn</summary>
+          {g && <p>Nghĩa: {s ? 'Wiktionary' : 'bộ Hồ Ngọc Đức'}</p>}
+          {credits.length > 0 && (
+            <p>Người đọc: {credits.map((c, i) => <span key={c.source}>{i > 0 && '; '}<a href={c.source} rel="noreferrer">{c.author}</a> ({c.license})</span>)}</p>
+          )}
         </details>
       )}
     </article>
@@ -228,26 +246,13 @@ function ListenButtons({ word, voices }: { word: string; voices: Voice[] }) {
 
 const ListenVietnamese = ({ word }: { word: string }) => <ListenButtons word={word} voices={useHasVoice('vi') ? [{ label: 'Nghe', lang: 'vi-VN' }] : []} />
 
-function ListenEnglish({ word }: { word: string }) {
-  const [files, setFiles] = useState<{ us?: Recording; uk?: Recording }>({})
+type Recordings = { us?: Recording; uk?: Recording }
+
+function ListenEnglish({ word, files }: { word: string; files: Recordings }) {
   const us = useHasVoice('en-US'), uk = useHasVoice('en-GB'), any = useHasEnglishVoice()
-  useEffect(() => {
-    let current = true
-    // Không hỏi được thì vẫn còn giọng của trình duyệt.
-    recordings(word).then(found => { if (current) setFiles(found) }, () => {})
-    return () => { current = false }
-  }, [])
   const voices: Voice[] = []
   if (files.us || us) voices.push({ label: 'Anh–Mỹ', file: files.us?.file, lang: us ? 'en-US' : undefined })
   if (files.uk || uk) voices.push({ label: 'Anh–Anh', file: files.uk?.file, lang: uk ? 'en-GB' : undefined })
   if (!voices.length && any) voices.push({ label: 'Nghe' })
-  const credits = [files.us, files.uk].filter(file => !!file)
-  return (
-    <>
-      <ListenButtons word={word} voices={voices} />
-      {credits.length > 0 && (
-        <p className="muted source">Người đọc: {credits.map((c, i) => <span key={c.source}>{i > 0 && '; '}<a href={c.source} rel="noreferrer">{c.author}</a> ({c.license})</span>)}</p>
-      )}
-    </>
-  )
+  return <ListenButtons word={word} voices={voices} />
 }

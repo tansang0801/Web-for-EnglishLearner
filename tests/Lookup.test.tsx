@@ -14,7 +14,7 @@ const page = (region: string, src: string) => ({
   title: `File:En-${region}-run.ogg`,
   videoinfo: [{
     descriptionurl: `https://commons.wikimedia.org/wiki/File:En-${region}-run.ogg`, derivatives: [{ transcodekey: 'mp3', src }],
-    extmetadata: { Artist: { value: '<a href="x">Dvortygirl</a>' }, LicenseShortName: { value: 'CC BY-SA 3.0' } },
+    extmetadata: { Artist: { value: 'No machine-readable author provided. <a href="x">Dvortygirl~commonswiki</a> assumed (based on copyright claims).' }, LicenseShortName: { value: 'CC BY-SA 3.0' } },
   }],
 })
 
@@ -91,7 +91,9 @@ test('bản ghi giọng người thật: phát đúng file, ghi công; địa ch
   await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'Anh–Mỹ: run' })) })
   expect(sources).toEqual(['https://upload.wikimedia.org/run.mp3'])
   expect(play).toHaveBeenCalledOnce()
-  expect(screen.getByRole('link', { name: 'Dvortygirl' })).toBeTruthy()
+  const source = screen.getByText('Dvortygirl').closest('details')!
+  expect(source.open).toBe(false) // ẩn sẵn, nhưng vẫn phải có để ghi công
+  expect(source.textContent).toContain('CC BY-SA 3.0')
   expect(screen.queryByRole('button', { name: 'Anh–Anh: run' })).toBeNull()
 })
 

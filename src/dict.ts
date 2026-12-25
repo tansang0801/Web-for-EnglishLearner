@@ -209,7 +209,8 @@ export async function recordings(word: string): Promise<{ us?: Recording; uk?: R
     const text = (html = '') => new DOMParser().parseFromString(html, 'text/html').body.textContent!.trim()
     return {
       file, source: info.descriptionurl,
-      author: text(info.extmetadata?.Artist?.value) || 'không rõ', license: text(info.extmetadata?.LicenseShortName?.value) || 'xem trang nguồn',
+      // Commons chèn câu này khi tên người đọc chỉ được suy ra: chỉ giữ lại tên.
+      author: text(info.extmetadata?.Artist?.value).replace(/^No machine-readable author provided\. (.+?)(~commonswiki)? assumed.*$/, '$1') || 'không rõ', license: text(info.extmetadata?.LicenseShortName?.value) || 'xem trang nguồn',
     }
   }
   return { us: pick(titles.us), uk: pick(titles.uk) }
