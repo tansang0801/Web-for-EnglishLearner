@@ -346,3 +346,10 @@
 - Làm: `src/WordClass.tsx` đổi lúc hiển thị (n, v, a, adv, prep, int, n phr, n pl; chữ lạ người học tự gõ giữ nguyên); rê chuột thấy tên đầy đủ, trình đọc màn hình đọc tên đầy đủ. Bỏ viền tròn, dùng chữ nghiêng màu nhạt (`src/styles.css`). Thẻ lật để loại từ cùng dòng với phiên âm (`src/screens/Study.tsx`). Không đổi dữ liệu, database, file mẫu.
 - Kiểm tra: trên bản tách riêng khỏi phần chọn giọng đọc đang làm dở, `npm test` 23 file, 363 test pass; `tsc --noEmit` không lỗi. Xem trên trình duyệt với dữ liệu giả ở 375px: thẻ lật (hai mặt), gõ từ, danh sách thẻ (nền tối), bài đọc `time-1` (nền sáng); không tràn ngang, không lỗi console.
 - Chưa kiểm: trình đọc màn hình thật, điện thoại thật, Safari.
+
+## 2026-12-25: Đưa loại từ viết tắt lên mạng
+
+- Làm: commit `04de7d6` trên nhánh `ban-dau` (chưa push); build từ đúng commit này trong worktree tạm (không kèm phần chọn giọng đọc đang làm dở), rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Không đổi database.
+- Kết quả: tải lên 16 file (1.056 file đã có sẵn), bản triển khai `https://7f8d75d1.newvocab.pages.dev`.
+- Kiểm trên `newvocab.pages.dev` (Chrome đang đăng nhập): bài `time-1` chạm 6 từ, bộ "Giao tiếp cơ bản" 50 thẻ đều hiện dạng viết tắt; không có lỗi console.
+- Chưa kiểm: điện thoại thật, Safari.
