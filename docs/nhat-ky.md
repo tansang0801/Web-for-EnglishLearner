@@ -332,3 +332,10 @@
 - Đo (6 bài theo chủ đề, bề rộng 280–700px cách 7px, 915 chỗ dính liền): trước khi sửa 15 chỗ bị tách, sau khi sửa 0, không tràn ngang.
 - Kết quả: `npm test` 22 file, 350 test pass; build không lỗi.
 - Chưa kiểm: 22 bài của bộ mẫu chưa đo riêng (dùng chung đoạn hiển thị), điện thoại thật, Safari. Chưa commit, chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-25: Đưa bản sửa dấu câu lên mạng
+
+- Làm: commit `cb690ca` trên nhánh `ban-dau` (chưa push); `npm run build`, rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Không đổi database.
+- Kết quả: tải lên 4 file (1.068 file đã có sẵn), bản triển khai `https://680a7b66.newvocab.pages.dev`.
+- Kiểm trên `newvocab.pages.dev` (bài `basic-1`, Chrome đang đăng nhập): 183 chỗ dính liền ở bề rộng 280–700px, 0 chỗ bị tách; không có lỗi console.
+- Chưa kiểm: điện thoại thật, Safari.
