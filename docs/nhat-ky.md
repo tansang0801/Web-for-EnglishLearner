@@ -417,3 +417,11 @@
 - Lý do: repo để riêng tư nên link mã nguồn ở trang Nguồn từ điển không mở được với người khác, trong khi bộ Hồ Ngọc Đức theo giấy phép GPL.
 - Làm: trang `/dict-credits` cho tải `build-dict.ts` và `dict.ts`. Vite kèm thẳng hai file này mỗi lần build, không có bản chép tay. Đưa lên bằng `npx wrangler pages deploy dist --project-name newvocab --branch main`.
 - Kết quả: tải lên 4 file (2.568 đã có sẵn), bản triển khai `https://822888ec.newvocab.pages.dev`; 25 file, 404 test pass; build không lỗi. Hai file trên `newvocab.pages.dev` giống hệt mã trong dự án.
+
+## 2026-12-25: Ẩn dòng nguồn trong phần Tra từ
+
+- Yêu cầu: ẩn dòng "Người đọc: …" và "Nghĩa: bộ Hồ Ngọc Đức".
+- Làm: gom vào mục "Nguồn" đóng sẵn ở cuối mục từ. Không xóa hẳn vì giấy phép CC BY-SA buộc ghi tên người đọc. Bỏ câu "No machine-readable author provided…" của Commons, chỉ giữ tên. Commit trên `ban-dau`, đưa lên bằng `npx wrangler pages deploy dist --project-name newvocab --branch main`.
+- Kết quả: tải lên 5 file (2.567 đã có sẵn), bản triển khai `https://c92dbeea.newvocab.pages.dev`; 25 file, 404 test pass; build không lỗi.
+- Kiểm trên `newvocab.pages.dev` (Chrome đang đăng nhập): từ "teacher", mục Nguồn đóng sẵn, mở ra đủ nghĩa và người đọc, không có lỗi console.
+- Chưa kiểm: điện thoại thật, Safari.
