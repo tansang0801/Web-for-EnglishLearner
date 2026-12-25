@@ -27,7 +27,7 @@ function fixture() {
   roots.push(root)
   mkdirSync(join(root, 'samples'))
   writeFileSync(join(root, 'samples/decks.json'), JSON.stringify([{ id: DECK, name: 'Bộ', description: 'Mô tả', file: 'a.tsv' }]))
-  writeFileSync(join(root, 'samples/a.tsv'), `id\tword\tmeaning\tipa\texample\n${ONE}\tcat\tcon mèo\t\t\n${TWO}\tdog\tcon chó\t\t\n`)
+  writeFileSync(join(root, 'samples/a.tsv'), `id\tword\tmeaning\tipa\texample\tword_class\tcloze_example\n${ONE}\tcat\tcon mèo\t\t\n${TWO}\tdog\tcon chó\t\t\n`)
   return root
 }
 
@@ -132,7 +132,7 @@ test.each([
 })
 
 const setWords = (root: string, ...words: [string, string][]) =>
-  writeFileSync(join(root, 'samples/a.tsv'), `id\tword\tmeaning\tipa\texample\n${words.map(([id, word]) => `${id}\t${word}\tnghĩa\t\t\n`).join('')}`)
+  writeFileSync(join(root, 'samples/a.tsv'), `id\tword\tmeaning\tipa\texample\tword_class\tcloze_example\n${words.map(([id, word]) => `${id}\t${word}\tnghĩa\t\t\n`).join('')}`)
 
 test('fetchAudio: đổi từ mà giữ id thì dừng trước khi ghi, khuyên cấp id mới', async () => {
   const root = fixture()
@@ -210,8 +210,8 @@ test('loadSamples: nạp bộ mẫu theo thứ tự dòng, chạy lần hai khô
   expect(await loadSamples(root, ENV)).toEqual([])
   expect([...db.tables.decks!.values()]).toEqual([{ id: DECK, owner_id: null, name: 'Bộ', description: 'Mô tả' }])
   expect([...db.tables.cards!.values()]).toEqual([
-    { id: ONE, deck_id: DECK, word: 'cat', meaning: 'con mèo', ipa: '', example: '', position: 0 },
-    { id: TWO, deck_id: DECK, word: 'dog', meaning: 'con chó', ipa: '', example: '', position: 1 },
+    { id: ONE, deck_id: DECK, word: 'cat', meaning: 'con mèo', ipa: '', example: '', word_class: '', cloze_example: '', position: 0 },
+    { id: TWO, deck_id: DECK, word: 'dog', meaning: 'con chó', ipa: '', example: '', word_class: '', cloze_example: '', position: 1 },
   ])
   const first = structuredClone(db.tables)
   await loadSamples(root, ENV)

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, test } from 'vitest'
 import { checkAudio, readDecks } from '../scripts/samples.ts'
+import { blank } from '../src/ladder.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -17,6 +18,17 @@ test('file mẫu trong dự án: không lỗi, không trùng, id là UUID không
   expect(cards.filter(c => !c.ipa || !c.example)).toEqual([])
 })
 
+test('mỗi thẻ mẫu có loại từ và một câu luyện dùng được cho bài điền từ', () => {
+  const CLASSES = ['danh từ', 'động từ', 'tính từ', 'trạng từ', 'giới từ', 'thán từ']
+  const bad = readDecks(ROOT).flatMap(deck => deck.cards).filter(card =>
+    !CLASSES.includes(card.word_class)
+    || card.cloze_example === card.example
+    || !blank(card.cloze_example, card.word)
+    // "a", "an" ngay trước chỗ trống để lộ từ bắt đầu bằng nguyên âm hay phụ âm.
+    || /\ban? $/i.test(blank(card.cloze_example, card.word)![0]!))
+  expect(bad.map(card => `${card.word}: ${card.cloze_example}`)).toEqual([])
+})
+
 test('mỗi thẻ có file MP3 lớn hơn 1 KB và một dòng ghi nguồn đủ 5 trường', () => {
   expect(() => checkAudio(ROOT, readDecks(ROOT))).not.toThrow()
 })
@@ -26,7 +38,7 @@ test('mỗi thẻ có file MP3 lớn hơn 1 KB và một dòng ghi nguồn đủ
 const DECK = 'dddddddd-0000-4000-8000-000000000000'
 const ONE = '11111111-0000-4000-8000-000000000000'
 const TWO = '22222222-0000-4000-8000-000000000000'
-const HEADER = 'id\tword\tmeaning\tipa\texample'
+const HEADER = 'id\tword\tmeaning\tipa\texample\tword_class\tcloze_example'
 const credit = (word: string) =>
   ({ word, author: 'A', license: 'CC0', licenseUrl: 'https://example.org/l', source: 'https://example.org/s' })
 const roots: string[] = []
@@ -49,14 +61,14 @@ const dog = `${TWO}\tdog\tcon chó\t/dɔɡ/\tA dog.`
 test('đọc được file đúng, kể cả xuống dòng kiểu Windows', () => {
   const root = fixture([cat + '\r', dog + '\r'])
   expect(readDecks(root)[0]!.cards[1]).toEqual(
-    { id: TWO, word: 'dog', meaning: 'con chó', ipa: '/dɔɡ/', example: 'A dog.', position: 1 })
+    { id: TWO, word: 'dog', meaning: 'con chó', ipa: '/dɔɡ/', example: 'A dog.', word_class: '', cloze_example: '', position: 1 })
   expect(() => checkAudio(root, readDecks(root))).not.toThrow()
 })
 
 test.each([
   ['từ trùng', [cat, `${TWO}\tCat\tmèo`], /trùng.*Cat/i],
   ['thiếu nghĩa', [cat, `${TWO}\tdog`], /dòng 3: Thiếu nghĩa/],
-  ['thừa cột', [`${cat}\tx`], /dòng 2: Nhiều hơn 4 cột/],
+  ['thừa cột', [`${cat}\tdanh từ\tMy cat.\tx`], /dòng 2: nhiều hơn 7 cột/],
   ['id không phải UUID', ['1\tcat\tcon mèo'], /UUID/],
   ['id trùng', [cat, `${ONE}\tdog\tcon chó`], /id trùng/],
   ['id thẻ trùng id bộ', [`${DECK}\tcat\tcon mèo`], /id trùng/],

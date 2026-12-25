@@ -7,10 +7,11 @@ import {
   addCards, type Card, countProgress, type Deck, deleteCard, deleteDeck, getDeck, updateCard, updateDeck,
 } from '../store.ts'
 import { Alert, useAction, useListLock, useLoad } from '../useLoad.tsx'
+import { WordClass } from '../WordClass.tsx'
 import { DeckCover, DeckForm, EnrollButton } from './Decks.tsx'
 import { PracticeLinks } from './Practice.tsx'
 
-const FIELDS = [['word', 'Từ', 'en'], ['meaning', 'Nghĩa'], ['ipa', 'Phiên âm'], ['example', 'Câu ví dụ', 'en']] as const
+const FIELDS = [['word', 'Từ', 'en'], ['meaning', 'Nghĩa'], ['ipa', 'Phiên âm'], ['example', 'Câu ví dụ', 'en'], ['word_class', 'Loại từ']] as const
 const PREVIEW = 20 // số thẻ và số dòng lỗi hiện trong phần xem trước
 
 export function DeckDetail() {
@@ -42,6 +43,7 @@ export function DeckDetail() {
           {deck.description && <p>{deck.description}</p>}
           {cards.length > 0 && <DeckProgress cards={cards} />}
           {pickCards(cards, MIN_CARDS).length === MIN_CARDS && <PracticeLinks deckId={deck.id} />}
+          {deck.isSample && <p><Link to="/reading">Bài đọc hiểu cho bộ mẫu</Link></p>}
           <EnrollButton deck={deck} reload={reload} />
         </div>
       </div>
@@ -200,7 +202,7 @@ function CardForm({ card, submit, blocked, known, autoFocus, save, cancel }: {
   save(card: NewCard): Promise<void>; cancel?(): void
 }) {
   const [value, setValue] = useState<NewCard>(
-    { word: card?.word ?? '', meaning: card?.meaning ?? '', ipa: card?.ipa ?? '', example: card?.example ?? '' })
+    { word: card?.word ?? '', meaning: card?.meaning ?? '', ipa: card?.ipa ?? '', example: card?.example ?? '', word_class: card?.word_class ?? '' })
   const [invalid, setInvalid] = useState<string>() // lỗi nhập, tách khỏi lỗi lưu
   const { busy, error, setError, run } = useAction()
 
@@ -256,7 +258,7 @@ function PasteList({ words, blocked, save }: { words: string[]; blocked: boolean
       <summary className="button">Dán danh sách</summary>
       <form onSubmit={onSubmit}>
         <p className="muted" id="paste-help">
-          Mỗi dòng một thẻ: từ | nghĩa | phiên âm | câu ví dụ, hoặc dán từ bảng tính. Chỉ từ và nghĩa là bắt buộc.
+          Mỗi dòng một thẻ: từ | nghĩa | phiên âm | câu ví dụ | loại từ, hoặc dán từ bảng tính. Chỉ từ và nghĩa là bắt buộc.
         </p>
         <label className="field">
           Danh sách từ
@@ -330,7 +332,7 @@ function CardItem({ card, isSample, hidden, reload, onDone, onDeleted }: {
     <li hidden={hidden}>
       {/* shortcut: bộ mẫu tải sẵn mọi file phát âm (khoảng 12 KB mỗi thẻ), tải dần khi cuộn nếu có bộ mẫu dài hơn vài trăm thẻ */}
       <Listen card={{ ...card, isSample }} compact />
-      <p><strong lang="en">{card.word}</strong> <span className="ipa">{card.ipa}</span></p>
+      <p><strong lang="en">{card.word}</strong> <span className="ipa">{card.ipa}</span> <WordClass value={card.word_class} /></p>
       <p>{card.meaning}</p>
       {card.example && <p className="muted" lang="en">{card.example}</p>}
       <p className={`mastery level-${card.level}`}>{LEVELS[card.level]}</p>

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { advance, forecast, localDay, masteryLevel, nextReview, type SessionCard, weekOf } from '../src/session.ts'
 
 const now = new Date('2026-12-23T10:00:00Z')
-const card = (id: string): SessionCard => ({ id, isSample: false, progress: null, word: id, meaning: id, ipa: '', example: '' })
+const card = (id: string): SessionCard => ({ id, isSample: false, progress: null, word: id, meaning: id, ipa: '', example: '', word_class: '', cloze_example: '' })
 const [a, b] = [card('a'), card('b')]
 const dueIn = (minutes: number) => ({ reviews: 1, dueAt: new Date(now.getTime() + minutes * 60000), strengthDays: 1, fsrs: {} })
 const ids = (queue: SessionCard[]) => queue.map(c => c.id)

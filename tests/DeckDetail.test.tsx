@@ -9,7 +9,7 @@ import * as store from '../src/store.ts'
 vi.mock('../src/store.ts', { spy: true })
 
 const deck: store.Deck = { id: 'd1', name: 'Từ ở lớp', description: '', isSample: false, enrolled: true, cardCount: 0 }
-const card = (word: string, i = 0): store.Card => ({ id: `c${i}`, word, meaning: 'nghĩa', ipa: '', example: '', position: i, level: 0 })
+const card = (word: string, i = 0): store.Card => ({ id: `c${i}`, word, meaning: 'nghĩa', ipa: '', example: '', word_class: '', position: i, level: 0 })
 
 // Mỗi lần tải trả mảng mới, như getDeck thật.
 const serve = (cards: store.Card[], over: Partial<store.Deck> = {}) =>
@@ -70,7 +70,7 @@ test('dán danh sách: xem trước, chỉ lưu khi bấm Lưu', async () => {
   expect(screen.getByText('Bỏ qua 1 từ đã có')).toBeTruthy()
   expect(store.addCards).not.toHaveBeenCalled()
   await click('Lưu')
-  expect(store.addCards).toHaveBeenCalledExactlyOnceWith('d1', [{ word: 'dog', meaning: 'con chó', ipa: '', example: '' }], 1)
+  expect(store.addCards).toHaveBeenCalledExactlyOnceWith('d1', [{ word: 'dog', meaning: 'con chó', ipa: '', example: '', word_class: '' }], 1)
   expect(statuses()).toContain('Đã thêm 1 thẻ.')
   expect(field(PASTE).value).toContain('bird') // còn dòng lỗi thì giữ đoạn đã dán để sửa
 })
@@ -126,7 +126,7 @@ test('thêm một thẻ: kiểm tra bằng cardError, từ trùng vẫn lưu', a
   expect(store.addCards).not.toHaveBeenCalled()
   type('Nghĩa', 'con mèo')
   await click('Thêm thẻ')
-  expect(store.addCards).toHaveBeenCalledExactlyOnceWith('d1', [{ word: 'cat', meaning: 'con mèo', ipa: '', example: '' }], 1)
+  expect(store.addCards).toHaveBeenCalledExactlyOnceWith('d1', [{ word: 'cat', meaning: 'con mèo', ipa: '', example: '', word_class: '' }], 1)
   expect(field('Từ').value).toBe('')
   expect(statuses()).toContain('Đã thêm “cat”.')
 })
@@ -153,7 +153,7 @@ test('sửa thẻ rồi lưu', async () => {
   const meaning = screen.getAllByLabelText('Nghĩa').at(-1) as HTMLInputElement
   fireEvent.change(meaning, { target: { value: 'mèo' } })
   await click('Lưu thẻ')
-  expect(store.updateCard).toHaveBeenCalledExactlyOnceWith('c0', { word: 'cat', meaning: 'mèo', ipa: '', example: '' })
+  expect(store.updateCard).toHaveBeenCalledExactlyOnceWith('c0', { word: 'cat', meaning: 'mèo', ipa: '', example: '', word_class: '' })
   expect(document.activeElement).toBe(button('Sửa thẻ cat'))
   expect(statuses()).toContain('Đã sửa thẻ “cat”.')
 })

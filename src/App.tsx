@@ -14,6 +14,9 @@ import { Loading } from './useLoad.tsx'
 
 // Tải riêng: chỉ lúc học mới cần thư viện tính lịch ôn.
 const Study = lazy(async () => ({ default: (await import('./screens/Study.tsx')).Study }))
+// Tải riêng cùng các bài đọc.
+const ReadingList = lazy(async () => ({ default: (await import('./screens/Reading.tsx')).ReadingList }))
+const ReadingPage = lazy(async () => ({ default: (await import('./screens/Reading.tsx')).ReadingPage }))
 
 export function App() {
   return <ErrorBoundary><BrowserRouter><Shell /></BrowserRouter></ErrorBoundary>
@@ -21,7 +24,8 @@ export function App() {
 
 const titled = (name: string, screen: ReactNode) => <><title>{`${name} · Học từ vựng`}</title>{screen}</>
 const narrow = (name: string, screen: ReactNode) => titled(name, <div className="narrow">{screen}</div>)
-const study = (name: string, mode: 'flip' | 'type') =>
+const later = (name: string, screen: ReactNode) => narrow(name, <Suspense fallback={<Loading />}>{screen}</Suspense>)
+const study = (name: string, mode: 'flip' | 'type' | 'ladder') =>
   narrow(name, <Suspense fallback={<Loading />}><Study mode={mode} /></Suspense>)
 
 function Shell() {
@@ -41,6 +45,7 @@ function Shell() {
           <nav aria-label="Chính">
             <NavLink to="/" end><Icon name="home" />Trang chính</NavLink>
             <NavLink to="/decks"><Icon name="decks" />Bộ từ</NavLink>
+            <NavLink to="/reading"><Icon name="reading" />Đọc hiểu</NavLink>
             <NavLink to="/account"><Icon name="account" />Tài khoản</NavLink>
           </nav>
         )}
@@ -61,6 +66,9 @@ function Shell() {
               <Route path="/practice" element={titled('Luyện thêm', <Practice />)} />
               <Route path="/decks/:id/match" element={narrow('Ghép cặp', <Match />)} />
               <Route path="/decks/:id/quiz" element={narrow('Trắc nghiệm', <Quiz />)} />
+              <Route path="/reading" element={later('Đọc hiểu', <ReadingList />)} />
+              <Route path="/reading/:id" element={later('Đọc hiểu', <ReadingPage />)} />
+              <Route path="/study/ladder" element={study('Học theo bậc', 'ladder')} />
               <Route path="/study/flip" element={study('Lật thẻ', 'flip')} />
               <Route path="/study/type" element={study('Gõ từ', 'type')} />
               <Route path="*" element={narrow('Không tìm thấy trang', <NotFound />)} />

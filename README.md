@@ -84,7 +84,9 @@ Kết quả mong đợi: 11 bộ, 1.050 thẻ. Chạy lại nhiều lần đư�
 
 ## Sửa bộ mẫu
 
-Bộ mẫu nằm ở `samples/decks.json` (danh sách bộ) và mỗi bộ một file `.tsv` trong `samples/` (mỗi dòng một thẻ, 5 cột cách nhau bằng **tab**: `id`, `word`, `meaning`, `ipa`, `example`).
+Bộ mẫu nằm ở `samples/decks.json` (danh sách bộ) và mỗi bộ một file `.tsv` trong `samples/` (mỗi dòng một thẻ, 7 cột cách nhau bằng **tab**: `id`, `word`, `meaning`, `ipa`, `example`, `word_class`, `cloze_example`).
+
+`cloze_example` là câu luyện cho bài điền từ: khác câu ví dụ, chứa đúng nguyên dạng của từ, không đặt "a/an" ngay trước từ. Bài đọc hiểu nằm ở `src/reading.json`; từ cần học viết là `[dạng trong bài|từ của thẻ]`, đáp án đúng đứng đầu (web tự trộn).
 
 **Một id thẻ thuộc về một từ mãi mãi**, vì tiến độ của người học và file MP3 đi theo id.
 
@@ -119,7 +121,7 @@ npx wrangler pages deploy dist --project-name newvocab --branch main
 
 - `build` đóng gói hai biến `VITE_` trong `.env.local` vào web, nên phải build trên máy có file đó.
 - Giữ `--branch main`: thiếu nó, Wrangler lấy tên nhánh git đang đứng và bản đưa lên có thể chỉ là bản xem thử.
-- Có file migration mới thì chạy thêm `npx supabase db push --remote` (xem trước bằng `--dry-run`).
+- Có file migration mới thì chạy `npx supabase db push --remote` (xem trước bằng `--dry-run`) **trước** khi đưa web lên, vì web mới đọc cột mới.
 - **Đừng chạy `npx supabase config push`:** nó thay cấu hình đăng nhập trên mạng (địa chỉ web, đăng nhập bằng email) bằng giá trị mặc định trong `supabase/config.jsonc`.
 
 ## Sao lưu

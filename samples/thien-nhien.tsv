@@ -1,101 +1,101 @@
-id	word	meaning	ipa	example
-4c30d69d-267b-414c-a11e-2d67474ee2f4	nature	thiên nhiên	/ˈneɪtʃɚ/	I love walking in nature.
-6f8cca3c-f843-4473-9017-0c6a9f68fb28	environment	môi trường	/ɪnˈvaɪrənmənt/	We must protect the environment.
-c37a4512-d4ae-4149-b8ea-c6f5cb433a73	earth	trái đất	/ɝθ/	The earth moves around the sun.
-09c6fbd4-2b07-47d2-8444-40f3f927e30b	sky	bầu trời	/skaɪ/	The sky is clear tonight.
-8d366892-579a-4aba-8be3-f1fe14f23c7f	sun	mặt trời	/sʌn/	The sun is very hot today.
-983a8ab4-6c22-44a0-88f6-a1f6e3cba28e	moon	mặt trăng	/mun/	The moon is full.
-f6e99fd6-9f31-467a-b5e1-667251378a59	star	ngôi sao	/stɑr/	I can see one bright star.
-a1f576c1-7896-4361-a7a6-810c4e892d56	planet	hành tinh	/ˈplænət/	Mars is a red planet.
-aa91ab8e-ea08-4ef8-8215-ea4d1677438f	universe	vũ trụ	/ˈjunəvɝs/	The universe is huge.
-abde002e-e0f6-40f3-b09c-4ef650b5d30d	space	không gian, vũ trụ	/speɪs/	He dreams of going to space.
-9cda114d-7224-4560-aaba-b5cfa41ffe75	rain	mưa	/reɪn/	The rain started at noon.
-b4b6c81b-fe53-48f4-be4e-a3c48b341f64	snow	tuyết	/snoʊ/	Snow covered the mountain.
-34964066-d594-4538-aeb1-7ad8e7e29f80	storm	cơn bão	/stɔrm/	A storm is coming.
-72466d13-590e-4234-aeeb-698fda84573b	thunder	tiếng sấm	/ˈθʌndɚ/	The thunder woke me up.
-1cd72082-cabd-47a3-a106-678e54ff365d	lightning	tia chớp	/ˈlaɪtnɪŋ/	Lightning lit up the sky.
-af987393-948e-4b67-94e4-3076dd107593	rainbow	cầu vồng	/ˈreɪnboʊ/	Look at that rainbow!
-0b063b68-b1b1-4f3a-8738-ebf7aaa4a89c	fog	sương mù	/fɑɡ/	The fog is thick this morning.
-70789c10-bfd1-4bdc-b80f-68518f785c4b	frost	sương giá	/frɔst/	Frost killed the young plants.
-16cd7db0-b593-419a-ba38-e04aa8b612b9	ice	băng, đá lạnh	/aɪs/	The lake turned to ice.
-9fe98d3b-6e37-4986-a779-6e6e0990e0b3	weather	thời tiết	/ˈwɛðɚ/	The weather is nice today.
-2ef06e63-efff-4def-b903-d7de11898f5d	climate	khí hậu	/ˈklaɪmət/	The climate here is warm.
-92cc7e4a-7c30-467e-9974-5bda5af071d2	temperature	nhiệt độ	/ˈtɛmprətʃɚ/	The temperature is rising.
-39019e9c-f6bd-4edf-8354-6616c40db806	season	mùa	/ˈsizən/	Which season do you like best?
-5f6cddc7-5af3-49cc-a3fc-dad910dfd1f9	spring	mùa xuân, con suối	/sprɪŋ/	Flowers bloom in spring.
-a8b7d5c5-0a7c-4297-96b4-a23ce18dab62	summer	mùa hè	/ˈsʌmɚ/	We swim a lot in summer.
-a4bbd93b-d971-40a1-8726-1601a2bb8579	winter	mùa đông	/ˈwɪntɚ/	Winter here is short.
-947e6a92-5fab-42a3-b65d-d12ffe6d6bf7	mountain	núi	/ˈmaʊntən/	They climbed the mountain.
-bbd220ba-7126-49c3-923b-9cce358a73ce	hill	đồi	/hɪl/	The house is on a hill.
-87dde825-f8c4-49cb-91d7-bd72b734b430	valley	thung lũng	/ˈvæli/	A village lies in the valley.
-e2728e5f-023c-40a6-afee-83609f2047c6	river	con sông	/ˈrɪvɚ/	The river flows to the sea.
-a757a7dc-da37-4622-8e82-800e12961c5f	lake	hồ	/leɪk/	We fished on the lake.
-ded942f9-eef8-4567-a62c-60ca0b854c36	pond	ao	/pɑnd/	There are fish in the pond.
-a3607883-f27a-420e-95a4-6762295f9c22	waterfall	thác nước	/ˈwɔtɚfɔl/	The waterfall is very loud.
-5ce667b3-92a7-433a-8f88-45fa6c6fee22	ocean	đại dương	/ˈoʊʃən/	Whales live in the ocean.
-90b8a2bc-2361-4757-a869-345af4989488	sea	biển	/si/	The sea is calm today.
-2d40bf7b-9046-4623-8045-55161886b754	beach	bãi biển	/bitʃ/	We played on the beach.
-e7b43431-e407-453a-831a-bc6c2cb2bfc2	coast	bờ biển	/koʊst/	They drove along the coast.
-cd094c37-8547-4bcb-881b-afeb4572f59a	island	hòn đảo	/ˈaɪlənd/	Phu Quoc is a large island.
-341321bd-af70-4bfc-b9aa-1cc75aa89351	forest	khu rừng	/ˈfɔrəst/	Many birds live in the forest.
-f479e8c7-d94f-41be-8d6f-eaa34c37af31	jungle	rừng rậm	/ˈdʒʌŋɡəl/	Tigers hide in the jungle.
-5b26f16a-23a9-4061-885e-58581c294b49	meadow	đồng cỏ	/ˈmɛdoʊ/	Cows rest in the meadow.
-994237ea-486c-4c76-9e1c-a4e8e03a04e0	field	cánh đồng	/fild/	Farmers work in the field.
-4151494a-f878-463b-b157-cadde3c51272	farm	nông trại	/fɑrm/	My uncle has a farm.
-4bad1bf7-bf9f-4fd1-ae7a-b9397844540d	soil	đất trồng	/sɔɪl/	This soil is very rich.
-eef67b77-25bc-4b22-8550-654ae9fb2752	sand	cát	/sænd/	The sand is warm.
-8a205a60-8353-4ca5-a680-3c88504fce63	rock	tảng đá	/rɑk/	We sat on a big rock.
-77407dac-f827-40ff-a10a-270fe963afcb	stone	hòn đá	/stoʊn/	He threw a stone into the pond.
-44fb4b75-7826-4bf8-93d1-80be870bf971	cave	hang động	/keɪv/	The cave is dark and cool.
-325c3f11-7476-4490-a90e-50965d9ed62a	cliff	vách đá	/klɪf/	Don't stand near the cliff.
-4891c67b-b879-45e3-9adf-5015148ebbe8	volcano	núi lửa	/vɑlˈkeɪnoʊ/	The volcano is still active.
-96c22c84-089f-42b2-aeb3-1cafd51e01b3	earthquake	động đất	/ˈɝθkweɪk/	The earthquake shook the city.
-46b32826-6fd7-4cdb-a8c3-ceb62477c3e2	flood	lũ lụt	/flʌd/	The flood damaged many homes.
-82cc432f-d098-41e6-a821-6516b6285951	hurricane	bão lớn	/ˈhɝəkeɪn/	The hurricane hit the coast.
-d4b72632-542c-4b80-af9a-2cd864c152a8	tornado	lốc xoáy	/tɔrˈneɪdoʊ/	A tornado crossed the field.
-29595a18-fb14-4bdc-8060-94648c5c6b9e	tree	cái cây	/tri/	We sat under a tree.
-f3438f83-598f-4fdc-a19a-c847db237564	leaf	chiếc lá	/lif/	A yellow leaf fell down.
-f5cbda4b-4ce1-47ae-a0ec-9bbd88c37986	root	rễ cây	/rut/	The root goes deep into the ground.
-001cd378-9202-44c6-8a3f-57bb27338af3	trunk	thân cây	/trʌŋk/	The trunk is very thick.
-8517c6f4-14ba-4a94-bd6c-a3b66a9a813c	flower	bông hoa	/ˈflaʊɚ/	She picked a flower.
-6a734e6e-046c-41bd-87d4-c409bd527b72	grass	cỏ	/ɡræs/	The grass is wet.
-4e7d9a00-081f-43ba-af87-a287d6b0fb37	bush	bụi cây	/bʊʃ/	A bird hid in the bush.
-24b60cf0-591a-459f-bce1-f1cb8ac58ff4	seed	hạt giống	/sid/	Plant the seed in spring.
-b40b42b4-2f2a-43db-b92e-9454eeb891c6	bamboo	cây tre	/bæmˈbu/	Bamboo grows very fast.
-08c5254d-9b2b-4188-b771-7a449f30e19b	cactus	cây xương rồng	/ˈkæktəs/	A cactus needs little water.
-0fe77071-5335-4d8b-bf68-340aa3437bf5	moss	rêu	/mɔs/	Moss covers the old wall.
-ca6dfb22-fd7f-43de-98ce-ab42454c4ec0	animal	động vật	/ˈænəməl/	What is your favorite animal?
-aba454eb-759a-4d8a-a048-44a11e130082	mammal	động vật có vú	/ˈmæməl/	A whale is a mammal.
-b23726bd-0762-41b3-bfca-195cd5e45b94	bird	con chim	/bɝd/	A bird is singing.
-71087cce-f353-4a9b-9067-13a59a9c4a05	insect	côn trùng	/ˈɪnsɛkt/	An ant is a small insect.
-b3df1323-15fc-4da9-990f-64067ee8d6de	dog	con chó	/dɔɡ/	The dog is barking.
-1e854c73-d984-4a11-9306-24d6af0135ed	cat	con mèo	/kæt/	Our cat sleeps all day.
-64acd73c-0660-40a7-bf91-a64168a55048	horse	con ngựa	/hɔrs/	She can ride a horse.
-555c624c-f4bd-4306-986d-5c7dbe0e4710	cow	con bò	/kaʊ/	The cow is eating grass.
-5b11f9d2-2f0d-4f8a-b911-f16ca3fb5827	buffalo	con trâu	/ˈbʌfəloʊ/	The buffalo works in the field.
-20257fda-6bf9-4d57-83e6-53d6fef92031	pig	con lợn	/pɪɡ/	The farmer feeds the pig.
-825b6e1c-b364-4018-b394-edbd75486ffa	sheep	con cừu	/ʃip/	The sheep has thick wool.
-79f1f56c-5a5c-40d9-af70-f0d87711fa52	goat	con dê	/ɡoʊt/	A goat climbed the rocks.
-0c0b09c4-22cb-47bc-88af-4b4c08d4071d	rabbit	con thỏ	/ˈræbət/	The rabbit has long ears.
-d84bc6c2-ce06-43ae-8f20-799ed15155ae	monkey	con khỉ	/ˈmʌŋki/	The monkey stole my banana.
-ab974cef-7f71-46a1-8068-3cb978fb570e	tiger	con hổ	/ˈtaɪɡɚ/	The tiger is a big cat.
-05445dd7-4bf3-47ae-b2db-21ab79427100	lion	sư tử	/ˈlaɪən/	The lion roared loudly.
-6fe391ef-a8e7-434d-a8cb-dc66f7cf055e	bear	con gấu	/bɛr/	A bear lives in that forest.
-44122a60-cd5a-466d-812d-6b2988f588fc	wolf	chó sói	/wʊlf/	The wolf howled at night.
-3e3baf67-fc04-4bbe-96a1-d0f841627c6a	fox	con cáo	/fɑks/	A fox ran across the road.
-fe5b037a-abd9-4b19-af91-6a4f170ba806	deer	con hươu, nai	/dɪr/	We saw a deer in the woods.
-7dc47f2c-0469-48cb-a39f-e366ef5d93c2	giraffe	hươu cao cổ	/dʒɚˈæf/	A giraffe has a long neck.
-8e10df09-b998-46be-a740-cb1b2f9d739f	zebra	ngựa vằn	/ˈzibrə/	A zebra has black and white stripes.
-880fa33e-606f-4d24-8d70-d622e9bd3d39	panda	gấu trúc	/ˈpændə/	The panda is eating bamboo.
-d781720c-b7ed-429b-af30-c6ad7f175662	whale	cá voi	/weɪl/	A whale jumped out of the water.
-fa04bc6b-af87-4b76-949f-c22fbdaf598c	dolphin	cá heo	/ˈdɑlfən/	The dolphin is very smart.
-f4373205-9f27-46bf-bd3a-4c8f2e726bbb	shark	cá mập	/ʃɑrk/	A shark has sharp teeth.
-2564a0d9-543d-4582-83ad-f29f986590b9	turtle	con rùa	/ˈtɝtəl/	The turtle walks slowly.
-9820d22e-ee8c-4347-88f7-27017fef1fd5	frog	con ếch	/frɑɡ/	A frog jumped into the pond.
-663b8318-82a1-4ce6-9453-f93000d91e63	snake	con rắn	/sneɪk/	A snake is in the grass.
-56593146-06a8-4bdc-9f06-c9ac0fe5b022	eagle	đại bàng	/ˈiɡəl/	An eagle flew over the valley.
-f6092ea3-0234-4c7f-ba2f-55e8dc4a2db1	owl	con cú	/aʊl/	The owl hunts at night.
-109a84f7-d1a3-402c-adbb-6c76c8808493	duck	con vịt	/dʌk/	The duck swims in the pond.
-6b5a5b2d-c4da-453c-a8be-8c898fd7e21d	bee	con ong	/bi/	A bee landed on the flower.
-25efec8f-8f71-4f39-8098-68a5035214cd	ant	con kiến	/ænt/	An ant can carry heavy things.
-d35e07a0-ade6-4f87-aba7-e826b03b9026	species	loài	/ˈspiʃiz/	This species is very rare.
+id	word	meaning	ipa	example	word_class	cloze_example
+4c30d69d-267b-414c-a11e-2d67474ee2f4	nature	thiên nhiên	/ˈneɪtʃɚ/	I love walking in nature.	danh từ	We go hiking to enjoy the beauty of nature.
+6f8cca3c-f843-4473-9017-0c6a9f68fb28	environment	môi trường	/ɪnˈvaɪrənmənt/	We must protect the environment.	danh từ	Plastic waste is harmful to the environment.
+c37a4512-d4ae-4149-b8ea-c6f5cb433a73	earth	trái đất	/ɝθ/	The earth moves around the sun.	danh từ	The earth goes around the sun once a year.
+09c6fbd4-2b07-47d2-8444-40f3f927e30b	sky	bầu trời	/skaɪ/	The sky is clear tonight.	danh từ	There is not one cloud in the blue sky.
+8d366892-579a-4aba-8be3-f1fe14f23c7f	sun	mặt trời	/sʌn/	The sun is very hot today.	danh từ	The sun gives us light and warmth during the day.
+983a8ab4-6c22-44a0-88f6-a1f6e3cba28e	moon	mặt trăng	/mun/	The moon is full.	danh từ	The full moon lit up the night.
+f6e99fd6-9f31-467a-b5e1-667251378a59	star	ngôi sao	/stɑr/	I can see one bright star.	danh từ	That bright star is far bigger than it looks at night.
+a1f576c1-7896-4361-a7a6-810c4e892d56	planet	hành tinh	/ˈplænət/	Mars is a red planet.	danh từ	Mars is the fourth planet from the sun.
+aa91ab8e-ea08-4ef8-8215-ea4d1677438f	universe	vũ trụ	/ˈjunəvɝs/	The universe is huge.	danh từ	Scientists believe the universe contains billions of galaxies.
+abde002e-e0f6-40f3-b09c-4ef650b5d30d	space	không gian, vũ trụ	/speɪs/	He dreams of going to space.	danh từ	Astronauts float when they travel in space.
+9cda114d-7224-4560-aaba-b5cfa41ffe75	rain	mưa	/reɪn/	The rain started at noon.	danh từ	Take an umbrella, because the forecast says rain.
+b4b6c81b-fe53-48f4-be4e-a3c48b341f64	snow	tuyết	/snoʊ/	Snow covered the mountain.	danh từ	The children made a snowman from the fresh white snow.
+34964066-d594-4538-aeb1-7ad8e7e29f80	storm	cơn bão	/stɔrm/	A storm is coming.	danh từ	The violent storm brought strong winds and heavy showers.
+72466d13-590e-4234-aeeb-698fda84573b	thunder	tiếng sấm	/ˈθʌndɚ/	The thunder woke me up.	danh từ	The loud thunder frightened the dog after the flash.
+1cd72082-cabd-47a3-a106-678e54ff365d	lightning	tia chớp	/ˈlaɪtnɪŋ/	Lightning lit up the sky.	danh từ	The tall tree was struck by lightning.
+af987393-948e-4b67-94e4-3076dd107593	rainbow	cầu vồng	/ˈreɪnboʊ/	Look at that rainbow!	danh từ	After the shower, the rainbow showed its seven colours.
+0b063b68-b1b1-4f3a-8738-ebf7aaa4a89c	fog	sương mù	/fɑɡ/	The fog is thick this morning.	danh từ	The thick fog made it hard to see the road.
+70789c10-bfd1-4bdc-b80f-68518f785c4b	frost	sương giá	/frɔst/	Frost killed the young plants.	danh từ	In the cold morning, white frost covered the grass.
+16cd7db0-b593-419a-ba38-e04aa8b612b9	ice	băng, đá lạnh	/aɪs/	The lake turned to ice.	danh từ	Water turns into ice at zero degrees.
+9fe98d3b-6e37-4986-a779-6e6e0990e0b3	weather	thời tiết	/ˈwɛðɚ/	The weather is nice today.	danh từ	The weather is sunny and warm, perfect for a picnic.
+2ef06e63-efff-4def-b903-d7de11898f5d	climate	khí hậu	/ˈklaɪmət/	The climate here is warm.	danh từ	Vietnam has a hot and humid tropical climate.
+92cc7e4a-7c30-467e-9974-5bda5af071d2	temperature	nhiệt độ	/ˈtɛmprətʃɚ/	The temperature is rising.	danh từ	The temperature dropped to five degrees last night.
+39019e9c-f6bd-4edf-8354-6616c40db806	season	mùa	/ˈsizən/	Which season do you like best?	danh từ	Autumn is my favourite season of the year.
+5f6cddc7-5af3-49cc-a3fc-dad910dfd1f9	spring	mùa xuân, con suối	/sprɪŋ/	Flowers bloom in spring.	danh từ	Flowers begin to bloom in spring, after winter ends.
+a8b7d5c5-0a7c-4297-96b4-a23ce18dab62	summer	mùa hè	/ˈsʌmɚ/	We swim a lot in summer.	danh từ	We swim a lot in summer because it is so hot.
+a4bbd93b-d971-40a1-8726-1601a2bb8579	winter	mùa đông	/ˈwɪntɚ/	Winter here is short.	danh từ	Bears sleep through the cold winter.
+947e6a92-5fab-42a3-b65d-d12ffe6d6bf7	mountain	núi	/ˈmaʊntən/	They climbed the mountain.	danh từ	It took us two days to climb to the top of the mountain.
+bbd220ba-7126-49c3-923b-9cce358a73ce	hill	đồi	/hɪl/	The house is on a hill.	danh từ	The house stands on a low hill overlooking the fields.
+87dde825-f8c4-49cb-91d7-bd72b734b430	valley	thung lũng	/ˈvæli/	A village lies in the valley.	danh từ	The village lies in a green valley between two mountains.
+e2728e5f-023c-40a6-afee-83609f2047c6	river	con sông	/ˈrɪvɚ/	The river flows to the sea.	danh từ	The Mekong is a long river that flows to the sea.
+a757a7dc-da37-4622-8e82-800e12961c5f	lake	hồ	/leɪk/	We fished on the lake.	danh từ	We rowed across the calm lake surrounded by land.
+ded942f9-eef8-4567-a62c-60ca0b854c36	pond	ao	/pɑnd/	There are fish in the pond.	danh từ	Ducks swim in the small pond behind our house.
+a3607883-f27a-420e-95a4-6762295f9c22	waterfall	thác nước	/ˈwɔtɚfɔl/	The waterfall is very loud.	danh từ	The waterfall drops fifty metres from the cliff.
+5ce667b3-92a7-433a-8f88-45fa6c6fee22	ocean	đại dương	/ˈoʊʃən/	Whales live in the ocean.	danh từ	The Pacific is the largest ocean on Earth.
+90b8a2bc-2361-4757-a869-345af4989488	sea	biển	/si/	The sea is calm today.	danh từ	The fishermen went out to sea in their boats.
+2d40bf7b-9046-4623-8045-55161886b754	beach	bãi biển	/bitʃ/	We played on the beach.	danh từ	We built sandcastles on the beach.
+e7b43431-e407-453a-831a-bc6c2cb2bfc2	coast	bờ biển	/koʊst/	They drove along the coast.	danh từ	Many fishing villages lie along the coast.
+cd094c37-8547-4bcb-881b-afeb4572f59a	island	hòn đảo	/ˈaɪlənd/	Phu Quoc is a large island.	danh từ	The island is surrounded by water on all sides.
+341321bd-af70-4bfc-b9aa-1cc75aa89351	forest	khu rừng	/ˈfɔrəst/	Many birds live in the forest.	danh từ	Many animals live among the trees in the forest.
+f479e8c7-d94f-41be-8d6f-eaa34c37af31	jungle	rừng rậm	/ˈdʒʌŋɡəl/	Tigers hide in the jungle.	danh từ	The thick tropical jungle is hot, wet and full of vines.
+5b26f16a-23a9-4061-885e-58581c294b49	meadow	đồng cỏ	/ˈmɛdoʊ/	Cows rest in the meadow.	danh từ	Cows graze in the meadow full of grass and wild flowers.
+994237ea-486c-4c76-9e1c-a4e8e03a04e0	field	cánh đồng	/fild/	Farmers work in the field.	danh từ	The farmer is ploughing the field before planting.
+4151494a-f878-463b-b157-cadde3c51272	farm	nông trại	/fɑrm/	My uncle has a farm.	danh từ	My uncle raises pigs and chickens on his farm.
+4bad1bf7-bf9f-4fd1-ae7a-b9397844540d	soil	đất trồng	/sɔɪl/	This soil is very rich.	danh từ	Rich soil helps crops grow well.
+eef67b77-25bc-4b22-8550-654ae9fb2752	sand	cát	/sænd/	The sand is warm.	danh từ	The children dug in the warm sand with their spades.
+8a205a60-8353-4ca5-a680-3c88504fce63	rock	tảng đá	/rɑk/	We sat on a big rock.	danh từ	A huge rock fell from the mountain and blocked the road.
+77407dac-f827-40ff-a10a-270fe963afcb	stone	hòn đá	/stoʊn/	He threw a stone into the pond.	danh từ	He picked up a small stone and threw it into the water.
+44fb4b75-7826-4bf8-93d1-80be870bf971	cave	hang động	/keɪv/	The cave is dark and cool.	danh từ	Bats sleep in the dark cave inside the mountain.
+325c3f11-7476-4490-a90e-50965d9ed62a	cliff	vách đá	/klɪf/	Don't stand near the cliff.	danh từ	Do not stand too close to the edge of the cliff.
+4891c67b-b879-45e3-9adf-5015148ebbe8	volcano	núi lửa	/vɑlˈkeɪnoʊ/	The volcano is still active.	danh từ	The volcano erupted and hot lava flowed down its sides.
+96c22c84-089f-42b2-aeb3-1cafd51e01b3	earthquake	động đất	/ˈɝθkweɪk/	The earthquake shook the city.	danh từ	The earthquake shook the ground and cracked many buildings.
+46b32826-6fd7-4cdb-a8c3-ceb62477c3e2	flood	lũ lụt	/flʌd/	The flood damaged many homes.	danh từ	After days of heavy rain, the flood covered the streets.
+82cc432f-d098-41e6-a821-6516b6285951	hurricane	bão lớn	/ˈhɝəkeɪn/	The hurricane hit the coast.	danh từ	The hurricane formed over the ocean and hit the coast with fierce winds.
+d4b72632-542c-4b80-af9a-2cd864c152a8	tornado	lốc xoáy	/tɔrˈneɪdoʊ/	A tornado crossed the field.	danh từ	The spinning tornado lifted the roof off the house.
+29595a18-fb14-4bdc-8060-94648c5c6b9e	tree	cái cây	/tri/	We sat under a tree.	danh từ	The birds built a nest in the tall tree.
+f3438f83-598f-4fdc-a19a-c847db237564	leaf	chiếc lá	/lif/	A yellow leaf fell down.	danh từ	A yellow leaf fell from the branch.
+f5cbda4b-4ce1-47ae-a0ec-9bbd88c37986	root	rễ cây	/rut/	The root goes deep into the ground.	danh từ	Each root draws water from the soil to feed the plant.
+001cd378-9202-44c6-8a3f-57bb27338af3	trunk	thân cây	/trʌŋk/	The trunk is very thick.	danh từ	The tree trunk is so thick that I cannot put my arms around it.
+8517c6f4-14ba-4a94-bd6c-a3b66a9a813c	flower	bông hoa	/ˈflaʊɚ/	She picked a flower.	danh từ	The bee landed on a bright yellow flower.
+6a734e6e-046c-41bd-87d4-c409bd527b72	grass	cỏ	/ɡræs/	The grass is wet.	danh từ	The sheep are eating the green grass.
+4e7d9a00-081f-43ba-af87-a287d6b0fb37	bush	bụi cây	/bʊʃ/	A bird hid in the bush.	danh từ	A rabbit hid under the low bush.
+24b60cf0-591a-459f-bce1-f1cb8ac58ff4	seed	hạt giống	/sid/	Plant the seed in spring.	danh từ	Plant the seed in the soil and water it daily.
+b40b42b4-2f2a-43db-b92e-9454eeb891c6	bamboo	cây tre	/bæmˈbu/	Bamboo grows very fast.	danh từ	Pandas spend hours chewing bamboo.
+08c5254d-9b2b-4188-b771-7a449f30e19b	cactus	cây xương rồng	/ˈkæktəs/	A cactus needs little water.	danh từ	The cactus can live in the desert with very little water.
+0fe77071-5335-4d8b-bf68-340aa3437bf5	moss	rêu	/mɔs/	Moss covers the old wall.	danh từ	Soft green moss grows on the wet stones.
+ca6dfb22-fd7f-43de-98ce-ab42454c4ec0	animal	động vật	/ˈænəməl/	What is your favorite animal?	danh từ	The elephant is the largest animal living on land.
+aba454eb-759a-4d8a-a048-44a11e130082	mammal	động vật có vú	/ˈmæməl/	A whale is a mammal.	danh từ	The whale is one mammal that lives in water and feeds its young with milk.
+b23726bd-0762-41b3-bfca-195cd5e45b94	bird	con chim	/bɝd/	A bird is singing.	danh từ	A small bird was singing in the tree.
+71087cce-f353-4a9b-9067-13a59a9c4a05	insect	côn trùng	/ˈɪnsɛkt/	An ant is a small insect.	danh từ	Every insect, such as the ant, has six legs.
+b3df1323-15fc-4da9-990f-64067ee8d6de	dog	con chó	/dɔɡ/	The dog is barking.	danh từ	The dog barked and wagged its tail when I came home.
+1e854c73-d984-4a11-9306-24d6af0135ed	cat	con mèo	/kæt/	Our cat sleeps all day.	danh từ	The cat purred and then chased a mouse.
+64acd73c-0660-40a7-bf91-a64168a55048	horse	con ngựa	/hɔrs/	She can ride a horse.	danh từ	She rode the horse across the field.
+555c624c-f4bd-4306-986d-5c7dbe0e4710	cow	con bò	/kaʊ/	The cow is eating grass.	danh từ	The farmer milks the cow every morning.
+5b11f9d2-2f0d-4f8a-b911-f16ca3fb5827	buffalo	con trâu	/ˈbʌfəloʊ/	The buffalo works in the field.	danh từ	The buffalo pulls the plough through the muddy rice field.
+20257fda-6bf9-4d57-83e6-53d6fef92031	pig	con lợn	/pɪɡ/	The farmer feeds the pig.	danh từ	The fat pig rolled happily in the mud.
+825b6e1c-b364-4018-b394-edbd75486ffa	sheep	con cừu	/ʃip/	The sheep has thick wool.	danh từ	The farmer cut the thick wool from the sheep.
+79f1f56c-5a5c-40d9-af70-f0d87711fa52	goat	con dê	/ɡoʊt/	A goat climbed the rocks.	danh từ	The goat with small horns climbed up the rocks.
+0c0b09c4-22cb-47bc-88af-4b4c08d4071d	rabbit	con thỏ	/ˈræbət/	The rabbit has long ears.	danh từ	The rabbit has long ears and hops quickly.
+d84bc6c2-ce06-43ae-8f20-799ed15155ae	monkey	con khỉ	/ˈmʌŋki/	The monkey stole my banana.	danh từ	The monkey swung from branch to branch with a banana.
+ab974cef-7f71-46a1-8068-3cb978fb570e	tiger	con hổ	/ˈtaɪɡɚ/	The tiger is a big cat.	danh từ	The tiger is a large cat with orange fur and black stripes.
+05445dd7-4bf3-47ae-b2db-21ab79427100	lion	sư tử	/ˈlaɪən/	The lion roared loudly.	danh từ	The male lion has a thick mane and a loud roar.
+6fe391ef-a8e7-434d-a8cb-dc66f7cf055e	bear	con gấu	/bɛr/	A bear lives in that forest.	danh từ	The big brown bear caught a fish in the river.
+44122a60-cd5a-466d-812d-6b2988f588fc	wolf	chó sói	/wʊlf/	The wolf howled at night.	danh từ	The wolf howled at night to call the rest of the pack.
+3e3baf67-fc04-4bbe-96a1-d0f841627c6a	fox	con cáo	/fɑks/	A fox ran across the road.	danh từ	The clever red fox with a bushy tail stole a hen.
+fe5b037a-abd9-4b19-af91-6a4f170ba806	deer	con hươu, nai	/dɪr/	We saw a deer in the woods.	danh từ	The shy deer with antlers ran into the woods.
+7dc47f2c-0469-48cb-a39f-e366ef5d93c2	giraffe	hươu cao cổ	/dʒɚˈæf/	A giraffe has a long neck.	danh từ	The giraffe uses its long neck to eat leaves from tall trees.
+8e10df09-b998-46be-a740-cb1b2f9d739f	zebra	ngựa vằn	/ˈzibrə/	A zebra has black and white stripes.	danh từ	The zebra looks like a horse with black and white stripes.
+880fa33e-606f-4d24-8d70-d622e9bd3d39	panda	gấu trúc	/ˈpændə/	The panda is eating bamboo.	danh từ	The panda is a black and white bear from China.
+d781720c-b7ed-429b-af30-c6ad7f175662	whale	cá voi	/weɪl/	A whale jumped out of the water.	danh từ	The blue whale is the biggest creature in the ocean.
+fa04bc6b-af87-4b76-949f-c22fbdaf598c	dolphin	cá heo	/ˈdɑlfən/	The dolphin is very smart.	danh từ	The friendly dolphin leapt out of the sea and clicked.
+f4373205-9f27-46bf-bd3a-4c8f2e726bbb	shark	cá mập	/ʃɑrk/	A shark has sharp teeth.	danh từ	The shark has sharp teeth and a fin above the water.
+2564a0d9-543d-4582-83ad-f29f986590b9	turtle	con rùa	/ˈtɝtəl/	The turtle walks slowly.	danh từ	The turtle pulled its head into its hard shell.
+9820d22e-ee8c-4347-88f7-27017fef1fd5	frog	con ếch	/frɑɡ/	A frog jumped into the pond.	danh từ	The green frog jumped into the pond and croaked.
+663b8318-82a1-4ce6-9453-f93000d91e63	snake	con rắn	/sneɪk/	A snake is in the grass.	danh từ	The long snake slid silently through the grass.
+56593146-06a8-4bdc-9f06-c9ac0fe5b022	eagle	đại bàng	/ˈiɡəl/	An eagle flew over the valley.	danh từ	The eagle soared high and spotted its prey with sharp eyes.
+f6092ea3-0234-4c7f-ba2f-55e8dc4a2db1	owl	con cú	/aʊl/	The owl hunts at night.	danh từ	The owl hunts at night and turns its head almost all the way round.
+109a84f7-d1a3-402c-adbb-6c76c8808493	duck	con vịt	/dʌk/	The duck swims in the pond.	danh từ	The mother duck quacked and led her ducklings to the water.
+6b5a5b2d-c4da-453c-a8be-8c898fd7e21d	bee	con ong	/bi/	A bee landed on the flower.	danh từ	While it was collecting nectar, that bee stung me.
+25efec8f-8f71-4f39-8098-68a5035214cd	ant	con kiến	/ænt/	An ant can carry heavy things.	danh từ	The tiny ant carried a crumb back to its nest.
+d35e07a0-ade6-4f87-aba7-e826b03b9026	species	loài	/ˈspiʃiz/	This species is very rare.	danh từ	This rare species of bird is found only in our country.

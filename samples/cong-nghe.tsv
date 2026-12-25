@@ -1,101 +1,101 @@
-id	word	meaning	ipa	example
-2ea7ab56-20f1-4dd7-9d8b-7a9cbbc6ec91	computer	máy vi tính	/kəmˈpjutɚ/	My computer is very slow.
-be20ff1c-83ab-4775-8252-2e2b4a43f94e	laptop	máy tính xách tay	/ˈlæptɑp/	She takes her laptop everywhere.
-5a61680f-731a-4352-96fc-850d2324dee7	keyboard	bàn phím	/ˈkibɔrd/	This keyboard is very quiet.
-c34ad094-39fd-4581-ad7c-2450c6a121ea	mouse	chuột máy tính, con chuột	/maʊs/	Click the left mouse button.
-a5a7b526-447b-4ad9-8089-bc95442a3b04	screen	màn hình	/skrin/	The screen is too bright.
-b164828c-d906-409e-8e08-9e26b0114249	camera	máy ảnh	/ˈkæmɚə/	He bought a new camera.
-d39f5d8c-b92c-4c33-aa4f-59211713371a	phone	điện thoại	/foʊn/	My phone is out of power.
-06d3598a-19fc-468c-991b-d47ee75ec0e2	television	ti-vi	/ˈtɛləvɪʒən/	We watch television after dinner.
-3279a10b-3a44-4717-bd62-f51d8a61c581	radio	đài, ra-đi-ô	/ˈreɪdioʊ/	I heard it on the radio.
-02ba939b-cc8a-4abd-bb13-205a9af2a51c	speaker	loa	/ˈspikɚ/	The speaker is very loud.
-2365c68d-616f-4390-865e-08490ae55829	battery	pin	/ˈbætɚi/	The battery is almost empty.
-61f84b23-42b5-47fd-b591-a81913570f68	cable	dây cáp	/ˈkeɪbəl/	Plug the cable into the laptop.
-5d40796c-2ac7-4a3a-9b58-f80781c16012	wire	dây điện	/ˈwaɪɚ/	Do not touch that wire.
-1cfb1b38-8c0f-4fc6-b31d-c7f28755bfd9	internet	mạng in-tơ-nét	/ˈɪntɚnɛt/	The internet is down today.
-a78dd26a-a74d-41cd-a101-740437c13e94	network	mạng lưới	/ˈnɛtwɝk/	The office network is secure.
-2f5899e8-7a86-4c68-b1ac-2644ef6354d9	software	phần mềm	/ˈsɔftwɛr/	Install the latest software.
-8f4f0627-fee6-42be-8cda-c7fe8a8a7b00	hardware	phần cứng	/ˈhɑrdwɛr/	The problem is in the hardware.
-5422eda7-8a91-4b1a-abd3-cc68188af044	program	chương trình	/ˈproʊɡræm/	This program edits photos.
-1f60b21a-a1a0-4b20-9792-12058555d3a5	application	ứng dụng, đơn xin	/æpləˈkeɪʃən/	Open the application again.
-afa028aa-33e4-4248-aed7-ae65c276eac5	login	đăng nhập	/ˈlɔɡɪn/	I forgot my login details.
-a3cbe2d3-d057-4193-a0eb-db8c945df1fd	download	tải xuống	/ˈdaʊnloʊd/	You can download the file here.
-949cf786-133e-4b34-9745-edae26042482	update	cập nhật	/əpˈdeɪt/	Please update your phone.
-38ff9d8a-2790-4648-a1a0-226fd51b4e73	delete	xóa	/dɪˈlit/	Do not delete that folder.
-698cefe1-21e0-4760-81ab-adb32d55e84a	save	lưu lại, tiết kiệm	/seɪv/	Save your work often.
-caf39178-3e66-474b-af2e-21d4f25a6d88	print	in ra	/prɪnt/	Can you print this page?
-6ee26368-ece8-40cd-9c4b-8369cf13d271	scan	quét	/skæn/	Scan the code with your phone.
-bed6d270-34f4-4a6c-a0c4-188b205cc0f2	search	tìm kiếm	/sɝtʃ/	Search for the word online.
-6743d98e-887b-47e0-a221-1119475eccbe	browse	lướt xem	/braʊz/	I like to browse the web.
-61d0aa98-7dc9-4551-9ab3-22a62caa44f1	link	đường liên kết	/lɪŋk/	Send me the link.
-e82cef50-6e15-40d6-9090-b4d47064c14a	icon	biểu tượng	/ˈaɪkɑn/	Tap the camera icon.
-8d8d2fcb-557d-47d7-9265-9641376d90ef	memory	bộ nhớ, trí nhớ	/ˈmɛmɚi/	This phone has more memory.
-4fafacc3-453e-4162-9a6b-bfb215e3dabc	disk	ổ đĩa	/dɪsk/	The disk is full.
-ce43a39d-4adf-422d-966e-8a4589973725	storage	dung lượng lưu trữ	/ˈstɔrədʒ/	I need more storage space.
-69dafc9d-4769-4b94-96bf-fe02ce3fc413	chip	vi mạch	/tʃɪp/	Each card has a small chip.
-f6e48e83-3319-4fbb-8ee3-7a57a44a102d	circuit	mạch điện	/ˈsɝkət/	The circuit is broken.
-c0a0848b-4e77-4591-91ed-ddecb77b180f	signal	tín hiệu	/ˈsɪɡnəl/	There is no signal here.
-a56ff64e-7b04-4ee7-8f60-5427296a7f9c	antenna	ăng-ten	/ænˈtɛnə/	The antenna is on the roof.
-82d44c55-217f-4720-b627-19059b567cd6	robot	người máy	/ˈroʊbɑt/	The robot cleans the floor.
-13d9a1f7-9615-48db-b576-90b434ce0a11	machine	máy móc	/məˈʃin/	This machine makes coffee.
-4c605b5e-b6a8-45a4-a12a-6c34b679316b	engine	động cơ	/ˈɛndʒən/	The engine is running.
-d7137f6b-b7b7-4199-80b3-122788bdecae	motor	mô-tơ	/ˈmoʊtɚ/	A small motor turns the fan.
-2fbd7dd6-c0bd-4850-b30d-9df3b58dfff7	device	thiết bị	/dɪˈvaɪs/	Switch off every device.
-a34246de-51ad-40db-aba7-7e3a5ef16cf6	gadget	đồ công nghệ nhỏ	/ˈɡædʒət/	He loves buying new gadgets.
-0ad74019-deef-4f82-9d73-a8546cd611e2	digital	kỹ thuật số	/ˈdɪdʒətəl/	I use a digital camera.
-d80e8093-4057-4582-b178-17ecefaeb7f0	electronic	điện tử	/ɪlɛkˈtrɑnɪk/	They sell electronic goods.
-51d8a901-e973-432d-9c3d-77b74b1f1077	electric	chạy bằng điện	/ɪˈlɛktrɪk/	She drives an electric car.
-63268d02-3911-46b1-b408-5fd5f2c7b13f	electricity	điện năng	/ɪlɛkˈtrɪsəti/	The village now has electricity.
-23f409b7-7a2b-41d2-8038-3ce3dbb8e672	power	nguồn điện, sức mạnh	/ˈpaʊɚ/	The power went out last night.
-52ca1667-aa9b-4ecf-923b-488ef9373308	energy	năng lượng	/ˈɛnɚdʒi/	We should save energy.
-c6334777-49b8-47b5-8be4-153f21797515	solar	thuộc về mặt trời	/ˈsoʊlɚ/	We use solar panels.
-31d50225-f331-4fce-8a11-bcd094047c1b	nuclear	hạt nhân	/ˈnukliɚ/	The country has a nuclear plant.
-243d0e9d-4a02-4e1a-9dff-620459cd1647	invention	phát minh	/ɪnˈvɛnʃən/	The telephone was a great invention.
-af93cbb0-0a73-4718-8409-fd83079e0714	algorithm	thuật toán	/ˈælɡɚɪðəm/	The algorithm sorts the list.
-3e875ca2-a835-46c3-94db-c19fc7c86a13	system	hệ thống	/ˈsɪstəm/	The system needs a restart.
-f0dc8a4c-8d5f-45f4-b4f1-b14027252055	platform	nền tảng	/ˈplætfɔrm/	The video platform is free.
-c1f1bf77-8301-47b8-88a7-2fad27114310	cloud	đám mây	/klaʊd/	My photos are stored in the cloud.
-2701955d-1762-4956-878b-6012145fdf9a	online	trực tuyến	/ˈɔnlaɪn/	I study English online.
-cd3a10ee-aa29-48b3-a8fa-b2728bb02eae	wireless	không dây	/ˈwaɪrlɪs/	These are wireless headphones.
-7294fd23-e39c-4fa3-8884-2a2547e5c6cf	message	tin nhắn	/ˈmɛsədʒ/	Send me a message.
-6a1febd4-e21a-4a60-ae6f-b32e03d79f27	chat	trò chuyện	/tʃæt/	We chat every evening.
-56fcf4de-dfbe-4f57-9887-943c86b7f81b	video	đoạn phim	/ˈvɪdioʊ/	This video is very funny.
-70366643-363f-4a49-9608-2304c51becad	audio	âm thanh	/ˈɑdioʊ/	The audio is not clear.
-73195473-fdd5-433c-a960-b2a553c73e52	image	hình ảnh	/ˈɪmədʒ/	The image is too small.
-454d420c-427e-4200-a677-5d24cb994274	photo	bức ảnh	/ˈfoʊtoʊ/	Take a photo of us.
-82ff9971-fee1-485c-8301-f8db7ae62ee8	button	nút bấm, cúc áo	/ˈbʌtən/	Press the red button.
-1ce94d2b-1f32-461b-ba69-0c56151aea79	browser	trình duyệt	/ˈbraʊzɚ/	Open the page in your browser.
-4936201a-efaf-4115-b5c7-4a3ae927e4de	security	bảo mật, an ninh	/sɪˈkjʊrəti/	Online security matters.
-20ac202a-487f-4c97-931f-8e3abc061842	format	định dạng	/ˈfɔrmæt/	Save it in a different format.
-20acf64c-75b7-41d0-b8fb-ab9c34515bb4	paste	dán	/peɪst/	Copy and paste the text.
-ebc32dcc-1f80-4279-bfb6-41466ba15688	reboot	khởi động lại	/riˈbut/	Try to reboot the computer.
-b9ea8383-a520-4646-af0c-804c4b909769	crash	bị treo, va chạm	/kræʃ/	The app may crash.
-97246072-6c87-43a7-b612-62e45d3028ce	bug	lỗi phần mềm, con bọ	/bʌɡ/	We fixed a bug in the code.
-8214b614-85c0-43b9-b135-ea7719f46ecd	feature	tính năng	/ˈfitʃɚ/	This feature is very useful.
-4f31ba5b-d479-44e1-9e60-b73b8309c5f4	version	phiên bản	/ˈvɝʒən/	Use the newest version.
-817e6e60-7762-485e-8e60-1a1344c0a7fa	user	người dùng	/ˈjuzɚ/	Each user needs a password.
-d38ee0d1-2836-4522-b7c7-dcb7860dd1f4	artificial	nhân tạo	/ɑrtəˈfɪʃəl/	Artificial light tires my eyes.
-fb3c509c-4e9a-412f-b4a9-fa7db1a6156b	automatic	tự động	/ɔtəˈmætɪk/	The doors are automatic.
-9f6d45a1-7c82-4d73-bc99-82e1d5c69694	manual	thủ công, sách hướng dẫn	/ˈmænjuəl/	Read the manual first.
-fca310b0-bbc4-47a5-8627-5ca33529b262	remote	từ xa, điều khiển	/rɪˈmoʊt/	He does remote work from home.
-64d3a665-7f27-43b9-9bfa-3b780995372f	telescope	kính thiên văn	/ˈtɛləskoʊp/	We saw the moon through a telescope.
-aa2f4470-fdbd-4e79-bd8c-d07e8713c4b6	microscope	kính hiển vi	/ˈmaɪkrəskoʊp/	Cells are visible under a microscope.
-109b92a6-1643-4fff-8305-d998026919af	equipment	trang thiết bị	/ɪˈkwɪpmənt/	The lab has modern equipment.
-ff4f2a9a-58e3-4e10-8c1b-453d569c4212	instrument	dụng cụ, nhạc cụ	/ˈɪnstrəmənt/	This instrument measures heat.
-2984a27a-d33a-4cdd-ae72-1627e672c63c	appliance	đồ điện gia dụng	/əˈplaɪəns/	The store sells home appliances.
-a7fd8e81-100f-4c3d-afd6-a54fee9f63dd	pump	máy bơm	/pʌmp/	The pump moves water to the field.
-837cc79e-c485-419e-8c28-1b5d9286c536	pipe	đường ống	/paɪp/	A water pipe is leaking.
-a9c560ce-329d-4a91-a9f4-64ec1f01b4fc	lens	ống kính	/lɛnz/	Clean the camera lens.
-55631eb7-a07c-4706-b4c1-46ce2850c05f	filter	bộ lọc	/ˈfɪltɚ/	Change the air filter.
-f14df675-5953-4023-ba16-de24dfc95416	current	dòng điện, hiện tại	/ˈkɝənt/	The current is very strong.
-66f62052-079b-40e0-8049-974234d2c21d	host	máy chủ, chủ nhà	/hoʊst/	The host stores our website.
-de032047-0d94-42c9-b030-ed6ab9f7d9ce	blog	nhật ký mạng	/blɔɡ/	She writes a travel blog.
-f5b50bcd-33b9-45b0-ba32-f11849bf5459	comment	bình luận	/ˈkɑmɛnt/	Leave a comment below.
-8bc30921-a848-4ac7-92ec-1b5c34c78b71	share	chia sẻ	/ʃɛr/	You can share the video.
-c93cfe1a-89c7-4175-9a4b-b2e3a06106c0	subscribe	đăng ký theo dõi	/səbˈskraɪb/	Please subscribe to our channel.
-330681f5-4da0-4a1d-8f81-2dd78b1e40c2	setting	cài đặt	/ˈsɛtɪŋ/	Check the sound setting.
-92de0065-a380-4d8b-b232-6d0ed6d1f25b	option	tùy chọn	/ˈɑpʃən/	Choose the dark mode option.
-2577cf45-e636-4881-97c9-2759ef430e09	remove	gỡ bỏ	/riˈmuv/	Remove the old app.
-32c72c87-85d0-49a6-85e1-5070fe1d2c9e	highlight	tô nổi bật	/ˈhaɪlaɪt/	Highlight the important words.
-16523521-2161-4ab8-9fee-940c1ccc281f	volume	âm lượng	/ˈvɑljum/	Turn down the volume.
-7a6e091c-d729-4c9a-8512-53538bd3d85e	digit	chữ số	/ˈdɪdʒət/	The code has six digits.
+id	word	meaning	ipa	example	word_class	cloze_example
+2ea7ab56-20f1-4dd7-9d8b-7a9cbbc6ec91	computer	máy vi tính	/kəmˈpjutɚ/	My computer is very slow.	danh từ	I turned on the computer to write my report.
+be20ff1c-83ab-4775-8252-2e2b4a43f94e	laptop	máy tính xách tay	/ˈlæptɑp/	She takes her laptop everywhere.	danh từ	She carries her laptop in her backpack to work on the train.
+5a61680f-731a-4352-96fc-850d2324dee7	keyboard	bàn phím	/ˈkibɔrd/	This keyboard is very quiet.	danh từ	He spilled coffee on the keyboard, and some keys stopped working.
+c34ad094-39fd-4581-ad7c-2450c6a121ea	mouse	chuột máy tính, con chuột	/maʊs/	Click the left mouse button.	danh từ	Move the mouse and click on the folder.
+a5a7b526-447b-4ad9-8089-bc95442a3b04	screen	màn hình	/skrin/	The screen is too bright.	danh từ	The phone screen cracked when I dropped it.
+b164828c-d906-409e-8e08-9e26b0114249	camera	máy ảnh	/ˈkæmɚə/	He bought a new camera.	danh từ	She took the picture with an expensive camera.
+d39f5d8c-b92c-4c33-aa4f-59211713371a	phone	điện thoại	/foʊn/	My phone is out of power.	danh từ	My phone rang in the middle of the lesson.
+06d3598a-19fc-468c-991b-d47ee75ec0e2	television	ti-vi	/ˈtɛləvɪʒən/	We watch television after dinner.	danh từ	We watched the football final on television.
+3279a10b-3a44-4717-bd62-f51d8a61c581	radio	đài, ra-đi-ô	/ˈreɪdioʊ/	I heard it on the radio.	danh từ	The driver turned on the car radio to hear the news.
+02ba939b-cc8a-4abd-bb13-205a9af2a51c	speaker	loa	/ˈspikɚ/	The speaker is very loud.	danh từ	Music came loudly out of the speaker on the shelf.
+2365c68d-616f-4390-865e-08490ae55829	battery	pin	/ˈbætɚi/	The battery is almost empty.	danh từ	My phone battery is almost empty, so I need to charge it.
+61f84b23-42b5-47fd-b591-a81913570f68	cable	dây cáp	/ˈkeɪbəl/	Plug the cable into the laptop.	danh từ	Connect the printer to the laptop with this cable.
+5d40796c-2ac7-4a3a-9b58-f80781c16012	wire	dây điện	/ˈwaɪɚ/	Do not touch that wire.	danh từ	A thin copper wire carries the current to the bulb.
+1cfb1b38-8c0f-4fc6-b31d-c7f28755bfd9	internet	mạng in-tơ-nét	/ˈɪntɚnɛt/	The internet is down today.	danh từ	Without the internet, I cannot send emails.
+a78dd26a-a74d-41cd-a101-740437c13e94	network	mạng lưới	/ˈnɛtwɝk/	The office network is secure.	danh từ	All the computers in the office are linked in one network.
+2f5899e8-7a86-4c68-b1ac-2644ef6354d9	software	phần mềm	/ˈsɔftwɛr/	Install the latest software.	danh từ	You must install the software before you can edit videos.
+8f4f0627-fee6-42be-8cda-c7fe8a8a7b00	hardware	phần cứng	/ˈhɑrdwɛr/	The problem is in the hardware.	danh từ	The screen and keyboard are hardware that you can touch.
+5422eda7-8a91-4b1a-abd3-cc68188af044	program	chương trình	/ˈproʊɡræm/	This program edits photos.	danh từ	He wrote this small program to sort the names automatically.
+1f60b21a-a1a0-4b20-9792-12058555d3a5	application	ứng dụng, đơn xin	/æpləˈkeɪʃən/	Open the application again.	danh từ	I installed one application on my phone to learn English.
+afa028aa-33e4-4248-aed7-ae65c276eac5	login	đăng nhập	/ˈlɔɡɪn/	I forgot my login details.	danh từ	Enter your username and password on the login page.
+a3cbe2d3-d057-4193-a0eb-db8c945df1fd	download	tải xuống	/ˈdaʊnloʊd/	You can download the file here.	động từ	You can download the file from the website to your computer.
+949cf786-133e-4b34-9745-edae26042482	update	cập nhật	/əpˈdeɪt/	Please update your phone.	động từ	Please update the app to get the newest features.
+38ff9d8a-2790-4648-a1a0-226fd51b4e73	delete	xóa	/dɪˈlit/	Do not delete that folder.	động từ	If you delete the photo, you may not get it back.
+698cefe1-21e0-4760-81ab-adb32d55e84a	save	lưu lại, tiết kiệm	/seɪv/	Save your work often.	động từ	Remember to save your work before you close the program.
+caf39178-3e66-474b-af2e-21d4f25a6d88	print	in ra	/prɪnt/	Can you print this page?	động từ	Could you print two copies of this document on paper?
+6ee26368-ece8-40cd-9c4b-8369cf13d271	scan	quét	/skæn/	Scan the code with your phone.	động từ	Please scan the code with your phone camera.
+bed6d270-34f4-4a6c-a0c4-188b205cc0f2	search	tìm kiếm	/sɝtʃ/	Search for the word online.	động từ	You can search for information by typing a few words.
+6743d98e-887b-47e0-a221-1119475eccbe	browse	lướt xem	/braʊz/	I like to browse the web.	động từ	I like to browse websites without looking for anything special.
+61d0aa98-7dc9-4551-9ab3-22a62caa44f1	link	đường liên kết	/lɪŋk/	Send me the link.	danh từ	Click on the blue link to open the page.
+e82cef50-6e15-40d6-9090-b4d47064c14a	icon	biểu tượng	/ˈaɪkɑn/	Tap the camera icon.	danh từ	Tap the small envelope icon to open your mail.
+8d8d2fcb-557d-47d7-9265-9641376d90ef	memory	bộ nhớ, trí nhớ	/ˈmɛmɚi/	This phone has more memory.	danh từ	This old computer has little memory, so it runs slowly.
+4fafacc3-453e-4162-9a6b-bfb215e3dabc	disk	ổ đĩa	/dɪsk/	The disk is full.	danh từ	The data is stored on the hard disk inside the machine.
+ce43a39d-4adf-422d-966e-8a4589973725	storage	dung lượng lưu trữ	/ˈstɔrədʒ/	I need more storage space.	danh từ	My phone has no storage left for new photos.
+69dafc9d-4769-4b94-96bf-fe02ce3fc413	chip	vi mạch	/tʃɪp/	Each card has a small chip.	danh từ	A tiny silicon chip controls the whole device.
+f6e48e83-3319-4fbb-8ee3-7a57a44a102d	circuit	mạch điện	/ˈsɝkət/	The circuit is broken.	danh từ	The electricity cannot flow if the circuit is broken.
+c0a0848b-4e77-4591-91ed-ddecb77b180f	signal	tín hiệu	/ˈsɪɡnəl/	There is no signal here.	danh từ	There is no phone signal in the mountains.
+a56ff64e-7b04-4ee7-8f60-5427296a7f9c	antenna	ăng-ten	/ænˈtɛnə/	The antenna is on the roof.	danh từ	The antenna on the roof receives television broadcasts.
+82d44c55-217f-4720-b627-19059b567cd6	robot	người máy	/ˈroʊbɑt/	The robot cleans the floor.	danh từ	The robot in the factory assembles cars without resting.
+13d9a1f7-9615-48db-b576-90b434ce0a11	machine	máy móc	/məˈʃin/	This machine makes coffee.	danh từ	This machine washes and dries clothes by itself.
+4c605b5e-b6a8-45a4-a12a-6c34b679316b	engine	động cơ	/ˈɛndʒən/	The engine is running.	danh từ	The car engine would not start this morning.
+d7137f6b-b7b7-4199-80b3-122788bdecae	motor	mô-tơ	/ˈmoʊtɚ/	A small motor turns the fan.	danh từ	A small electric motor turns the blades of the fan.
+2fbd7dd6-c0bd-4850-b30d-9df3b58dfff7	device	thiết bị	/dɪˈvaɪs/	Switch off every device.	danh từ	The smartwatch is one device that you wear on your wrist.
+a34246de-51ad-40db-aba7-7e3a5ef16cf6	gadget	đồ công nghệ nhỏ	/ˈɡædʒət/	He loves buying new gadgets.	danh từ	He loves buying every new gadget, however small or useless.
+0ad74019-deef-4f82-9d73-a8546cd611e2	digital	kỹ thuật số	/ˈdɪdʒətəl/	I use a digital camera.	tính từ	This digital clock shows the time in numbers.
+d80e8093-4057-4582-b178-17ecefaeb7f0	electronic	điện tử	/ɪlɛkˈtrɑnɪk/	They sell electronic goods.	tính từ	Please turn off every electronic device during the flight.
+51d8a901-e973-432d-9c3d-77b74b1f1077	electric	chạy bằng điện	/ɪˈlɛktrɪk/	She drives an electric car.	tính từ	His electric car runs on a battery instead of petrol.
+63268d02-3911-46b1-b408-5fd5f2c7b13f	electricity	điện năng	/ɪlɛkˈtrɪsəti/	The village now has electricity.	danh từ	The lights went out because there was no electricity.
+23f409b7-7a2b-41d2-8038-3ce3dbb8e672	power	nguồn điện, sức mạnh	/ˈpaʊɚ/	The power went out last night.	danh từ	The computer shut down when the power was cut.
+52ca1667-aa9b-4ecf-923b-488ef9373308	energy	năng lượng	/ˈɛnɚdʒi/	We should save energy.	danh từ	Wind and sunlight are clean sources of energy.
+c6334777-49b8-47b5-8be4-153f21797515	solar	thuộc về mặt trời	/ˈsoʊlɚ/	We use solar panels.	tính từ	The solar panels on the roof collect sunlight.
+31d50225-f331-4fce-8a11-bcd094047c1b	nuclear	hạt nhân	/ˈnukliɚ/	The country has a nuclear plant.	tính từ	This nuclear plant makes electricity by splitting atoms.
+243d0e9d-4a02-4e1a-9dff-620459cd1647	invention	phát minh	/ɪnˈvɛnʃən/	The telephone was a great invention.	danh từ	The light bulb was a great invention that changed daily life.
+af93cbb0-0a73-4718-8409-fd83079e0714	algorithm	thuật toán	/ˈælɡɚɪðəm/	The algorithm sorts the list.	danh từ	The algorithm follows fixed steps to sort the data.
+3e875ca2-a835-46c3-94db-c19fc7c86a13	system	hệ thống	/ˈsɪstəm/	The system needs a restart.	danh từ	The school uses an online system to record grades.
+f0dc8a4c-8d5f-45f4-b4f1-b14027252055	platform	nền tảng	/ˈplætfɔrm/	The video platform is free.	danh từ	This video platform lets anyone upload clips.
+c1f1bf77-8301-47b8-88a7-2fad27114310	cloud	đám mây	/klaʊd/	My photos are stored in the cloud.	danh từ	My photos are stored in the cloud, so I can see them anywhere.
+2701955d-1762-4956-878b-6012145fdf9a	online	trực tuyến	/ˈɔnlaɪn/	I study English online.	tính từ	Many students now take online classes from home.
+cd3a10ee-aa29-48b3-a8fa-b2728bb02eae	wireless	không dây	/ˈwaɪrlɪs/	These are wireless headphones.	tính từ	These wireless headphones have no cable at all.
+7294fd23-e39c-4fa3-8884-2a2547e5c6cf	message	tin nhắn	/ˈmɛsədʒ/	Send me a message.	danh từ	I sent her a short message to say I would be late.
+6a1febd4-e21a-4a60-ae6f-b32e03d79f27	chat	trò chuyện	/tʃæt/	We chat every evening.	động từ	We often chat on the phone for hours.
+56fcf4de-dfbe-4f57-9887-943c86b7f81b	video	đoạn phim	/ˈvɪdioʊ/	This video is very funny.	danh từ	He uploaded a funny video of his cat.
+70366643-363f-4a49-9608-2304c51becad	audio	âm thanh	/ˈɑdioʊ/	The audio is not clear.	danh từ	The video has no sound because the audio is broken.
+73195473-fdd5-433c-a960-b2a553c73e52	image	hình ảnh	/ˈɪmədʒ/	The image is too small.	danh từ	The image on the screen is blurry.
+454d420c-427e-4200-a677-5d24cb994274	photo	bức ảnh	/ˈfoʊtoʊ/	Take a photo of us.	danh từ	She showed me one photo of her family on the beach.
+82ff9971-fee1-485c-8301-f8db7ae62ee8	button	nút bấm, cúc áo	/ˈbʌtən/	Press the red button.	danh từ	Press the red button to turn off the machine.
+1ce94d2b-1f32-461b-ba69-0c56151aea79	browser	trình duyệt	/ˈbraʊzɚ/	Open the page in your browser.	danh từ	Open your web browser and type the address.
+4936201a-efaf-4115-b5c7-4a3ae927e4de	security	bảo mật, an ninh	/sɪˈkjʊrəti/	Online security matters.	danh từ	A strong password improves the security of your account.
+20ac202a-487f-4c97-931f-8e3abc061842	format	định dạng	/ˈfɔrmæt/	Save it in a different format.	động từ	If you format the disk, all the data on it will be erased.
+20acf64c-75b7-41d0-b8fb-ab9c34515bb4	paste	dán	/peɪst/	Copy and paste the text.	động từ	Copy the text and paste it into the new document.
+ebc32dcc-1f80-4279-bfb6-41466ba15688	reboot	khởi động lại	/riˈbut/	Try to reboot the computer.	động từ	If the computer freezes, reboot it and try again.
+b9ea8383-a520-4646-af0c-804c4b909769	crash	bị treo, va chạm	/kræʃ/	The app may crash.	động từ	The app tends to crash when too many files are open.
+97246072-6c87-43a7-b612-62e45d3028ce	bug	lỗi phần mềm, con bọ	/bʌɡ/	We fixed a bug in the code.	danh từ	The programmers fixed the bug that made the app close.
+8214b614-85c0-43b9-b135-ea7719f46ecd	feature	tính năng	/ˈfitʃɚ/	This feature is very useful.	danh từ	The best feature of this phone is its long battery life.
+4f31ba5b-d479-44e1-9e60-b73b8309c5f4	version	phiên bản	/ˈvɝʒən/	Use the newest version.	danh từ	The newest version of the software has more tools.
+817e6e60-7762-485e-8e60-1a1344c0a7fa	user	người dùng	/ˈjuzɚ/	Each user needs a password.	danh từ	Each user must create a password before signing in.
+d38ee0d1-2836-4522-b7c7-dcb7860dd1f4	artificial	nhân tạo	/ɑrtəˈfɪʃəl/	Artificial light tires my eyes.	tính từ	The satellite is one artificial object that people sent into space.
+fb3c509c-4e9a-412f-b4a9-fa7db1a6156b	automatic	tự động	/ɔtəˈmætɪk/	The doors are automatic.	tính từ	The shop has automatic doors that open by themselves.
+9f6d45a1-7c82-4d73-bc99-82e1d5c69694	manual	thủ công, sách hướng dẫn	/ˈmænjuəl/	Read the manual first.	danh từ	Read the user manual before using the machine.
+fca310b0-bbc4-47a5-8627-5ca33529b262	remote	từ xa, điều khiển	/rɪˈmoʊt/	He does remote work from home.	danh từ	Pass me the remote so I can change the channel.
+64d3a665-7f27-43b9-9bfa-3b780995372f	telescope	kính thiên văn	/ˈtɛləskoʊp/	We saw the moon through a telescope.	danh từ	We looked at the distant stars through the telescope.
+aa2f4470-fdbd-4e79-bd8c-d07e8713c4b6	microscope	kính hiển vi	/ˈmaɪkrəskoʊp/	Cells are visible under a microscope.	danh từ	Bacteria are so tiny that we need the microscope to see them.
+109b92a6-1643-4fff-8305-d998026919af	equipment	trang thiết bị	/ɪˈkwɪpmənt/	The lab has modern equipment.	danh từ	The gym has modern equipment for lifting and running.
+ff4f2a9a-58e3-4e10-8c1b-453d569c4212	instrument	dụng cụ, nhạc cụ	/ˈɪnstrəmənt/	This instrument measures heat.	danh từ	The thermometer is the instrument that measures temperature.
+2984a27a-d33a-4cdd-ae72-1627e672c63c	appliance	đồ điện gia dụng	/əˈplaɪəns/	The store sells home appliances.	danh từ	A washing machine is a very useful home appliance.
+a7fd8e81-100f-4c3d-afd6-a54fee9f63dd	pump	máy bơm	/pʌmp/	The pump moves water to the field.	danh từ	The pump pushes water up to the tank on the roof.
+837cc79e-c485-419e-8c28-1b5d9286c536	pipe	đường ống	/paɪp/	A water pipe is leaking.	danh từ	Water is leaking from a broken pipe under the sink.
+a9c560ce-329d-4a91-a9f4-64ec1f01b4fc	lens	ống kính	/lɛnz/	Clean the camera lens.	danh từ	Clean the camera lens or the photos will look cloudy.
+55631eb7-a07c-4706-b4c1-46ce2850c05f	filter	bộ lọc	/ˈfɪltɚ/	Change the air filter.	danh từ	The filter removes dirt from the drinking water.
+f14df675-5953-4023-ba16-de24dfc95416	current	dòng điện, hiện tại	/ˈkɝənt/	The current is very strong.	danh từ	Never touch the wire while an electric current is flowing.
+66f62052-079b-40e0-8049-974234d2c21d	host	máy chủ, chủ nhà	/hoʊst/	The host stores our website.	danh từ	The website is slow because the host server is overloaded.
+de032047-0d94-42c9-b030-ed6ab9f7d9ce	blog	nhật ký mạng	/blɔɡ/	She writes a travel blog.	danh từ	She writes her travel blog online and posts every week.
+f5b50bcd-33b9-45b0-ba32-f11849bf5459	comment	bình luận	/ˈkɑmɛnt/	Leave a comment below.	danh từ	He left a friendly comment under my photo.
+8bc30921-a848-4ac7-92ec-1b5c34c78b71	share	chia sẻ	/ʃɛr/	You can share the video.	động từ	You can share the link with your friends.
+c93cfe1a-89c7-4175-9a4b-b2e3a06106c0	subscribe	đăng ký theo dõi	/səbˈskraɪb/	Please subscribe to our channel.	động từ	Subscribe to our channel so you do not miss new videos.
+330681f5-4da0-4a1d-8f81-2dd78b1e40c2	setting	cài đặt	/ˈsɛtɪŋ/	Check the sound setting.	danh từ	Change the brightness setting if the screen hurts your eyes.
+92de0065-a380-4d8b-b232-6d0ed6d1f25b	option	tùy chọn	/ˈɑpʃən/	Choose the dark mode option.	danh từ	You can choose the dark mode option in the menu.
+2577cf45-e636-4881-97c9-2759ef430e09	remove	gỡ bỏ	/riˈmuv/	Remove the old app.	động từ	Please remove the old program before installing the new one.
+32c72c87-85d0-49a6-85e1-5070fe1d2c9e	highlight	tô nổi bật	/ˈhaɪlaɪt/	Highlight the important words.	động từ	Use a yellow pen to highlight the important words.
+16523521-2161-4ab8-9fee-940c1ccc281f	volume	âm lượng	/ˈvɑljum/	Turn down the volume.	danh từ	Turn down the volume; the music is too loud.
+7a6e091c-d729-4c9a-8512-53538bd3d85e	digit	chữ số	/ˈdɪdʒət/	The code has six digits.	danh từ	The password must contain at least one digit, such as 7.

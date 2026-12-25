@@ -1,101 +1,101 @@
-id	word	meaning	ipa	example
-389c0647-3e44-4d76-8462-9637d11d4cdb	family	gia đình	/ˈfæməli/	My family has five people.
-17e25a3e-25b9-4d48-8d6d-5bc56af5b6fb	parent	cha hoặc mẹ	/ˈpɛrənt/	Each parent must sign the form.
-8814e40b-a5d1-49d6-b00b-41b392c92fb8	mother	mẹ	/ˈmʌðɚ/	My mother is a great cook.
-623ea06f-210d-4cad-b62f-3c337e155a82	father	cha, bố	/ˈfɑðɚ/	His father works in a bank.
-8d3f7a04-22b7-45cb-8a47-2e96129b98e7	brother	anh trai, em trai	/ˈbrʌðɚ/	I have an older brother.
-c381d0a8-cac6-4e07-95af-53be772dd79b	sister	chị gái, em gái	/ˈsɪstɚ/	Her sister lives in Hanoi.
-34b585fd-bea6-4fa2-bd15-ff2303a64f66	son	con trai	/sʌn/	Their son is six years old.
-b9fc36b2-b7c2-41ad-966c-89a1f5ea6ae5	daughter	con gái	/ˈdɔtɚ/	Our daughter loves to draw.
-af1cfc7a-5322-484c-b31b-8c978f9c132a	husband	chồng	/ˈhʌzbənd/	Her husband is a doctor.
-8e3ddac7-0dd7-4013-aab9-00bb1099b467	wife	vợ	/waɪf/	He bought flowers for his wife.
-9302fe42-9a8c-4c2f-8aa2-26da0d741f31	uncle	chú, bác, cậu	/ˈʌŋkəl/	My uncle owns a small farm.
-3d65586c-b203-4a78-864e-93d32e6f9150	aunt	cô, dì, bác gái	/ænt/	Aunt Mai sent us a gift.
-a94fc923-f109-4165-8706-544d18f26074	cousin	anh chị em họ	/ˈkʌzən/	My cousin is staying with us.
-fa569c4d-2883-4d11-bee7-11c528535b0c	nephew	cháu trai	/ˈnɛfju/	She took her nephew to the zoo.
-3f78a61f-2705-4465-b85d-f74a17d34ab4	niece	cháu gái	/nis/	My niece starts school this year.
-ba7c12ba-8e54-4d7a-84c7-043d309a3ea1	grandmother	bà	/ˈɡrændmʌðɚ/	My grandmother tells wonderful stories.
-f31041e5-e2f8-43a8-968d-3b2d21aae3c1	grandfather	ông	/ˈɡrændfɑðɚ/	Grandfather reads the news every morning.
-a7941bfb-a1e8-47ed-bfaa-3491b6356160	baby	em bé	/ˈbeɪbi/	The baby is sleeping.
-52a0e482-5517-470c-b298-14dffb2a571a	child	đứa trẻ	/tʃaɪld/	Every child needs love.
-913ef77d-3888-4419-8890-509393fb81c1	twin	anh chị em sinh đôi	/twɪn/	She looks just like her twin.
-4c83946c-6e92-4d69-801e-362bf4d3d5d3	relative	họ hàng	/ˈrɛlətɪv/	A relative of mine lives abroad.
-69319524-589c-4c9b-a2ea-9c630705bbad	marriage	hôn nhân	/ˈmɛrɪdʒ/	Their marriage has lasted thirty years.
-0469f52a-e3f4-4e8d-812c-8f56f003bd16	wedding	đám cưới	/ˈwɛdɪŋ/	We are going to a wedding on Sunday.
-0d481744-be7e-4ada-ac5a-ab2b13f9d9df	birthday	sinh nhật	/ˈbɝθdeɪ/	Happy birthday to you!
-3a6a34f6-e50f-46fa-a425-3c6d4734284a	home	nhà, tổ ấm	/hoʊm/	I want to go home.
-a95a67eb-22d5-41c8-9cd1-7ca3fa1fde97	apartment	căn hộ	/əˈpɑrtmənt/	They rent an apartment near the park.
-883a00c9-bffe-4189-bc39-8a94e2f6113e	cottage	nhà nhỏ ở quê	/ˈkɑtədʒ/	We stayed in a cottage by the lake.
-26dbafc3-a26e-4539-81d8-13eafd6174dc	room	căn phòng	/rum/	This room is very bright.
-249aea40-4411-4e3b-9760-ac240c439d7e	bedroom	phòng ngủ	/ˈbɛdrum/	The house has three bedrooms.
-7ea7bdd5-729b-4d53-ac63-1495dfa46c90	bathroom	phòng tắm	/ˈbæθrum/	The bathroom is upstairs.
-4a9c4d8d-51ff-466f-b1f2-a1ece0d5824f	balcony	ban công	/ˈbælkəni/	She grows flowers on the balcony.
-8c13a88f-c833-4b9a-9c7a-28df7ce3dd0b	garage	nhà để xe	/ɡɚˈɑʒ/	Dad parked the car in the garage.
-d86ad7ee-b896-47e4-8c37-b0a99e4be0be	garden	khu vườn	/ˈɡɑrdən/	There are roses in the garden.
-b9b780b8-fe54-4b7c-976f-8005a62fd8ee	yard	sân	/jɑrd/	The kids are playing in the yard.
-ea56a6ba-0393-42e8-9d88-e71a6c7286f5	roof	mái nhà	/ruf/	The rain is hitting the roof.
-4939eaf1-1dad-4242-b96d-5c2a6edae4f1	ceiling	trần nhà	/ˈsilɪŋ/	A fan hangs from the ceiling.
-b6170fdf-36af-43d6-b99c-9f0ebfb65a55	floor	sàn nhà, tầng	/flɔr/	The floor is still wet.
-265afa36-832a-4318-b274-231bc93495e8	wall	bức tường	/wɔl/	We hung a picture on the wall.
-5744c006-6ece-4684-a044-965ef095120a	door	cửa ra vào	/dɔr/	Please close the door.
-323099f8-cd09-4b55-8fe4-bbfe09044a0a	window	cửa sổ	/ˈwɪndoʊ/	Open the window for some air.
-e99fb69c-07ef-4bd5-b095-3e43a9abab2f	stairs	cầu thang	/stɛrz/	Be careful on the stairs.
-6dd5ad09-d0ee-4f3b-8782-3a5f8ad550b6	basement	tầng hầm	/ˈbeɪsmənt/	We keep old boxes in the basement.
-812ad9a9-527c-4593-a5ad-e30ee4ee2cf4	fence	hàng rào	/fɛns/	The dog jumped over the fence.
-adb7c7b0-5d98-44b0-8fa4-86ef22a194b1	gate	cổng	/ɡeɪt/	Someone is waiting at the gate.
-9b31b5dd-e353-4eef-bbb2-5aa100864617	chimney	ống khói	/ˈtʃɪmni/	Smoke rises from the chimney.
-ae7a90c7-465f-431d-8f2d-fd0f8b35b919	furniture	đồ nội thất	/ˈfɝnɪtʃɚ/	We need new furniture.
-2e81c1a6-d343-48cf-9689-f4eadb7bc8c3	table	cái bàn	/ˈteɪbəl/	Put the plates on the table.
-4dcf41a0-f46c-4149-9c4c-7744be11d356	chair	cái ghế	/tʃɛr/	Pull up a chair and sit down.
-e5330829-e947-4cd5-a1e8-0915c1e65552	sofa	ghế sô-pha	/ˈsoʊfə/	He fell asleep on the sofa.
-2a631cc0-36ca-4bfe-9b2a-9e46bc83956c	couch	ghế dài	/kaʊtʃ/	We watched TV on the couch.
-31cc708e-e61e-41e9-a8da-53149de902ee	bed	cái giường	/bɛd/	I go to bed at eleven.
-5f7e0310-f581-4c29-a9ea-03599e86de23	pillow	cái gối	/ˈpɪloʊ/	This pillow is very soft.
-a1551f19-831f-46d2-8d9b-11553d8051a0	blanket	cái chăn	/ˈblæŋkət/	Take a warm blanket with you.
-8e8f3cba-99e0-4bbf-b5bd-818fdd6910ca	mattress	tấm nệm	/ˈmætrəs/	The new mattress is comfortable.
-feec23cf-aea8-4e36-91d6-8777923da872	sheet	ga trải giường	/ʃit/	I change the sheet every week.
-7df45669-f459-42a6-b7b0-53c1a2be6bd2	curtain	rèm cửa	/ˈkɝtən/	Draw the curtain, the sun is bright.
-72f43469-1d61-45a0-8e6c-93fd48bec90d	carpet	tấm thảm	/ˈkɑrpət/	The cat is lying on the carpet.
-fc060aa1-faf6-4b3a-a415-a116c06594dd	mirror	cái gương	/ˈmɪrɚ/	She looked at herself in the mirror.
-168515f2-dad0-433f-8d07-d72c5ccb4810	lamp	cái đèn bàn	/læmp/	Turn on the lamp, please.
-88c521e6-4c21-4158-bac7-dae4f609170b	drawer	ngăn kéo	/drɔr/	The keys are in the top drawer.
-1ce5aadb-8b69-4a0b-b036-00a19c95b177	closet	tủ âm tường	/ˈklɑzət/	Hang your coat in the closet.
-c6bb3b3e-800a-47eb-b279-40369a6e3a6d	wardrobe	tủ quần áo	/ˈwɔrdroʊb/	Her wardrobe is full of dresses.
-1eb9c021-2ecb-45ea-b1e7-c66f07a81a06	desk	bàn làm việc	/dɛsk/	My desk is next to the window.
-be66c5be-212b-4adf-9e68-5fc01c89c6bf	bench	ghế băng	/bɛntʃ/	We sat on a bench in the garden.
-8b5a2b50-b45a-480f-a4a2-da3bd52755ef	stool	ghế đẩu	/stul/	He sat on a stool in the kitchen.
-d64b97ab-9cd0-4da3-ae14-b55b4de20b6b	stove	bếp nấu	/stoʊv/	Don't leave the pot on the stove.
-495b4e05-dc7d-4c59-8856-1b8ea3cf3ff9	oven	lò nướng	/ˈʌvən/	The cake is still in the oven.
-734c4c14-b22f-489a-b990-b8f8185f0726	refrigerator	tủ lạnh	/rəˈfrɪdʒɚeɪtɚ/	Put the milk in the refrigerator.
-1b1ad8ef-d0a6-4862-a7c1-5381a8fcf266	sink	bồn rửa	/sɪŋk/	The sink is full of dishes.
-6ef10f87-152a-4d2c-b2db-4c7672544c26	faucet	vòi nước	/ˈfɔsət/	The faucet is leaking.
-53413bb5-29ca-42d7-8849-0828e47b2532	toilet	bồn cầu, nhà vệ sinh	/ˈtɔɪlət/	Where is the toilet?
-8de78d8d-a75c-480e-b56e-badf10596806	towel	khăn tắm	/ˈtaʊəl/	He dried his hair with a towel.
-2418314d-b45d-494f-b346-062b72e19657	soap	xà phòng	/soʊp/	Wash your hands with soap.
-d0217f03-05c7-4d28-85ca-84cc741dbd3b	shampoo	dầu gội	/ʃæmˈpu/	This shampoo smells nice.
-f4a589e3-86ba-4510-8e2d-53b090610fb3	toothbrush	bàn chải đánh răng	/ˈtuθbrəʃ/	Don't forget your toothbrush.
-23ac90a1-2587-4648-b2f5-4bf8ac69da70	comb	cái lược	/koʊm/	She ran a comb through her hair.
-a367b700-84cc-48eb-9363-ecdb7c529fed	broom	cái chổi	/brum/	Use the broom to clean the floor.
-23f50249-93e3-4ace-a21d-3c56211b0e56	mop	cây lau nhà	/mɑp/	The mop is behind the door.
-e6630837-be8e-4092-a3d2-3be0176f0b3b	bucket	cái xô	/ˈbʌkət/	Fill the bucket with water.
-c66cb5d2-1c10-48be-9a12-8b95588690ae	sponge	miếng bọt biển	/spʌndʒ/	Wipe the table with a sponge.
-a3ebf863-0ad7-4273-8dd4-359f674d367a	trash	rác	/træʃ/	Please take out the trash.
-d16843da-9f07-4640-b041-38278e308553	laundry	đồ giặt, việc giặt giũ	/ˈlɔndri/	I do the laundry on Saturdays.
-e87c064b-c9c8-4dde-88ef-85df52be73d4	iron	bàn là, sắt	/ˈaɪɚn/	The iron is still hot.
-5d837a2f-f70d-4fb9-b8db-a1107b0d6d1d	vacuum	máy hút bụi	/ˈvækjum/	He cleaned the carpet with a vacuum.
-a7aa3e1d-6e7c-4359-9dad-aa6835ba93bf	plate	cái đĩa	/pleɪt/	She handed me a clean plate.
-5070ddfd-aee1-40ce-a226-771909149c8e	bowl	cái bát	/boʊl/	I ate a bowl of noodles.
-24f8eee1-0ff4-4ea1-8353-f9aa9c705b57	cup	cái tách	/kʌp/	This cup is made of clay.
-2269dec0-6106-4236-9319-060b1a44288a	glass	cái ly, thủy tinh	/ɡlæs/	May I have a glass of juice?
-9e25111b-b685-4825-a573-74b5deb746f3	spoon	cái thìa	/spun/	Eat the soup with a spoon.
-d2b9769f-caac-469e-8a49-1c710fc006d8	fork	cái nĩa	/fɔrk/	He dropped his fork on the floor.
-838368c1-8f4d-433a-b34c-80f7e3735ea5	knife	con dao	/naɪf/	This knife is very sharp.
-8d8a4747-bac3-4228-a725-64cb7e0a2ade	pot	cái nồi	/pɑt/	Boil water in a big pot.
-959a6b5d-c861-4fb6-b45e-d3c3ef35c03d	pan	cái chảo	/pæn/	Heat the pan before frying.
-b69487b0-d0ab-4971-8eae-9334939125a5	kettle	ấm đun nước	/ˈkɛtəl/	The kettle is boiling.
-58e776f1-8dde-419a-ba12-834557a107e4	tray	cái khay	/treɪ/	She carried the cups on a tray.
-6da1ec0a-450d-47e9-9231-cc9e75036893	candle	cây nến	/ˈkændəl/	We lit a candle when the power went out.
-08152226-81de-415a-bcd5-accdeaec4471	clock	đồng hồ treo tường	/klɑk/	The clock shows nine.
-9410cd53-d672-488d-a53e-406200da3433	vase	bình hoa	/veɪs/	There are lilies in the vase.
-6bab0538-63fd-4902-a4ab-cc4f1b04e07d	basket	cái giỏ	/ˈbæskət/	She filled the basket with fruit.
-698b15ff-612f-474e-823d-e828b161f494	key	chìa khóa	/ki/	I can't find my key.
+id	word	meaning	ipa	example	word_class	cloze_example
+389c0647-3e44-4d76-8462-9637d11d4cdb	family	gia đình	/ˈfæməli/	My family has five people.	danh từ	There are five people in my family, including my parents and me.
+17e25a3e-25b9-4d48-8d6d-5bc56af5b6fb	parent	cha hoặc mẹ	/ˈpɛrənt/	Each parent must sign the form.	danh từ	Each parent must sign the form before the child joins the trip.
+8814e40b-a5d1-49d6-b00b-41b392c92fb8	mother	mẹ	/ˈmʌðɚ/	My mother is a great cook.	danh từ	My mother gave birth to me in this hospital.
+623ea06f-210d-4cad-b62f-3c337e155a82	father	cha, bố	/ˈfɑðɚ/	His father works in a bank.	danh từ	My father taught me to ride a bike when I was six.
+8d3f7a04-22b7-45cb-8a47-2e96129b98e7	brother	anh trai, em trai	/ˈbrʌðɚ/	I have an older brother.	danh từ	My parents have two daughters and one son, so I have one brother.
+c381d0a8-cac6-4e07-95af-53be772dd79b	sister	chị gái, em gái	/ˈsɪstɚ/	Her sister lives in Hanoi.	danh từ	The only girl among my siblings is my older sister.
+34b585fd-bea6-4fa2-bd15-ff2303a64f66	son	con trai	/sʌn/	Their son is six years old.	danh từ	The couple are proud of their son, who is now a grown man.
+b9fc36b2-b7c2-41ad-966c-89a1f5ea6ae5	daughter	con gái	/ˈdɔtɚ/	Our daughter loves to draw.	danh từ	She is the only daughter; all her siblings are boys.
+af1cfc7a-5322-484c-b31b-8c978f9c132a	husband	chồng	/ˈhʌzbənd/	Her husband is a doctor.	danh từ	The bride kissed her new husband after the ceremony.
+8e3ddac7-0dd7-4013-aab9-00bb1099b467	wife	vợ	/waɪf/	He bought flowers for his wife.	danh từ	He bought flowers for his wife on their tenth anniversary.
+9302fe42-9a8c-4c2f-8aa2-26da0d741f31	uncle	chú, bác, cậu	/ˈʌŋkəl/	My uncle owns a small farm.	danh từ	My father's brother is my uncle.
+3d65586c-b203-4a78-864e-93d32e6f9150	aunt	cô, dì, bác gái	/ænt/	Aunt Mai sent us a gift.	danh từ	My mother's sister is my aunt.
+a94fc923-f109-4165-8706-544d18f26074	cousin	anh chị em họ	/ˈkʌzən/	My cousin is staying with us.	danh từ	My uncle's son is my cousin.
+fa569c4d-2883-4d11-bee7-11c528535b0c	nephew	cháu trai	/ˈnɛfju/	She took her nephew to the zoo.	danh từ	Her brother has a little boy, so she takes her nephew to the zoo.
+3f78a61f-2705-4465-b85d-f74a17d34ab4	niece	cháu gái	/nis/	My niece starts school this year.	danh từ	His sister's daughter is his favourite niece.
+ba7c12ba-8e54-4d7a-84c7-043d309a3ea1	grandmother	bà	/ˈɡrændmʌðɚ/	My grandmother tells wonderful stories.	danh từ	My father's mother is my grandmother.
+f31041e5-e2f8-43a8-968d-3b2d21aae3c1	grandfather	ông	/ˈɡrændfɑðɚ/	Grandfather reads the news every morning.	danh từ	My mother's father is my grandfather.
+a7941bfb-a1e8-47ed-bfaa-3491b6356160	baby	em bé	/ˈbeɪbi/	The baby is sleeping.	danh từ	The baby cried because she wanted milk.
+52a0e482-5517-470c-b298-14dffb2a571a	child	đứa trẻ	/tʃaɪld/	Every child needs love.	danh từ	Every child in the class brought a toy from home.
+913ef77d-3888-4419-8890-509393fb81c1	twin	anh chị em sinh đôi	/twɪn/	She looks just like her twin.	danh từ	She looks exactly like her twin, who was born five minutes later.
+4c83946c-6e92-4d69-801e-362bf4d3d5d3	relative	họ hàng	/ˈrɛlətɪv/	A relative of mine lives abroad.	danh từ	He is a distant relative on my mother's side.
+69319524-589c-4c9b-a2ea-9c630705bbad	marriage	hôn nhân	/ˈmɛrɪdʒ/	Their marriage has lasted thirty years.	danh từ	Their marriage has lasted more than thirty years.
+0469f52a-e3f4-4e8d-812c-8f56f003bd16	wedding	đám cưới	/ˈwɛdɪŋ/	We are going to a wedding on Sunday.	danh từ	The bride wore a white dress at her wedding.
+0d481744-be7e-4ada-ac5a-ab2b13f9d9df	birthday	sinh nhật	/ˈbɝθdeɪ/	Happy birthday to you!	danh từ	Today is my birthday, and I am turning twenty.
+3a6a34f6-e50f-46fa-a425-3c6d4734284a	home	nhà, tổ ấm	/hoʊm/	I want to go home.	danh từ	After a long trip, it feels good to be back home.
+a95a67eb-22d5-41c8-9cd1-7ca3fa1fde97	apartment	căn hộ	/əˈpɑrtmənt/	They rent an apartment near the park.	danh từ	They rent a small apartment on the tenth floor of that building.
+883a00c9-bffe-4189-bc39-8a94e2f6113e	cottage	nhà nhỏ ở quê	/ˈkɑtədʒ/	We stayed in a cottage by the lake.	danh từ	The old stone cottage sits alone among the fields.
+26dbafc3-a26e-4539-81d8-13eafd6174dc	room	căn phòng	/rum/	This room is very bright.	danh từ	This house has one more room that we use for guests.
+249aea40-4411-4e3b-9760-ac240c439d7e	bedroom	phòng ngủ	/ˈbɛdrum/	The house has three bedrooms.	danh từ	I went to my bedroom and lay down to sleep.
+7ea7bdd5-729b-4d53-ac63-1495dfa46c90	bathroom	phòng tắm	/ˈbæθrum/	The bathroom is upstairs.	danh từ	She is taking a shower in the bathroom.
+4a9c4d8d-51ff-466f-b1f2-a1ece0d5824f	balcony	ban công	/ˈbælkəni/	She grows flowers on the balcony.	danh từ	We stood on the balcony and looked down at the street.
+8c13a88f-c833-4b9a-9c7a-28df7ce3dd0b	garage	nhà để xe	/ɡɚˈɑʒ/	Dad parked the car in the garage.	danh từ	Dad parks the car in the garage at night.
+d86ad7ee-b896-47e4-8c37-b0a99e4be0be	garden	khu vườn	/ˈɡɑrdən/	There are roses in the garden.	danh từ	My grandmother grows roses and herbs in her garden.
+b9b780b8-fe54-4b7c-976f-8005a62fd8ee	yard	sân	/jɑrd/	The kids are playing in the yard.	danh từ	The dog runs around the yard in front of the house.
+ea56a6ba-0393-42e8-9d88-e71a6c7286f5	roof	mái nhà	/ruf/	The rain is hitting the roof.	danh từ	Rain leaked through a hole in the roof.
+4939eaf1-1dad-4242-b96d-5c2a6edae4f1	ceiling	trần nhà	/ˈsilɪŋ/	A fan hangs from the ceiling.	danh từ	The fan hangs from the ceiling above our heads.
+b6170fdf-36af-43d6-b99c-9f0ebfb65a55	floor	sàn nhà, tầng	/flɔr/	The floor is still wet.	danh từ	I dropped the glass and it broke on the floor.
+265afa36-832a-4318-b274-231bc93495e8	wall	bức tường	/wɔl/	We hung a picture on the wall.	danh từ	He hung the family photo on the wall.
+5744c006-6ece-4684-a044-965ef095120a	door	cửa ra vào	/dɔr/	Please close the door.	danh từ	Someone is knocking at the door; please open it.
+323099f8-cd09-4b55-8fe4-bbfe09044a0a	window	cửa sổ	/ˈwɪndoʊ/	Open the window for some air.	danh từ	Open the window to let some fresh air in.
+e99fb69c-07ef-4bd5-b095-3e43a9abab2f	stairs	cầu thang	/stɛrz/	Be careful on the stairs.	danh từ	The lift is broken, so we have to climb the stairs.
+6dd5ad09-d0ee-4f3b-8782-3a5f8ad550b6	basement	tầng hầm	/ˈbeɪsmənt/	We keep old boxes in the basement.	danh từ	The washing machine is in the basement, below the ground floor.
+812ad9a9-527c-4593-a5ad-e30ee4ee2cf4	fence	hàng rào	/fɛns/	The dog jumped over the fence.	danh từ	The wooden fence stops the goats from leaving the field.
+adb7c7b0-5d98-44b0-8fa4-86ef22a194b1	gate	cổng	/ɡeɪt/	Someone is waiting at the gate.	danh từ	Please close the gate at the end of the path after you drive in.
+9b31b5dd-e353-4eef-bbb2-5aa100864617	chimney	ống khói	/ˈtʃɪmni/	Smoke rises from the chimney.	danh từ	Smoke rose from the chimney on top of the house.
+ae7a90c7-465f-431d-8f2d-fd0f8b35b919	furniture	đồ nội thất	/ˈfɝnɪtʃɚ/	We need new furniture.	danh từ	The new house is empty because we have not bought any furniture.
+2e81c1a6-d343-48cf-9689-f4eadb7bc8c3	table	cái bàn	/ˈteɪbəl/	Put the plates on the table.	danh từ	She put the plates on the table before dinner.
+4dcf41a0-f46c-4149-9c4c-7744be11d356	chair	cái ghế	/tʃɛr/	Pull up a chair and sit down.	danh từ	Pull up one chair and sit down with us.
+e5330829-e947-4cd5-a1e8-0915c1e65552	sofa	ghế sô-pha	/ˈsoʊfə/	He fell asleep on the sofa.	danh từ	Three of us sat on the soft sofa watching television.
+2a631cc0-36ca-4bfe-9b2a-9e46bc83956c	couch	ghế dài	/kaʊtʃ/	We watched TV on the couch.	danh từ	He fell asleep on the couch in the living room.
+31cc708e-e61e-41e9-a8da-53149de902ee	bed	cái giường	/bɛd/	I go to bed at eleven.	danh từ	It is midnight, so go to bed now.
+5f7e0310-f581-4c29-a9ea-03599e86de23	pillow	cái gối	/ˈpɪloʊ/	This pillow is very soft.	danh từ	I rest my head on the soft pillow at night.
+a1551f19-831f-46d2-8d9b-11553d8051a0	blanket	cái chăn	/ˈblæŋkət/	Take a warm blanket with you.	danh từ	It was cold, so she covered herself with this warm blanket.
+8e8f3cba-99e0-4bbf-b5bd-818fdd6910ca	mattress	tấm nệm	/ˈmætrəs/	The new mattress is comfortable.	danh từ	This old mattress is too soft and hurts my back when I sleep.
+feec23cf-aea8-4e36-91d6-8777923da872	sheet	ga trải giường	/ʃit/	I change the sheet every week.	danh từ	Change the dirty sheet on the bed every week.
+7df45669-f459-42a6-b7b0-53c1a2be6bd2	curtain	rèm cửa	/ˈkɝtən/	Draw the curtain, the sun is bright.	danh từ	Draw the curtain to block the morning sun.
+72f43469-1d61-45a0-8e6c-93fd48bec90d	carpet	tấm thảm	/ˈkɑrpət/	The cat is lying on the carpet.	danh từ	The thick carpet keeps our feet warm on the floor.
+fc060aa1-faf6-4b3a-a415-a116c06594dd	mirror	cái gương	/ˈmɪrɚ/	She looked at herself in the mirror.	danh từ	He looked in the mirror to fix his hair.
+168515f2-dad0-433f-8d07-d72c5ccb4810	lamp	cái đèn bàn	/læmp/	Turn on the lamp, please.	danh từ	Turn on the lamp beside the bed so I can read.
+88c521e6-4c21-4158-bac7-dae4f609170b	drawer	ngăn kéo	/drɔr/	The keys are in the top drawer.	danh từ	I keep my socks in the top drawer of the cabinet.
+1ce5aadb-8b69-4a0b-b036-00a19c95b177	closet	tủ âm tường	/ˈklɑzət/	Hang your coat in the closet.	danh từ	She hung her coats in the closet built into the wall.
+c6bb3b3e-800a-47eb-b279-40369a6e3a6d	wardrobe	tủ quần áo	/ˈwɔrdroʊb/	Her wardrobe is full of dresses.	danh từ	Put your shirts on hangers inside the wooden wardrobe.
+1eb9c021-2ecb-45ea-b1e7-c66f07a81a06	desk	bàn làm việc	/dɛsk/	My desk is next to the window.	danh từ	He does his homework at the desk near the window.
+be66c5be-212b-4adf-9e68-5fc01c89c6bf	bench	ghế băng	/bɛntʃ/	We sat on a bench in the garden.	danh từ	Two old men sat on the long wooden bench in the park.
+8b5a2b50-b45a-480f-a4a2-da3bd52755ef	stool	ghế đẩu	/stul/	He sat on a stool in the kitchen.	danh từ	She sat on the high stool, which has no back.
+d64b97ab-9cd0-4da3-ae14-b55b4de20b6b	stove	bếp nấu	/stoʊv/	Don't leave the pot on the stove.	danh từ	The soup is still boiling on the stove.
+495b4e05-dc7d-4c59-8856-1b8ea3cf3ff9	oven	lò nướng	/ˈʌvən/	The cake is still in the oven.	danh từ	Take the cake out of the hot oven.
+734c4c14-b22f-489a-b990-b8f8185f0726	refrigerator	tủ lạnh	/rəˈfrɪdʒɚeɪtɚ/	Put the milk in the refrigerator.	danh từ	Put the milk back in the refrigerator so it stays cold.
+1b1ad8ef-d0a6-4862-a7c1-5381a8fcf266	sink	bồn rửa	/sɪŋk/	The sink is full of dishes.	danh từ	Dirty dishes are piled up in the kitchen sink.
+6ef10f87-152a-4d2c-b2db-4c7672544c26	faucet	vòi nước	/ˈfɔsət/	The faucet is leaking.	danh từ	Water is dripping from the faucet, so turn it off tightly.
+53413bb5-29ca-42d7-8849-0828e47b2532	toilet	bồn cầu, nhà vệ sinh	/ˈtɔɪlət/	Where is the toilet?	danh từ	Please flush the toilet after using it.
+8de78d8d-a75c-480e-b56e-badf10596806	towel	khăn tắm	/ˈtaʊəl/	He dried his hair with a towel.	danh từ	He dried his wet hair with this clean towel.
+2418314d-b45d-494f-b346-062b72e19657	soap	xà phòng	/soʊp/	Wash your hands with soap.	danh từ	Wash your hands with soap to remove germs.
+d0217f03-05c7-4d28-85ca-84cc741dbd3b	shampoo	dầu gội	/ʃæmˈpu/	This shampoo smells nice.	danh từ	She massaged the shampoo into her wet hair.
+f4a589e3-86ba-4510-8e2d-53b090610fb3	toothbrush	bàn chải đánh răng	/ˈtuθbrəʃ/	Don't forget your toothbrush.	danh từ	Put some toothpaste on your toothbrush.
+23ac90a1-2587-4648-b2f5-4bf8ac69da70	comb	cái lược	/koʊm/	She ran a comb through her hair.	danh từ	Run this comb through your hair to remove the knots.
+a367b700-84cc-48eb-9363-ecdb7c529fed	broom	cái chổi	/brum/	Use the broom to clean the floor.	danh từ	Use the broom to sweep the dust off the floor.
+23f50249-93e3-4ace-a21d-3c56211b0e56	mop	cây lau nhà	/mɑp/	The mop is behind the door.	danh từ	He dipped the mop in water and cleaned the wet floor.
+e6630837-be8e-4092-a3d2-3be0176f0b3b	bucket	cái xô	/ˈbʌkət/	Fill the bucket with water.	danh từ	Fill the bucket with water to wash the car.
+c66cb5d2-1c10-48be-9a12-8b95588690ae	sponge	miếng bọt biển	/spʌndʒ/	Wipe the table with a sponge.	danh từ	Wipe the plates with the soft sponge and some soap.
+a3ebf863-0ad7-4273-8dd4-359f674d367a	trash	rác	/træʃ/	Please take out the trash.	danh từ	Please take out the trash before it starts to smell.
+d16843da-9f07-4640-b041-38278e308553	laundry	đồ giặt, việc giặt giũ	/ˈlɔndri/	I do the laundry on Saturdays.	danh từ	I wash my laundry every Sunday and hang it out to dry.
+e87c064b-c9c8-4dde-88ef-85df52be73d4	iron	bàn là, sắt	/ˈaɪɚn/	The iron is still hot.	danh từ	Press your shirt with the hot iron to remove the creases.
+5d837a2f-f70d-4fb9-b8db-a1107b0d6d1d	vacuum	máy hút bụi	/ˈvækjum/	He cleaned the carpet with a vacuum.	danh từ	She pushed the vacuum across the carpet to suck up the dust.
+a7aa3e1d-6e7c-4359-9dad-aa6835ba93bf	plate	cái đĩa	/pleɪt/	She handed me a clean plate.	danh từ	He put some rice and fish on his plate.
+5070ddfd-aee1-40ce-a226-771909149c8e	bowl	cái bát	/boʊl/	I ate a bowl of noodles.	danh từ	She ate the hot soup from the deep bowl.
+24f8eee1-0ff4-4ea1-8353-f9aa9c705b57	cup	cái tách	/kʌp/	This cup is made of clay.	danh từ	Would you like one cup of hot tea?
+2269dec0-6106-4236-9319-060b1a44288a	glass	cái ly, thủy tinh	/ɡlæs/	May I have a glass of juice?	danh từ	Fill the tall glass with cold water.
+9e25111b-b685-4825-a573-74b5deb746f3	spoon	cái thìa	/spun/	Eat the soup with a spoon.	danh từ	Use this spoon to eat your soup.
+d2b9769f-caac-469e-8a49-1c710fc006d8	fork	cái nĩa	/fɔrk/	He dropped his fork on the floor.	danh từ	He picked up the salad with his fork.
+838368c1-8f4d-433a-b34c-80f7e3735ea5	knife	con dao	/naɪf/	This knife is very sharp.	danh từ	Be careful, because this knife is very sharp.
+8d8a4747-bac3-4228-a725-64cb7e0a2ade	pot	cái nồi	/pɑt/	Boil water in a big pot.	danh từ	Boil the noodles in the large pot.
+959a6b5d-c861-4fb6-b45e-d3c3ef35c03d	pan	cái chảo	/pæn/	Heat the pan before frying.	danh từ	Fry the egg in the flat pan.
+b69487b0-d0ab-4971-8eae-9334939125a5	kettle	ấm đun nước	/ˈkɛtəl/	The kettle is boiling.	danh từ	The water in the kettle is boiling, so make the tea.
+58e776f1-8dde-419a-ba12-834557a107e4	tray	cái khay	/treɪ/	She carried the cups on a tray.	danh từ	The waiter carried the drinks on the round tray.
+6da1ec0a-450d-47e9-9231-cc9e75036893	candle	cây nến	/ˈkændəl/	We lit a candle when the power went out.	danh từ	When the power went out, we lit one candle.
+08152226-81de-415a-bcd5-accdeaec4471	clock	đồng hồ treo tường	/klɑk/	The clock shows nine.	danh từ	The clock on the wall says it is nine.
+9410cd53-d672-488d-a53e-406200da3433	vase	bình hoa	/veɪs/	There are lilies in the vase.	danh từ	She put the fresh flowers in the glass vase.
+6bab0538-63fd-4902-a4ab-cc4f1b04e07d	basket	cái giỏ	/ˈbæskət/	She filled the basket with fruit.	danh từ	He carried the apples home in the woven basket.
+698b15ff-612f-474e-823d-e828b161f494	key	chìa khóa	/ki/	I can't find my key.	danh từ	I cannot open the lock without the key.

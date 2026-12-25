@@ -1,51 +1,51 @@
-id	word	meaning	ipa	example
-edfd9d16-17f4-4f25-92a4-1410d376ff71	hello	xin chào	/həˈloʊ/	Hello, how are you today?
-1f57b078-50d4-4c76-96e2-836e737d2292	goodbye	tạm biệt	/ɡʊdˈbaɪ/	She said goodbye and went home.
-be6ac6dc-659a-40fa-a13e-5766c330980d	please	làm ơn, vui lòng	/pliz/	Please open the door for me.
-35c61a7d-a1b1-48a2-8b18-03254da0a5cd	meet	gặp, gặp gỡ	/mit/	Nice to meet you.
-b0373c00-510d-4a25-92fd-429d0f645423	eat	ăn	/it/	We eat dinner at seven.
-2f26c232-63e7-47c0-86c9-8fd376033583	drink	uống	/drɪŋk/	I drink coffee every morning.
-d6d31615-1d33-4d33-9814-c29f60c89d15	cook	nấu ăn	/kʊk/	My father likes to cook for us.
-07177985-80d9-405f-ae76-f75c83d1aef9	water	nước	/ˈwɑtɚ/	Can I have a glass of water?
-5565e7d0-e9e1-49e7-a61b-3f1ec3aad921	bread	bánh mì	/brɛd/	He eats bread and eggs.
-aa92f744-9e28-4a0f-9c70-ed1fc72ab4ae	vegetable	rau, rau củ	/ˈvɛdʒtəbəl/	You should eat more vegetables.
-c5d2e644-f575-42f6-bfeb-43e6dd04774a	breakfast	bữa sáng	/ˈbrɛkfəst/	I have breakfast before I go to class.
-1cfd5e99-2124-4c29-aa76-68b35d9172be	hungry	đói	/ˈhʌŋɡri/	I am hungry, so let's get some food.
-2b394a87-05fd-4299-8d38-9791aeb9d324	delicious	ngon	/dɪˈlɪʃəs/	This soup is really delicious.
-4e711c31-ad42-4261-aa3e-c29e42b03f22	buy	mua	/baɪ/	I want to buy a new shirt.
-5b2b26a8-3e39-46fd-a4b3-5e56f3133d9c	sell	bán	/sɛl/	They sell fresh fish here.
-eb1e385e-862a-434c-ba49-161817ad3f58	pay	trả tiền	/peɪ/	Can I pay by card?
-440ba746-55db-43e7-902d-c68def8a7312	price	giá tiền	/praɪs/	What is the price of this bag?
-324c5607-088b-4d72-8dd8-d4d087cd290b	money	tiền	/ˈmʌni/	I don't have enough money.
-ff754117-964a-46f6-ae81-ada9d231b629	market	chợ	/ˈmɑrkɪt/	My mom goes to the market every day.
-ef63e7bb-b593-40b9-a9db-00d6381ed7c6	expensive	đắt	/ɪkˈspɛnsɪv/	This phone is too expensive for me.
-706895ca-b09d-40d3-aedc-f1e728a40752	street	đường phố	/strit/	There is a bank on this street.
-1bb41480-cd32-4ad7-b33d-49abe1c2bd7c	turn	rẽ	/tɝn/	Turn left at the next corner.
-b47512b8-99ed-4713-ae9a-ee52068f0f16	straight	thẳng	/streɪt/	Go straight and you will see the park.
-a0b5d740-f59b-4bef-979a-43085dfaeed6	near	gần	/nɪr/	Is there a hotel near here?
-9aa064b3-af5a-485d-a26a-fc9cf0587254	far	xa	/fɑr/	Is the airport far from here?
-5db7a04e-3659-4fc7-b7dd-2da0fde5640b	station	nhà ga, trạm	/ˈsteɪʃən/	The train station is over there.
-5a80a778-9021-4b36-812c-ad5c45fb0ff6	today	hôm nay	/təˈdeɪ/	It is very hot today.
-96fd4bcd-1968-4773-95b4-9013c1d309c3	tomorrow	ngày mai	/təˈmɑroʊ/	See you tomorrow.
-cb939dae-b43a-44a5-a50d-312e1cf4aa34	yesterday	hôm qua	/ˈjɛstɚdeɪ/	I saw him yesterday.
-6b8689fe-c470-41d1-9b3e-39c2d8781fa3	week	tuần	/wik/	I play football twice a week.
-571dfb30-f40f-47d4-b711-8c51c9f57ca6	early	sớm	/ˈɝli/	I get up early every day.
-fdac9a94-25c0-4818-87e6-212f9f4388ee	late	muộn, trễ	/leɪt/	Sorry, I am late for class.
-a83f233d-eb40-47c8-8ad6-03a39dee1df5	always	luôn luôn	/ˈɑlweɪz/	She always smiles at me.
-66dc587b-b1fb-4645-aeb4-7bdfb4842394	sometimes	thỉnh thoảng, đôi khi	/ˈsʌmtaɪmz/	Sometimes I walk to work.
-aa71dfe1-156c-4c70-9152-6dc09988d5ff	happy	vui, hạnh phúc	/ˈhæpi/	I am so happy to see you.
-65f427fb-dcb2-43f5-8eb8-4772c73177e2	sad	buồn	/sæd/	He looks sad today.
-f0473a26-1003-4129-9530-ba6ea5d4377e	tired	mệt	/ˈtaɪɚd/	I am too tired to go out.
-e59405a8-c656-4f93-82e4-f930f87564ee	angry	tức giận	/ˈæŋɡri/	Please don't be angry with me.
-2825444a-6905-4466-b987-d8e95b4b854f	worried	lo lắng	/ˈwɝid/	My mother is worried about my health.
-6d8e9cab-ef8a-411f-b4e6-c8aac5a747ca	work	làm việc	/wɝk/	I work from Monday to Friday.
-79c7fb8a-a833-4786-a95c-3d96a6653a4f	job	công việc	/dʒɑb/	She is looking for a new job.
-6d31fd35-9ec0-4323-90fd-f67037bee6eb	office	văn phòng	/ˈɑfəs/	My office is on the second floor.
-b7ca1c76-d099-4c74-8253-c386b0ee19ad	busy	bận, bận rộn	/ˈbɪzi/	I am busy this afternoon.
-352a6bfb-7551-4e75-a8d8-f80dbc328dac	study	học, học tập	/ˈstʌdi/	I study English every night.
-fd01c416-06e3-4884-a2b7-af178c91b5ab	teacher	giáo viên	/ˈtitʃɚ/	Our teacher is very kind.
-ea5d4870-ed79-4fc7-b088-114a5723ec29	question	câu hỏi	/ˈkwɛstʃən/	May I ask you a question?
-8f1a68dc-e713-4707-811d-0676f8ee5a3d	answer	trả lời	/ˈænsɚ/	Please answer my question.
-83bb637f-88b4-4fa5-8ffa-500553553f96	understand	hiểu	/ˌʌndɚˈstænd/	Sorry, I don't understand this word.
-9b8d2fe0-bdac-4b4b-beb8-50c396635363	remember	nhớ	/rɪˈmɛmbɚ/	Do you remember my phone number?
-125524f8-23dc-4e36-b934-7ee3226e6cc5	forget	quên	/fɚˈɡɛt/	Don't forget your keys.
+id	word	meaning	ipa	example	word_class	cloze_example
+edfd9d16-17f4-4f25-92a4-1410d376ff71	hello	xin chào	/həˈloʊ/	Hello, how are you today?	thán từ	She smiled, waved and said hello to her new neighbour.
+1f57b078-50d4-4c76-96e2-836e737d2292	goodbye	tạm biệt	/ɡʊdˈbaɪ/	She said goodbye and went home.	thán từ	At the airport, we hugged and said goodbye before the flight left.
+be6ac6dc-659a-40fa-a13e-5766c330980d	please	làm ơn, vui lòng	/pliz/	Please open the door for me.	thán từ	Could you speak more slowly, please? I am still learning.
+35c61a7d-a1b1-48a2-8b18-03254da0a5cd	meet	gặp, gặp gỡ	/mit/	Nice to meet you.	động từ	I will meet my old classmates at the reunion next month.
+b0373c00-510d-4a25-92fd-429d0f645423	eat	ăn	/it/	We eat dinner at seven.	động từ	You should not eat so fast, or your stomach will hurt.
+2f26c232-63e7-47c0-86c9-8fd376033583	drink	uống	/drɪŋk/	I drink coffee every morning.	động từ	On hot days, remember to drink plenty of liquid.
+d6d31615-1d33-4d33-9814-c29f60c89d15	cook	nấu ăn	/kʊk/	My father likes to cook for us.	động từ	I cannot cook, so I usually order food from restaurants.
+07177985-80d9-405f-ae76-f75c83d1aef9	water	nước	/ˈwɑtɚ/	Can I have a glass of water?	danh từ	The plants are dry because nobody gave them any water.
+5565e7d0-e9e1-49e7-a61b-3f1ec3aad921	bread	bánh mì	/brɛd/	He eats bread and eggs.	danh từ	The baker takes fresh bread out of the oven every morning.
+aa92f744-9e28-4a0f-9c70-ed1fc72ab4ae	vegetable	rau, rau củ	/ˈvɛdʒtəbəl/	You should eat more vegetables.	danh từ	Broccoli is my favourite green vegetable.
+c5d2e644-f575-42f6-bfeb-43e6dd04774a	breakfast	bữa sáng	/ˈbrɛkfəst/	I have breakfast before I go to class.	danh từ	If you skip breakfast, you may feel weak before lunch.
+1cfd5e99-2124-4c29-aa76-68b35d9172be	hungry	đói	/ˈhʌŋɡri/	I am hungry, so let's get some food.	tính từ	We have not eaten since morning, so we are very hungry.
+2b394a87-05fd-4299-8d38-9791aeb9d324	delicious	ngon	/dɪˈlɪʃəs/	This soup is really delicious.	tính từ	This soup is delicious, so could I have another bowl?
+4e711c31-ad42-4261-aa3e-c29e42b03f22	buy	mua	/baɪ/	I want to buy a new shirt.	động từ	I want to buy new shoes because mine have holes.
+5b2b26a8-3e39-46fd-a4b3-5e56f3133d9c	sell	bán	/sɛl/	They sell fresh fish here.	động từ	They plan to sell their old car and use the money for travel.
+eb1e385e-862a-434c-ba49-161817ad3f58	pay	trả tiền	/peɪ/	Can I pay by card?	động từ	You can pay by card or in cash at the counter.
+440ba746-55db-43e7-902d-c68def8a7312	price	giá tiền	/praɪs/	What is the price of this bag?	danh từ	The price of petrol went up again this week.
+324c5607-088b-4d72-8dd8-d4d087cd290b	money	tiền	/ˈmʌni/	I don't have enough money.	danh từ	He saves money every month to buy a motorbike.
+ff754117-964a-46f6-ae81-ada9d231b629	market	chợ	/ˈmɑrkɪt/	My mom goes to the market every day.	danh từ	Farmers bring fresh food to the market early in the morning.
+ef63e7bb-b593-40b9-a9db-00d6381ed7c6	expensive	đắt	/ɪkˈspɛnsɪv/	This phone is too expensive for me.	tính từ	That phone is too expensive for a student like me.
+706895ca-b09d-40d3-aedc-f1e728a40752	street	đường phố	/strit/	There is a bank on this street.	danh từ	Cars and motorbikes fill the narrow street outside our house.
+1bb41480-cd32-4ad7-b33d-49abe1c2bd7c	turn	rẽ	/tɝn/	Turn left at the next corner.	động từ	At the traffic lights, turn right and you will see the bank.
+b47512b8-99ed-4713-ae9a-ee52068f0f16	straight	thẳng	/streɪt/	Go straight and you will see the park.	trạng từ	Do not turn; just go straight until you reach the bridge.
+a0b5d740-f59b-4bef-979a-43085dfaeed6	near	gần	/nɪr/	Is there a hotel near here?	giới từ	Our house is near the school, so I walk there.
+9aa064b3-af5a-485d-a26a-fc9cf0587254	far	xa	/fɑr/	Is the airport far from here?	tính từ	The airport is far from here, so take a taxi.
+5db7a04e-3659-4fc7-b7dd-2da0fde5640b	station	nhà ga, trạm	/ˈsteɪʃən/	The train station is over there.	danh từ	We waited at the station for the last train home.
+5a80a778-9021-4b36-812c-ad5c45fb0ff6	today	hôm nay	/təˈdeɪ/	It is very hot today.	trạng từ	Yesterday it rained, but today the sky is clear.
+96fd4bcd-1968-4773-95b4-9013c1d309c3	tomorrow	ngày mai	/təˈmɑroʊ/	See you tomorrow.	trạng từ	The shop is closed now, so come back tomorrow morning.
+cb939dae-b43a-44a5-a50d-312e1cf4aa34	yesterday	hôm qua	/ˈjɛstɚdeɪ/	I saw him yesterday.	trạng từ	I saw that film yesterday, so I remember it well.
+6b8689fe-c470-41d1-9b3e-39c2d8781fa3	week	tuần	/wik/	I play football twice a week.	danh từ	There are seven days in one week.
+571dfb30-f40f-47d4-b711-8c51c9f57ca6	early	sớm	/ˈɝli/	I get up early every day.	tính từ	I woke up early to watch the sun rise.
+fdac9a94-25c0-4818-87e6-212f9f4388ee	late	muộn, trễ	/leɪt/	Sorry, I am late for class.	tính từ	Hurry up, or we will be late for the meeting.
+a83f233d-eb40-47c8-8ad6-03a39dee1df5	always	luôn luôn	/ˈɑlweɪz/	She always smiles at me.	trạng từ	The sun always rises in the east.
+66dc587b-b1fb-4645-aeb4-7bdfb4842394	sometimes	thỉnh thoảng, đôi khi	/ˈsʌmtaɪmz/	Sometimes I walk to work.	trạng từ	We usually eat at home, but sometimes we go out.
+aa71dfe1-156c-4c70-9152-6dc09988d5ff	happy	vui, hạnh phúc	/ˈhæpi/	I am so happy to see you.	tính từ	She was so happy that she could not stop smiling.
+65f427fb-dcb2-43f5-8eb8-4772c73177e2	sad	buồn	/sæd/	He looks sad today.	tính từ	He felt sad when his best friend moved away.
+f0473a26-1003-4129-9530-ba6ea5d4377e	tired	mệt	/ˈtaɪɚd/	I am too tired to go out.	tính từ	After running ten kilometres, I was too tired to stand.
+e59405a8-c656-4f93-82e4-f930f87564ee	angry	tức giận	/ˈæŋɡri/	Please don't be angry with me.	tính từ	My mother was angry because I broke her favourite cup.
+2825444a-6905-4466-b987-d8e95b4b854f	worried	lo lắng	/ˈwɝid/	My mother is worried about my health.	tính từ	Her parents are worried because she has not called all night.
+6d8e9cab-ef8a-411f-b4e6-c8aac5a747ca	work	làm việc	/wɝk/	I work from Monday to Friday.	động từ	Many people work from nine in the morning to five.
+79c7fb8a-a833-4786-a95c-3d96a6653a4f	job	công việc	/dʒɑb/	She is looking for a new job.	danh từ	He lost his job when the factory closed.
+6d31fd35-9ec0-4323-90fd-f67037bee6eb	office	văn phòng	/ˈɑfəs/	My office is on the second floor.	danh từ	She sits at her desk in the office all day.
+b7ca1c76-d099-4c74-8253-c386b0ee19ad	busy	bận, bận rộn	/ˈbɪzi/	I am busy this afternoon.	tính từ	I cannot talk now because I am busy with my report.
+352a6bfb-7551-4e75-a8d8-f80dbc328dac	study	học, học tập	/ˈstʌdi/	I study English every night.	động từ	If you study every day, you will pass the exam.
+fd01c416-06e3-4884-a2b7-af178c91b5ab	teacher	giáo viên	/ˈtitʃɚ/	Our teacher is very kind.	danh từ	Our teacher explains each lesson clearly and checks our homework.
+ea5d4870-ed79-4fc7-b088-114a5723ec29	question	câu hỏi	/ˈkwɛstʃən/	May I ask you a question?	danh từ	Raise your hand if you want to ask one question.
+8f1a68dc-e713-4707-811d-0676f8ee5a3d	answer	trả lời	/ˈænsɚ/	Please answer my question.	động từ	Nobody could answer the last problem on the test.
+83bb637f-88b4-4fa5-8ffa-500553553f96	understand	hiểu	/ˌʌndɚˈstænd/	Sorry, I don't understand this word.	động từ	I do not understand this sentence; can you explain it?
+9b8d2fe0-bdac-4b4b-beb8-50c396635363	remember	nhớ	/rɪˈmɛmbɚ/	Do you remember my phone number?	động từ	I cannot remember where I put my keys.
+125524f8-23dc-4e36-b934-7ee3226e6cc5	forget	quên	/fɚˈɡɛt/	Don't forget your keys.	động từ	Do not forget to lock the door when you leave.

@@ -264,3 +264,22 @@
 - Kết quả: `npm test` 17 file, 281 test pass; build không lỗi (CSS 22,59 kB, gzip 5,91). Font mới: 2 file, 55.352 byte; trước đó 4 file, 95.300 byte.
 - Kiểm tra: trên trình duyệt với dữ liệu giả, hai file font trả 200; xem trang giới thiệu và trang chính ở màn rộng, trang chính và bộ từ ở 375px (không tràn ngang).
 - Chưa kiểm: các màn còn lại sau khi đổi font; điện thoại thật; Safari. Chưa đưa lên `newvocab.pages.dev`.
+
+## 2026-12-24: Đưa giao diện Vườn cây lên mạng
+
+- Làm: `npm run build`, rồi `npx wrangler pages deploy dist --project-name newvocab --branch main`. Không đổi database, không chạy `load-samples`.
+- Cấu hình: commit `af8b94d` trên nhánh `ban-dau`, chưa push.
+- Kết quả: tải lên 9 file (1.061 file đã có sẵn), bản triển khai `https://4f65d982.newvocab.pages.dev`.
+- Kiểm tra: `npm test` 17 file, 281 test pass; build không lỗi. `newvocab.pages.dev` trả 200 với gói `index-COOTtHQO.js` và `index-BeJylpPx.css` mới; hai file font và `credits.json` trả 200. Mở bằng Chrome đang đăng nhập: trang chính (dữ liệu thật) và trang tài khoản hiện giao diện mới, không có lỗi console.
+- Chưa kiểm: học thử một buổi trên bản thật, điện thoại thật, Safari.
+
+## 2026-12-25: Loại từ, Học theo bậc, Đọc hiểu
+
+- Làm: thêm cột `word_class`, `cloze_example` (migration `20261225000000_word_class.sql`); loại từ và câu luyện cho 1.050 thẻ; cách học theo bậc; 22 bài đọc hiểu; trang `/reading`. Thiết kế: `docs/superpowers/specs/2026-12-25-hoc-theo-bac-doc-hieu-design.md`.
+- Đổi so với phương án đã duyệt: chọn đúng tính Nhớ (không phải Khó) khi thẻ còn đang học lần đầu, vì đo với `ts-fsrs` thì Khó liên tiếp ở trạng thái đó giữ thẻ mãi trong vòng vài phút.
+- Kết quả: `npm test` 21 file, 338 test pass; `npm run build` không lỗi.
+- Kiểm tra: trên trình duyệt với dữ liệu giả: trang chính, các bậc (lật, nghe chọn nghĩa, nghe chọn từ, điền câu, nghe câu gõ từ), đọc hiểu (chạm từ, chấm bài), ở màn rộng và 375px. Sửa một lỗi thấy được khi xem: ô nghĩa của từ nằm khuất dưới đoạn văn trên điện thoại.
+- Nội dung loại từ, câu luyện và bài đọc do Claude soạn nháp, **chưa được người duyệt**.
+- Đưa lên mạng (người dùng tự chạy, 2026-12-25): `supabase db push --remote` áp dụng `20261225000000_word_class.sql`; `npm run load-samples` báo "Đã nạp bộ mẫu."; `npm run build` và `wrangler pages deploy` thành công (https://93912796.newvocab.pages.dev).
+- Kiểm sau khi đăng: `newvocab.pages.dev` trả về đúng bản build mới (trang chính, `/reading`, các file JS); hàm `choices` có trên database thật và từ chối người chưa đăng nhập (401, mã 42501).
+- Chưa kiểm: chưa đăng nhập thử các bài tập trên web thật; chưa nghe thử giọng đọc câu và đoạn; chưa thử điện thoại thật, Safari.

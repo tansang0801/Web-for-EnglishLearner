@@ -1,5 +1,5 @@
-export type NewCard = { word: string; meaning: string; ipa: string; example: string }
-export const LIMITS = { word: 100, meaning: 300, ipa: 100, example: 500 }
+export type NewCard = { word: string; meaning: string; ipa: string; example: string; word_class: string }
+export const LIMITS = { word: 100, meaning: 300, ipa: 100, example: 500, word_class: 30 }
 
 export function normalizeWord(word: string): string {
   return word.normalize('NFC').replace(/[‘’]/g, "'").trim().replace(/\s+/g, ' ').toLowerCase()
@@ -18,6 +18,7 @@ export function cardError(card: NewCard): string | null {
   if (card.meaning.length > LIMITS.meaning) return `Nghĩa dài quá ${LIMITS.meaning} ký tự`
   if (card.ipa.length > LIMITS.ipa) return `Phiên âm dài quá ${LIMITS.ipa} ký tự`
   if (card.example.length > LIMITS.example) return `Ví dụ dài quá ${LIMITS.example} ký tự`
+  if (card.word_class.length > LIMITS.word_class) return `Loại từ dài quá ${LIMITS.word_class} ký tự`
   return null
 }
 
@@ -40,9 +41,9 @@ export function parseList(text: string, existingWords: string[]) {
     if (!raw.trim()) return
     const cols = raw.split(raw.includes('\t') ? '\t' : '|').map(c => c.trim())
     while (cols.length && !cols[cols.length - 1]) cols.pop()
-    if (cols.length > 4) return void errors.push({ line, reason: 'Nhiều hơn 4 cột' })
-    const [word = '', meaning = '', ipa = '', example = ''] = cols
-    const card = { word, meaning, ipa, example }
+    if (cols.length > 5) return void errors.push({ line, reason: 'Nhiều hơn 5 cột' })
+    const [word = '', meaning = '', ipa = '', example = '', word_class = ''] = cols
+    const card = { word, meaning, ipa, example, word_class }
     const reason = cardError(card)
     if (reason) return void errors.push({ line, reason })
     const key = normalizeWord(word)

@@ -48,7 +48,8 @@ export function Home() {
                 <>
                   <h1>{due} thẻ đến hạn, {fresh} thẻ mới</h1>
                   <div className="actions" data-horizon>
-                    <Link className="button primary" to="/study/flip">Lật thẻ</Link>
+                    <Link className="button primary" to="/study/ladder">Học theo bậc</Link>
+                    <Link className="button" to="/study/flip">Lật thẻ</Link>
                     <Link className="button" to="/study/type">Gõ từ</Link>
                   </div>
                 </>

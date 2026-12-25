@@ -114,7 +114,7 @@ test('chưa đăng nhập thì không đọc được bảng nào, không gọi 
   for (const table of TABLES) await expect(anon(`select * from ${table}`), table).rejects.toThrow('permission denied')
   for (const call of [
     `save_review('${sample.cards[0]}', 0, now(), 1, '{}', false, current_date)`,
-    'session_cards(current_date)', 'home_summary(current_date)', 'delete_account()',
+    'session_cards(current_date)', 'home_summary(current_date)', 'delete_account()', `choices(array['${sample.cards[0]}']::uuid[])`,
   ]) await expect(anon(`select ${call}`), call).rejects.toThrow('permission denied for function')
 })
 
@@ -134,7 +134,7 @@ test('quyền không phụ thuộc quyền mặc định của dự án Supabase
   expect(await grants(db)).toEqual(found)
   expect(new Set(found.map((g) => g.grantee))).toEqual(new Set(['authenticated']))
   expect(found.filter((g) => g.privilege_type === 'EXECUTE').map((g) => g.name))
-    .toEqual(['delete_account', 'home_summary', 'save_review', 'session_cards'])
+    .toEqual(['choices', 'delete_account', 'home_summary', 'save_review', 'session_cards'])
   expect(found.filter((g) => g.part === '' && g.privilege_type !== 'EXECUTE').map((g) => `${g.name} ${g.privilege_type}`)).toEqual([
     'card_progress INSERT', 'card_progress SELECT', 'card_progress UPDATE',
     'cards DELETE', 'cards SELECT',
@@ -184,6 +184,12 @@ const writes = (table: 'decks' | 'cards', column: string, value: string) => {
   ]
 }
 
+test('người học ghi được loại từ nhưng không ghi được câu luyện của bộ mẫu lẫn bộ mình', async () => {
+  expect((await asA(`update cards set word_class = 'danh từ' where id = $1`, [own.cards[0]])).affectedRows).toBe(1)
+  await expect(asA(`update cards set cloze_example = 'x' where id = $1`, [own.cards[0]])).rejects.toThrow('permission denied')
+  await changesNothing(`update cards set word_class = 'x' where id = $1`, [sample.cards[0]])
+})
+
 test('nội dung dài đúng bằng mọi giới hạn được nhận', async () => {
   const text = (length: number) => 'ư'.repeat(length)
   await asA('insert into decks (name, description) values ($1, $2)', [text(100), text(500)])
@@ -193,7 +199,7 @@ test('nội dung dài đúng bằng mọi giới hạn được nhận', async (
 
 test.each([
   ['decks', 'name', 100], ['decks', 'description', 500],
-  ['cards', 'word', 100], ['cards', 'meaning', 300], ['cards', 'ipa', 100], ['cards', 'example', 500],
+  ['cards', 'word', 100], ['cards', 'meaning', 300], ['cards', 'ipa', 100], ['cards', 'example', 500], ['cards', 'word_class', 30],
 ] as const)('%s.%s dài hơn %i ký tự bị từ chối, kể cả khi phần thừa là khoảng trắng', async (table, column, limit) => {
   for (const value of ['x'.repeat(limit + 1), 'x' + ' '.repeat(limit), ' '.repeat(limit) + 'x'])
     for (const write of writes(table, column, value)) await expect(write()).rejects.toThrow('check constraint')

@@ -1,13 +1,17 @@
-import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { type FormEvent, Fragment, type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { checkAnswer, hint } from '../answer.ts'
 import { Confetti } from '../Confetti.tsx'
+import { Icon } from '../Icon.tsx'
+import { choiceRating, type Exercise, exercise } from '../ladder.ts'
 import { Listen } from '../Listen.tsx'
 import { Meadow } from '../Meadow.tsx'
 import { Plant } from '../Plant.tsx'
+import { WordClass } from '../WordClass.tsx'
 import { previewDue, type Progress, type Rating, review } from '../schedule.ts'
-import { advance, formatInterval, localDay, type SessionCard } from '../session.ts'
-import { homeSummary, loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
+import { advance, type Choice, formatInterval, localDay, type SessionCard } from '../session.ts'
+import { useHasEnglishVoice } from '../speech.ts'
+import { choices, homeSummary, loadProgress, saveReview, sessionCards, StoreError } from '../store.ts'
 import { Alert, focus, useAction, useLoad, useReloadOnReturn } from '../useLoad.tsx'
 
 const LABELS: Record<Rating, string> = { again: 'Quên', hard: 'Khó', good: 'Nhớ', easy: 'Dễ' }
@@ -20,11 +24,20 @@ function useInView() {
   return element
 }
 
-export function Study({ mode }: { mode: 'flip' | 'type' }) {
-  const { data, view, reloadError, reload } = useLoad(() => sessionCards(localDay(new Date())), [mode])
+type Mode = 'flip' | 'type' | 'ladder'
+type Others = Record<string, Choice[]>
+
+async function load(mode: Mode) {
+  const cards = await sessionCards(localDay(new Date()))
+  const others: Others = mode === 'ladder' && cards.length ? await choices(cards.map(card => card.id)) : {}
+  return { cards, others }
+}
+
+export function Study({ mode }: { mode: Mode }) {
+  const { data, view, reloadError, reload } = useLoad(() => load(mode), [mode])
   if (view) return view
-  if (!data!.length) return <Empty reloadError={reloadError} reload={reload} />
-  return <Session cards={data!} mode={mode} />
+  if (!data!.cards.length) return <Empty reloadError={reloadError} reload={reload} />
+  return <Session {...data!} mode={mode} />
 }
 
 // Tách riêng để chỉ màn hình này tự tải lại, không bao giờ tải lại giữa buổi học.
@@ -40,7 +53,7 @@ function Empty({ reloadError, reload }: { reloadError: ReactNode; reload(): void
   )
 }
 
-function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' }) {
+function Session({ cards, others, mode }: { cards: SessionCard[]; others: Others; mode: Mode }) {
   const [{ queue, answered, step }, setSession] = useState({ queue: cards, answered: [] as { id: string; rating: Rating }[], step: 0 })
   const [notice, setNotice] = useState('')
   const card = queue[0]
@@ -66,7 +79,7 @@ function Session({ cards, mode }: { cards: SessionCard[]; mode: 'flip' | 'type' 
       )}
       <p className="message" role="status">{notice}</p>
       {card ? (
-        <Review key={step} card={card} typing={mode === 'type' && card.progress !== null} setNotice={setNotice} next={next} />
+        <Review key={step} card={card} mode={mode} others={others[card.id] ?? []} setNotice={setNotice} next={next} />
       ) : (
         <div className="finish">
           {answered.length > 0 && <Confetti />}
@@ -99,9 +112,16 @@ function GrownPlant() {
 type Answer = { rating: Rating; after: Progress; now: Date; day: string }
 
 // Một lượt ôn. Kết quả chỉ tính một lần, thử lại thì gửi đúng kết quả đó.
-function Review({ card, typing, setNotice, next }: {
-  card: SessionCard; typing: boolean; setNotice(notice: string): void; next(progress: Progress | null, answer: Answer): void
+function Review({ card, mode, others, setNotice, next }: {
+  card: SessionCard; mode: Mode; others: Choice[]; setNotice(notice: string): void; next(progress: Progress | null, answer: Answer): void
 }) {
+  const hasVoice = useHasEnglishVoice()
+  // Giọng tải chậm thì tính lại dạng bài, còn thì giữ nguyên đáp án đã trộn.
+  const task = useMemo<Exercise>(() => {
+    if (mode === 'ladder') return exercise(card, others, card.isSample || hasVoice)
+    return { kind: mode === 'type' && card.progress !== null ? 'type' : 'flip' }
+  }, [hasVoice])
+  const stays = task.kind !== 'flip' // lật thẻ tự đi tiếp, bài khác ở lại để xem đáp án
   const { error, run } = useAction()
   const [answer, setAnswer] = useState<Answer>()
   const [settled, setSettled] = useState<{ progress: Progress | null }>()
@@ -143,7 +163,7 @@ function Review({ card, typing, setNotice, next }: {
           if (!progress) setNotice('Thẻ này không còn nữa, nên web bỏ qua và đi tiếp.')
           else if (!ours) setNotice('Thẻ này đã được ôn ở nơi khác, nên web lấy tiến độ mới và đi tiếp.')
         }
-        if (typing) setSettled({ progress })
+        if (stays) setSettled({ progress })
         else next(progress, answer)
       } catch (e) {
         wrongDay.current = e instanceof StoreError && e.code === 'bad_day'
@@ -159,9 +179,11 @@ function Review({ card, typing, setNotice, next }: {
 
   return (
     <>
-      {typing
-        ? <TypeCard card={card} answer={answer} rate={rate} />
-        : <FlipCard card={card} answered={!!answer} rate={rate} />}
+      {task.kind === 'flip' && <FlipCard card={card} answered={!!answer} rate={rate} />}
+      {(task.kind === 'type' || task.kind === 'dictation') && (
+        <TypeCard card={card} sentence={task.kind === 'dictation' ? task : undefined} answer={answer} rate={rate} />
+      )}
+      {'options' in task && <ChoiceCard card={card} task={task} answer={answer} rate={rate} />}
       {answer && error && (
         <div className="message error" role="alert">
           <p>Chưa lưu được. {error}</p>
@@ -171,7 +193,7 @@ function Review({ card, typing, setNotice, next }: {
           </div>
         </div>
       )}
-      {typing && answer && (
+      {stays && answer && (
         <button
           className="button primary" disabled={!settled} ref={settled && focus}
           onClick={() => { setNotice(''); next(settled!.progress, answer) }}
@@ -209,6 +231,7 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
       <div className={flippedAt ? 'flashcard flipped' : 'flashcard'} data-word={card.word}>
         <p className="word" lang="en" id={wordId} ref={word}>{card.word}</p>
         {card.ipa && <p className="ipa">{card.ipa}</p>}
+        <WordClass value={card.word_class} />
         <Listen card={card} />
         {flippedAt && <p className="meaning" tabIndex={-1} ref={focus}>{card.meaning}</p>}
         {flippedAt && card.example && <p lang="en">{card.example}</p>}
@@ -231,7 +254,18 @@ function FlipCard({ card, answered, rate }: { card: SessionCard; answered: boole
   )
 }
 
-function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; rate(rating: Rating): void }) {
+type Sentence = { sentence: string; parts: string[] }
+
+const Gapped = ({ parts }: { parts: string[] }) => (
+  <>{parts.map((part, i) => <Fragment key={i}>{i > 0 && <span className="gap"><span className="hidden">chỗ trống</span></span>}{part}</Fragment>)}</>
+)
+
+// Câu luôn đọc bằng giọng của trình duyệt, vì chỉ có file phát âm cho từ.
+const ListenSentence = ({ card, sentence, hidden }: { card: SessionCard; sentence: string; hidden?: boolean }) =>
+  <Listen card={{ id: card.id, word: sentence, isSample: false }} label="Nghe câu" hidden={hidden} />
+
+function TypeCard({ card, sentence, answer, rate }: { card: SessionCard; sentence?: Sentence; answer?: Answer; rate(rating: Rating): void }) {
+  const hasVoice = useHasEnglishVoice()
   const [typed, setTyped] = useState('')
   const [wrong, setWrong] = useState(false)
   const [reminders, setReminders] = useState(0) // số lần nhắc tắt bộ gõ tiếng Việt
@@ -254,7 +288,12 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
   return (
     <>
       <div className="flashcard">
-        <p className="meaning" ref={meaning}>{card.meaning}</p>
+        {sentence && !answer
+          ? <>
+              <p className="sentence" lang="en" ref={meaning}><Gapped parts={sentence.parts} /></p>
+              {hasVoice ? <ListenSentence card={card} sentence={sentence.sentence} /> : <p>{card.meaning}</p>}
+            </>
+          : <p className="meaning" ref={meaning}>{card.meaning}</p>}
         {!answer && <p className="hint" role="img" aria-label={`Bắt đầu bằng ${shown[0]}, ${letters} chữ cái`}>{shown}</p>}
         <div role="status">
           {answer && (
@@ -262,13 +301,14 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
               {answer.rating === 'again' && <p>{wrong && 'Sai. '}Bạn gõ: {typed.trim() ? <span lang="en">{typed}</span> : '(để trống)'}</p>}
               <p>
                 {answer.rating === 'again' ? 'Đúng: ' : 'Đúng rồi: '}
-                <span className="word" lang="en">{card.word}</span> <span className="ipa">{card.ipa}</span>
+                <span className="word" lang="en">{card.word}</span> <span className="ipa">{card.ipa}</span> <WordClass value={card.word_class} />
               </p>
-              {card.example && <p lang="en">{card.example}</p>}
+              {(sentence?.sentence || card.example) && <p lang="en">{sentence?.sentence || card.example}</p>}
             </>
           )}
         </div>
         <Listen card={card} hidden={!answer} />
+        {sentence && answer && <ListenSentence card={card} sentence={sentence.sentence} />}
       </div>
       {!answer && (
         <form onSubmit={submit}>
@@ -288,6 +328,64 @@ function TypeCard({ card, answer, rate }: { card: SessionCard; answer?: Answer; 
           </div>
         </form>
       )}
+    </>
+  )
+}
+
+type ChoiceTask = Extract<Exercise, { options: Choice[] }>
+const PROMPTS: Record<ChoiceTask['kind'], string> = {
+  'listen-meaning': 'Nghe rồi chọn nghĩa đúng',
+  'listen-word': 'Nghe rồi chọn từ đúng',
+  'meaning-word': 'Chọn từ đúng với nghĩa',
+  cloze: 'Chọn từ điền vào chỗ trống',
+}
+
+function ChoiceCard({ card, task, answer, rate }: { card: SessionCard; task: ChoiceTask; answer?: Answer; rate(rating: Rating): void }) {
+  const [picked, setPicked] = useState<Choice>()
+  const prompt = useInView()
+  const side = task.kind === 'listen-meaning' ? 'meaning' : 'word'
+  const heard = task.kind === 'listen-meaning' || task.kind === 'listen-word'
+  const right = picked?.word === card.word
+
+  function choose(option: Choice) {
+    if (picked) return
+    setPicked(option)
+    rate(choiceRating(card.progress, option.word === card.word, new Date()))
+  }
+
+  return (
+    <>
+      <div className="flashcard">
+        <p className="muted" id="prompt" ref={prompt}>{PROMPTS[task.kind]}</p>
+        {task.kind === 'meaning-word' && <p className="meaning">{card.meaning}</p>}
+        {task.kind === 'cloze' && !answer && <p className="sentence" lang="en"><Gapped parts={task.parts} /></p>}
+        {answer && (
+          <>
+            <p><span className="word" lang="en">{card.word}</span> <span className="ipa">{card.ipa}</span> <WordClass value={card.word_class} /></p>
+            {task.kind !== 'meaning-word' && <p>{card.meaning}</p>}
+            {(task.kind === 'cloze' ? task.sentence : card.example) && <p lang="en">{task.kind === 'cloze' ? task.sentence : card.example}</p>}
+          </>
+        )}
+        <Listen card={card} hidden={!heard && !answer} />
+        {task.kind === 'cloze' && answer && <ListenSentence card={card} sentence={task.sentence} />}
+      </div>
+      <ul className="options" aria-labelledby="prompt">
+        {task.options.map(option => {
+          const correct = picked && option.word === card.word
+          return (
+            <li key={option.word}>
+              {/* aria-disabled chứ không disabled, để bàn phím không mất chỗ đang đứng. */}
+              <button className={correct ? 'tile right' : option === picked ? 'tile missed' : 'tile'} lang={side === 'word' ? 'en' : undefined}
+                aria-disabled={!!picked} onClick={() => choose(option)}>
+                {option[side]}{correct && <Icon name="check" />}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <div role="status">
+        {picked && <p className={right ? 'verdict good' : 'verdict again'}>{right ? 'Đúng rồi.' : 'Chưa đúng.'}</p>}
+      </div>
     </>
   )
 }

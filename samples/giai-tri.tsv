@@ -1,101 +1,101 @@
-id	word	meaning	ipa	example
-fa92c4ed-46c3-446e-ad07-e71fa8d94f75	sport	thể thao	/spɔrt/	What sport do you play?
-6f5c2b4b-e54d-4812-ae60-0c526e399e6e	game	trò chơi, trận đấu	/ɡeɪm/	That was an exciting game.
-a101674f-125c-40ab-9115-1cf69cfb6928	match	trận đấu	/mætʃ/	We won the match.
-40d530fc-7896-404a-b9e8-9a1859258e8c	team	đội	/tim/	She plays for the school team.
-44f04aca-7b5a-4958-b283-9ce16a24f4cb	coach	huấn luyện viên	/koʊtʃ/	The coach is very strict.
-ef873bdd-4f90-4536-ac96-40cae8c037a1	referee	trọng tài	/rɛfɚˈi/	The referee blew the whistle.
-83de7a83-455c-46e6-9133-b145db3a475f	athlete	vận động viên	/ˈæθlit/	An athlete trains every day.
-a41c9132-092b-43e2-b696-d09bdc4b3b99	champion	nhà vô địch	/ˈtʃæmpiən/	He is the world champion.
-2072f8b3-c0a2-4615-a425-9897df0bfae9	championship	giải vô địch	/ˈtʃæmpiənʃɪp/	The championship starts in May.
-31564190-0bde-48bb-805f-2d6d1d235aac	competition	cuộc thi	/kɑmpəˈtɪʃən/	She entered a singing competition.
-027e0b54-79a0-4c9d-a823-a5045c2cac8d	prize	giải thưởng	/praɪz/	He won first prize.
-bceada55-442d-4f3c-9963-efc808fd2904	victory	chiến thắng	/ˈvɪktɚi/	The fans celebrated the victory.
-625f5b8a-1050-4560-9682-ddcf1d3a928b	defeat	thất bại, đánh bại	/dɪˈfit/	The team suffered a defeat.
-daa7731a-3a50-48c2-ab27-cf30db203bdf	win	thắng	/wɪn/	I think we will win.
-c359b47d-b337-40d8-9818-33a286848f6e	lose	thua, làm mất	/luz/	Nobody likes to lose.
-7b199282-6486-48a3-8cbf-d31ff03d4e62	basketball	bóng rổ	/ˈbæskətbɔl/	We play basketball after class.
-81a360de-de78-4d6a-8aab-2caea87b50f6	volleyball	bóng chuyền	/ˈvɑlibɔl/	Volleyball is popular on the beach.
-56480433-e625-4604-86c9-ccd34ea57b54	badminton	cầu lông	/ˈbædmɪntən/	My dad plays badminton.
-54540b1c-3772-4f4d-95a2-edee4db3b059	golf	môn gôn	/ɡɑlf/	They play golf on weekends.
-93bc3cc9-a780-4bbd-bac6-7e6543b80182	swimming	bơi lội	/ˈswɪmɪŋ/	Swimming is good exercise.
-26510d06-fb90-47bd-a9a2-eadcc30ec19f	running	chạy bộ	/ˈrʌnɪŋ/	I go running every morning.
-98adf724-25d8-4363-9702-356c34b15301	cycling	đạp xe	/ˈsaɪkəlɪŋ/	Cycling keeps me fit.
-735d4e6f-b412-461f-b4f6-55879bcfdbde	fishing	câu cá	/ˈfɪʃɪŋ/	Grandpa likes fishing.
-c695bada-3f9f-497e-b45c-d5efc03a8ce8	gymnastics	thể dục dụng cụ	/dʒɪmˈnæstɪks/	She does gymnastics.
-12cf2682-2ab7-4063-ba2c-032c092ffd4d	yoga	yoga	/ˈjoʊɡə/	My mother practices yoga.
-262c803e-f79e-42ad-a251-22a0036522a1	stadium	sân vận động	/ˈsteɪdiəm/	The stadium was full.
-3a57de1e-9c8c-4697-b607-d83f4591db97	court	sân (tennis, bóng rổ), tòa án	/kɔrt/	The players are on the court.
-b12c8aae-b2ef-44e3-8ca9-590f76a71e4d	ball	quả bóng	/bɔl/	Kick the ball to me.
-436b2840-63d4-4e9e-a198-363cce5bb7ff	net	tấm lưới	/nɛt/	The ball hit the net.
-e2bdc815-6173-4aa3-a773-f2005372a7e4	bat	gậy bóng chày, con dơi	/bæt/	He swung the bat hard.
-174ea105-1719-49c0-8188-f6b98e3b5815	glove	găng tay	/ɡlʌv/	The player wears a glove.
-9bda0880-ecda-44a9-84b2-f2921bc761d9	whistle	cái còi, huýt sáo	/ˈwɪsəl/	I heard the whistle.
-78ca6566-615f-4ed8-8297-bda99fa4f38b	uniform	đồng phục	/ˈjunəfɔrm/	The team has a red uniform.
-b51bc376-36ec-4342-94e4-54667a71e141	kick	đá	/kɪk/	Kick the ball into the goal.
-3da98072-e505-457a-b2f1-bd510475dae5	throw	ném	/θroʊ/	Throw the ball to your friend.
-2986531b-974e-420a-8fe3-a4bf1b016fa4	catch	bắt lấy	/kætʃ/	Can you catch it?
-691bcf20-c66c-44d1-9b4a-609ac7072c40	jump	nhảy	/dʒʌmp/	The fish can jump very high.
-da59f3fe-e638-4146-af40-e485d8c400f5	run	chạy	/rʌn/	Run as fast as you can.
-a66e514a-21f4-4cf6-a9ed-c7ac87145843	swim	bơi	/swɪm/	I learned to swim at five.
-8cc12701-06b0-49f7-8fd2-07af4dbfa8e1	climb	leo trèo	/klaɪm/	We will climb that hill.
-ed7978c7-495b-4183-a0af-d1f82122b0ec	dance	nhảy múa	/dæns/	They dance to the music.
-9a79582c-2376-4586-95f5-950702e64ee1	sing	hát	/sɪŋ/	She can sing very well.
-bc018aaa-e73d-45fd-9b65-1937e7f74af0	song	bài hát	/sɔŋ/	This is my favorite song.
-18ca4bc5-db6e-4394-8a40-57c3cf033c43	band	ban nhạc	/bænd/	The band played all night.
-968253e2-dc9f-4df4-b252-92d52984dbed	singer	ca sĩ	/ˈsɪŋɚ/	The singer has a warm voice.
-25ce392e-7e0a-4916-94e0-bd28393c0231	musician	nhạc công, nhạc sĩ	/mjuˈzɪʃən/	He is a talented musician.
-c6ac3224-d5bf-428f-a038-7f020faf379d	guitar	đàn ghi-ta	/ɡɪˈtɑr/	I am learning the guitar.
-f5e03def-3840-47ce-9af1-8852bc8fd73e	violin	đàn vi-ô-lông	/vaɪəˈlɪn/	She plays the violin.
-faffc0d1-6239-49c2-b1df-025b1420228a	drum	cái trống	/drʌm/	The boy is beating a drum.
-a0a712d4-3380-41f6-aa6e-2d37ed8a0a18	flute	cây sáo	/flut/	The flute sounds sweet.
-c7d3397d-3d3f-43a3-a732-14fbf14f1d0d	trumpet	kèn trumpet	/ˈtrʌmpət/	He blew the trumpet.
-00ce90a5-92e3-42b3-89f6-ae8278102687	melody	giai điệu	/ˈmɛlədi/	I remember the melody.
-0c902b38-4c01-47de-86bf-6b10453b1732	rhythm	nhịp điệu	/ˈrɪðəm/	Clap to the rhythm.
-abb7d784-4ac9-4d1d-b32e-ab34fb804119	movie	bộ phim	/ˈmuvi/	Let's watch a movie.
-5e08eafd-a0a9-4826-929f-fba902dc8373	cinema	rạp chiếu phim	/ˈsɪnəmə/	We met at the cinema.
-b2279959-ab0a-4974-b16e-59193c948dba	theater	nhà hát	/ˈθiətɚ/	The play is at the city theater.
-a9285e1c-b0c6-4ed3-91d7-8e965445bdef	actor	diễn viên	/ˈæktɚ/	The actor is very famous.
-6cbbb779-4ec0-43cd-a53b-c6acea4de2a7	scene	cảnh (phim, kịch)	/sin/	The last scene made me cry.
-69139cd9-2fa8-4a31-8801-12a6c0c288cb	audience	khán giả	/ˈɑdiəns/	The audience clapped loudly.
-7607bda2-b26a-4cad-99af-41731dc6a1c8	stage	sân khấu	/steɪdʒ/	The singer walked onto the stage.
-9e365e6a-d214-4e43-a899-8b440ab468b0	performance	buổi biểu diễn	/pɚˈfɔrməns/	The performance was wonderful.
-b18862d2-8a04-4334-af62-a8212dbf4627	show	chương trình, cho xem	/ʃoʊ/	The show starts at eight.
-048ef341-842f-4b0b-b2e7-04428308d15f	comedy	hài kịch, phim hài	/ˈkɑmədi/	I enjoy a good comedy.
-03c6c66a-0f39-402c-b5fe-10817d215d5b	drama	kịch, phim chính kịch	/ˈdrɑmə/	She stars in a family drama.
-abfb370e-7443-4f86-943f-8c0250379249	horror	kinh dị	/ˈhɔrɚ/	I don't like horror films.
-13872df6-c274-4465-9ccb-783a43ec9085	cartoon	phim hoạt hình	/kɑrˈtun/	The kids are watching a cartoon.
-37d0be7b-4f3a-4ae6-bff3-26f55d98b908	novel	tiểu thuyết	/ˈnɑvəl/	I am reading a long novel.
-904331a2-f343-4f9d-9326-14e6ab4501cc	story	câu chuyện	/ˈstɔri/	Tell me a story.
-6ad92f2b-6648-426e-a0dc-f357f1890818	poetry	thơ ca	/ˈpoʊətri/	He writes poetry.
-c3a757cf-8271-43c6-94dc-9f6851efa195	author	tác giả	/ˈɔθɚ/	Who is the author of this book?
-f45a0f66-8a21-44a7-bcc0-98bb387f2e8b	painting	bức tranh	/ˈpeɪntɪŋ/	The painting is very old.
-2919e210-2912-4c15-915a-7ccf89cfad5c	painter	họa sĩ	/ˈpeɪntɚ/	The painter uses bright colors.
-17498283-5bd6-4523-8995-538b2073772f	drawing	bức vẽ	/ˈdrɔɪŋ/	Her drawing won a prize.
-cddd398c-4759-4605-b194-d808977827f6	sculpture	tác phẩm điêu khắc	/ˈskʌlptʃɚ/	The sculpture is made of stone.
-5539cd0d-8bc2-43c5-88a4-208554ac9cc8	exhibition	triển lãm	/ɛksəˈbɪʃən/	We visited a photo exhibition.
-254869cf-2a27-4ddf-b39e-7b592021f437	leisure	thời gian rảnh	/ˈlɛʒɚ/	I read in my leisure time.
-38263187-32d1-45ea-b46f-dd7359f8dcf2	chess	cờ vua	/tʃɛs/	He taught me to play chess.
-27c058a6-2daa-43a2-bda6-9b01253ae435	toy	đồ chơi	/tɔɪ/	The child broke the toy.
-65f1008d-c1af-40a8-a9a5-21aa198d8b22	doll	búp bê	/dɑl/	She has a cloth doll.
-f7820bcf-dc1e-4567-bd65-43e57d440fde	kite	con diều	/kaɪt/	We flew a kite in the field.
-9d31bdfb-712d-471d-9bbf-2f1b09d77a49	balloon	bong bóng	/bəˈlun/	The balloon floated away.
-4e40ffff-57a3-41c9-a5f8-1637a2751b17	party	bữa tiệc	/ˈpɑrti/	We are having a party.
-aebd64b8-afb8-45c5-bbaf-87bc2e365706	festival	lễ hội	/ˈfɛstəvəl/	The festival lasts three days.
-a8f86f49-6165-4658-93bb-8773da886b88	circus	rạp xiếc	/ˈsɝkəs/	The circus is in town.
-4bc1f746-5a98-419e-ad4d-ed2f706ced6e	magic	ảo thuật, phép thuật	/ˈmædʒɪk/	He showed us a magic trick.
-d3d3fe06-9fbc-41be-808c-2c2a59f36bc0	joke	câu chuyện cười	/dʒoʊk/	He told a funny joke.
-3f9d81cf-cffc-427f-8142-c5dbeafaec2d	fun	niềm vui	/fʌn/	We had a lot of fun.
-48c6facb-f284-4711-b89b-5ef98d12557a	enjoy	thích thú, tận hưởng	/ɛnˈdʒɔɪ/	I enjoy listening to music.
-9dde2a6c-8a0a-4566-97f8-40aa33291e48	relax	thư giãn	/rɪˈlæks/	I relax with a book.
-1f69cefe-6f1f-45f7-9d8d-22954e1f6cdf	celebrate	ăn mừng	/ˈsɛləbreɪt/	Let's celebrate together.
-ac0df61b-8ef0-4707-a210-4934f8db17b1	league	giải đấu	/liɡ/	Our team leads the league.
-39d7018d-179d-4815-9a4e-b77b1f119fac	rival	đối thủ	/ˈraɪvəl/	They are old rivals.
-c03dec5e-83ee-47fc-9020-86bb2868b6c3	crowd	đám đông	/kraʊd/	A crowd gathered outside.
-9e68f991-bf7c-4a99-8a6a-2d6ce49543dc	applause	tràng vỗ tay	/əˈplɔz/	The speech got loud applause.
-073e6d24-e59d-46bb-a153-e4810e0fc1d1	canoe	thuyền ca-nô	/kəˈnu/	We paddled a canoe.
-6ba92ce9-4eaa-4a70-99d4-374ceeefc1a4	race	cuộc đua	/reɪs/	She finished the race first.
-c1221242-4861-4c5c-8f4b-5947947a8888	photograph	bức ảnh chụp	/ˈfoʊtəɡræf/	This photograph is very old.
-6b65b4f6-f48c-452e-9fe0-210589184830	orchestra	dàn nhạc	/ˈɔrkəstrə/	The orchestra is tuning up.
-329eaecf-2a06-43d8-a82b-45389020b4e9	choir	dàn hợp xướng	/ˈkwaɪɚ/	He sings in a choir.
-3443fff4-74dc-4f2a-a92a-ab91ee2fd0b8	costume	trang phục biểu diễn	/kɑˈstum/	The dancers wear bright costumes.
+id	word	meaning	ipa	example	word_class	cloze_example
+fa92c4ed-46c3-446e-ad07-e71fa8d94f75	sport	thể thao	/spɔrt/	What sport do you play?	danh từ	Football is the most popular sport in my country.
+6f5c2b4b-e54d-4812-ae60-0c526e399e6e	game	trò chơi, trận đấu	/ɡeɪm/	That was an exciting game.	danh từ	We played a card game after dinner.
+a101674f-125c-40ab-9115-1cf69cfb6928	match	trận đấu	/mætʃ/	We won the match.	danh từ	The football match ended in a draw.
+40d530fc-7896-404a-b9e8-9a1859258e8c	team	đội	/tim/	She plays for the school team.	danh từ	There are eleven players in a football team.
+44f04aca-7b5a-4958-b283-9ce16a24f4cb	coach	huấn luyện viên	/koʊtʃ/	The coach is very strict.	danh từ	The coach told the players to train harder.
+ef873bdd-4f90-4536-ac96-40cae8c037a1	referee	trọng tài	/rɛfɚˈi/	The referee blew the whistle.	danh từ	The referee blew the whistle and showed a red card.
+83de7a83-455c-46e6-9133-b145db3a475f	athlete	vận động viên	/ˈæθlit/	An athlete trains every day.	danh từ	An Olympic athlete trains for many hours every day.
+a41c9132-092b-43e2-b696-d09bdc4b3b99	champion	nhà vô địch	/ˈtʃæmpiən/	He is the world champion.	danh từ	She became world champion after winning the final.
+2072f8b3-c0a2-4615-a425-9897df0bfae9	championship	giải vô địch	/ˈtʃæmpiənʃɪp/	The championship starts in May.	danh từ	Our city will host the national swimming championship.
+31564190-0bde-48bb-805f-2d6d1d235aac	competition	cuộc thi	/kɑmpəˈtɪʃən/	She entered a singing competition.	danh từ	Fifty singers entered the competition.
+027e0b54-79a0-4c9d-a823-a5045c2cac8d	prize	giải thưởng	/praɪz/	He won first prize.	danh từ	The first prize is a new bicycle.
+bceada55-442d-4f3c-9963-efc808fd2904	victory	chiến thắng	/ˈvɪktɚi/	The fans celebrated the victory.	danh từ	The fans celebrated their team's victory all night.
+625f5b8a-1050-4560-9682-ddcf1d3a928b	defeat	thất bại, đánh bại	/dɪˈfit/	The team suffered a defeat.	danh từ	The team was disappointed after a heavy defeat.
+daa7731a-3a50-48c2-ab27-cf30db203bdf	win	thắng	/wɪn/	I think we will win.	động từ	We practised hard because we wanted to win the final.
+c359b47d-b337-40d8-9818-33a286848f6e	lose	thua, làm mất	/luz/	Nobody likes to lose.	động từ	Nobody likes to lose a game after leading for so long.
+7b199282-6486-48a3-8cbf-d31ff03d4e62	basketball	bóng rổ	/ˈbæskətbɔl/	We play basketball after class.	danh từ	In basketball, players throw the ball through a high hoop.
+81a360de-de78-4d6a-8aab-2caea87b50f6	volleyball	bóng chuyền	/ˈvɑlibɔl/	Volleyball is popular on the beach.	danh từ	In volleyball, players hit the ball over a high net with their hands.
+56480433-e625-4604-86c9-ccd34ea57b54	badminton	cầu lông	/ˈbædmɪntən/	My dad plays badminton.	danh từ	We play badminton with rackets and a shuttlecock.
+54540b1c-3772-4f4d-95a2-edee4db3b059	golf	môn gôn	/ɡɑlf/	They play golf on weekends.	danh từ	He plays golf, hitting a small white ball into holes with a club.
+93bc3cc9-a780-4bbd-bac6-7e6543b80182	swimming	bơi lội	/ˈswɪmɪŋ/	Swimming is good exercise.	danh từ	I go swimming at the pool twice a week.
+26510d06-fb90-47bd-a9a2-eadcc30ec19f	running	chạy bộ	/ˈrʌnɪŋ/	I go running every morning.	danh từ	She goes running in the park every morning to train for a marathon.
+98adf724-25d8-4363-9702-356c34b15301	cycling	đạp xe	/ˈsaɪkəlɪŋ/	Cycling keeps me fit.	danh từ	He goes cycling on his road bike every weekend.
+735d4e6f-b412-461f-b4f6-55879bcfdbde	fishing	câu cá	/ˈfɪʃɪŋ/	Grandpa likes fishing.	danh từ	My grandfather goes fishing with his rod by the river.
+c695bada-3f9f-497e-b45c-d5efc03a8ce8	gymnastics	thể dục dụng cụ	/dʒɪmˈnæstɪks/	She does gymnastics.	danh từ	In gymnastics, athletes perform flips on bars and beams.
+12cf2682-2ab7-4063-ba2c-032c092ffd4d	yoga	yoga	/ˈjoʊɡə/	My mother practices yoga.	danh từ	She does yoga to stretch her body and calm her mind.
+262c803e-f79e-42ad-a251-22a0036522a1	stadium	sân vận động	/ˈsteɪdiəm/	The stadium was full.	danh từ	Forty thousand fans filled the stadium.
+3a57de1e-9c8c-4697-b607-d83f4591db97	court	sân (tennis, bóng rổ), tòa án	/kɔrt/	The players are on the court.	danh từ	The tennis players walked onto the court.
+b12c8aae-b2ef-44e3-8ca9-590f76a71e4d	ball	quả bóng	/bɔl/	Kick the ball to me.	danh từ	He kicked the ball into the goal.
+436b2840-63d4-4e9e-a198-363cce5bb7ff	net	tấm lưới	/nɛt/	The ball hit the net.	danh từ	The tennis ball hit the net and fell back.
+e2bdc815-6173-4aa3-a773-f2005372a7e4	bat	gậy bóng chày, con dơi	/bæt/	He swung the bat hard.	danh từ	The batter swung the wooden bat and hit the ball far.
+174ea105-1719-49c0-8188-f6b98e3b5815	glove	găng tay	/ɡlʌv/	The player wears a glove.	danh từ	The goalkeeper pulled a thick glove over each hand: first one glove, then the other.
+9bda0880-ecda-44a9-84b2-f2921bc761d9	whistle	cái còi, huýt sáo	/ˈwɪsəl/	I heard the whistle.	danh từ	The referee blew his whistle to stop the game.
+78ca6566-615f-4ed8-8297-bda99fa4f38b	uniform	đồng phục	/ˈjunəfɔrm/	The team has a red uniform.	danh từ	All the players wear the same blue uniform.
+b51bc376-36ec-4342-94e4-54667a71e141	kick	đá	/kɪk/	Kick the ball into the goal.	động từ	Do not kick the ball inside the house.
+3da98072-e505-457a-b2f1-bd510475dae5	throw	ném	/θroʊ/	Throw the ball to your friend.	động từ	Can you throw the ball to me from over there?
+2986531b-974e-420a-8fe3-a4bf1b016fa4	catch	bắt lấy	/kætʃ/	Can you catch it?	động từ	Hold out both hands to catch the ball.
+691bcf20-c66c-44d1-9b4a-609ac7072c40	jump	nhảy	/dʒʌmp/	The fish can jump very high.	động từ	How high can you jump over the bar?
+da59f3fe-e638-4146-af40-e485d8c400f5	run	chạy	/rʌn/	Run as fast as you can.	động từ	You will have to run fast to catch the bus.
+a66e514a-21f4-4cf6-a9ed-c7ac87145843	swim	bơi	/swɪm/	I learned to swim at five.	động từ	He cannot swim, so he wears a life jacket in the boat.
+8cc12701-06b0-49f7-8fd2-07af4dbfa8e1	climb	leo trèo	/klaɪm/	We will climb that hill.	động từ	We will climb the mountain with ropes and boots.
+ed7978c7-495b-4183-a0af-d1f82122b0ec	dance	nhảy múa	/dæns/	They dance to the music.	động từ	When the music started, everyone got up to dance.
+9a79582c-2376-4586-95f5-950702e64ee1	sing	hát	/sɪŋ/	She can sing very well.	động từ	She loves to sing karaoke with her friends.
+bc018aaa-e73d-45fd-9b65-1937e7f74af0	song	bài hát	/sɔŋ/	This is my favorite song.	danh từ	This song has beautiful lyrics and an easy tune.
+18ca4bc5-db6e-4394-8a40-57c3cf033c43	band	ban nhạc	/bænd/	The band played all night.	danh từ	My brother plays drums in a rock band.
+968253e2-dc9f-4df4-b252-92d52984dbed	singer	ca sĩ	/ˈsɪŋɚ/	The singer has a warm voice.	danh từ	The singer held the microphone and performed her new hit.
+25ce392e-7e0a-4916-94e0-bd28393c0231	musician	nhạc công, nhạc sĩ	/mjuˈzɪʃən/	He is a talented musician.	danh từ	The talented musician can play five instruments.
+c6ac3224-d5bf-428f-a038-7f020faf379d	guitar	đàn ghi-ta	/ɡɪˈtɑr/	I am learning the guitar.	danh từ	He strummed the six strings of his guitar.
+f5e03def-3840-47ce-9af1-8852bc8fd73e	violin	đàn vi-ô-lông	/vaɪəˈlɪn/	She plays the violin.	danh từ	She held the violin under her chin and drew the bow.
+faffc0d1-6239-49c2-b1df-025b1420228a	drum	cái trống	/drʌm/	The boy is beating a drum.	danh từ	He beat the big drum with two sticks.
+a0a712d4-3380-41f6-aa6e-2d37ed8a0a18	flute	cây sáo	/flut/	The flute sounds sweet.	danh từ	She blew softly into the flute and a clear note came out.
+c7d3397d-3d3f-43a3-a732-14fbf14f1d0d	trumpet	kèn trumpet	/ˈtrʌmpət/	He blew the trumpet.	danh từ	The soldier blew a brass trumpet to signal the morning.
+00ce90a5-92e3-42b3-89f6-ae8278102687	melody	giai điệu	/ˈmɛlədi/	I remember the melody.	danh từ	I cannot remember the words, but I can hum the melody.
+0c902b38-4c01-47de-86bf-6b10453b1732	rhythm	nhịp điệu	/ˈrɪðəm/	Clap to the rhythm.	danh từ	Clap your hands in rhythm with the drum beat.
+abb7d784-4ac9-4d1d-b32e-ab34fb804119	movie	bộ phim	/ˈmuvi/	Let's watch a movie.	danh từ	We watched a long movie with popcorn last night.
+5e08eafd-a0a9-4826-929f-fba902dc8373	cinema	rạp chiếu phim	/ˈsɪnəmə/	We met at the cinema.	danh từ	Let's go to the cinema and watch it on the big screen.
+b2279959-ab0a-4974-b16e-59193c948dba	theater	nhà hát	/ˈθiətɚ/	The play is at the city theater.	danh từ	The actors performed the play at the city theater.
+a9285e1c-b0c6-4ed3-91d7-8e965445bdef	actor	diễn viên	/ˈæktɚ/	The actor is very famous.	danh từ	The actor learned his lines for the new film.
+6cbbb779-4ec0-43cd-a53b-c6acea4de2a7	scene	cảnh (phim, kịch)	/sin/	The last scene made me cry.	danh từ	The last scene of the film made everyone cry.
+69139cd9-2fa8-4a31-8801-12a6c0c288cb	audience	khán giả	/ˈɑdiəns/	The audience clapped loudly.	danh từ	The audience clapped when the play ended.
+7607bda2-b26a-4cad-99af-41731dc6a1c8	stage	sân khấu	/steɪdʒ/	The singer walked onto the stage.	danh từ	The dancers walked onto the stage under bright lights.
+9e365e6a-d214-4e43-a899-8b440ab468b0	performance	buổi biểu diễn	/pɚˈfɔrməns/	The performance was wonderful.	danh từ	The orchestra gave a wonderful performance last night.
+b18862d2-8a04-4334-af62-a8212dbf4627	show	chương trình, cho xem	/ʃoʊ/	The show starts at eight.	danh từ	Her favourite TV show is on at eight.
+048ef341-842f-4b0b-b2e7-04428308d15f	comedy	hài kịch, phim hài	/ˈkɑmədi/	I enjoy a good comedy.	danh từ	We laughed from start to finish during that comedy.
+03c6c66a-0f39-402c-b5fe-10817d215d5b	drama	kịch, phim chính kịch	/ˈdrɑmə/	She stars in a family drama.	danh từ	The film is a serious family drama that moved many viewers.
+abfb370e-7443-4f86-943f-8c0250379249	horror	kinh dị	/ˈhɔrɚ/	I don't like horror films.	danh từ	I never watch horror films because they give me nightmares.
+13872df6-c274-4465-9ccb-783a43ec9085	cartoon	phim hoạt hình	/kɑrˈtun/	The kids are watching a cartoon.	danh từ	The children are watching their favourite cartoon about a talking mouse.
+37d0be7b-4f3a-4ae6-bff3-26f55d98b908	novel	tiểu thuyết	/ˈnɑvəl/	I am reading a long novel.	danh từ	She is reading a long novel of five hundred pages.
+904331a2-f343-4f9d-9326-14e6ab4501cc	story	câu chuyện	/ˈstɔri/	Tell me a story.	danh từ	Grandma told us one story before we went to sleep.
+6ad92f2b-6648-426e-a0dc-f357f1890818	poetry	thơ ca	/ˈpoʊətri/	He writes poetry.	danh từ	He writes poetry full of rhymes about love and rain.
+c3a757cf-8271-43c6-94dc-9f6851efa195	author	tác giả	/ˈɔθɚ/	Who is the author of this book?	danh từ	The author of this book has written ten other works.
+f45a0f66-8a21-44a7-bcc0-98bb387f2e8b	painting	bức tranh	/ˈpeɪntɪŋ/	The painting is very old.	danh từ	The painting of sunflowers hangs in the gallery.
+2919e210-2912-4c15-915a-7ccf89cfad5c	painter	họa sĩ	/ˈpeɪntɚ/	The painter uses bright colors.	danh từ	The painter mixed colours on his palette.
+17498283-5bd6-4523-8995-538b2073772f	drawing	bức vẽ	/ˈdrɔɪŋ/	Her drawing won a prize.	danh từ	The child made a pencil drawing of her house.
+cddd398c-4759-4605-b194-d808977827f6	sculpture	tác phẩm điêu khắc	/ˈskʌlptʃɚ/	The sculpture is made of stone.	danh từ	The artist carved this sculpture from a block of marble.
+5539cd0d-8bc2-43c5-88a4-208554ac9cc8	exhibition	triển lãm	/ɛksəˈbɪʃən/	We visited a photo exhibition.	danh từ	The gallery is holding its exhibition of young artists' work.
+254869cf-2a27-4ddf-b39e-7b592021f437	leisure	thời gian rảnh	/ˈlɛʒɚ/	I read in my leisure time.	danh từ	In my leisure time, I like to read comics.
+38263187-32d1-45ea-b46f-dd7359f8dcf2	chess	cờ vua	/tʃɛs/	He taught me to play chess.	danh từ	In chess, the game ends when the king is trapped.
+27c058a6-2daa-43a2-bda6-9b01253ae435	toy	đồ chơi	/tɔɪ/	The child broke the toy.	danh từ	The baby played with a soft toy.
+65f1008d-c1af-40a8-a9a5-21aa198d8b22	doll	búp bê	/dɑl/	She has a cloth doll.	danh từ	The girl dressed her doll in a tiny pink dress.
+f7820bcf-dc1e-4567-bd65-43e57d440fde	kite	con diều	/kaɪt/	We flew a kite in the field.	danh từ	The wind lifted the kite high above the field.
+9d31bdfb-712d-471d-9bbf-2f1b09d77a49	balloon	bong bóng	/bəˈlun/	The balloon floated away.	danh từ	The child's red balloon floated away into the sky.
+4e40ffff-57a3-41c9-a5f8-1637a2751b17	party	bữa tiệc	/ˈpɑrti/	We are having a party.	danh từ	We are throwing her eighteenth birthday party with cake and music.
+aebd64b8-afb8-45c5-bbaf-87bc2e365706	festival	lễ hội	/ˈfɛstəvəl/	The festival lasts three days.	danh từ	The lantern festival attracts thousands of visitors every year.
+a8f86f49-6165-4658-93bb-8773da886b88	circus	rạp xiếc	/ˈsɝkəs/	The circus is in town.	danh từ	At the circus, we saw clowns and acrobats under a big tent.
+4bc1f746-5a98-419e-ad4d-ed2f706ced6e	magic	ảo thuật, phép thuật	/ˈmædʒɪk/	He showed us a magic trick.	danh từ	The man made a rabbit appear from his hat by magic.
+d3d3fe06-9fbc-41be-808c-2c2a59f36bc0	joke	câu chuyện cười	/dʒoʊk/	He told a funny joke.	danh từ	He told the funniest joke and everyone laughed.
+3f9d81cf-cffc-427f-8142-c5dbeafaec2d	fun	niềm vui	/fʌn/	We had a lot of fun.	danh từ	We had so much fun at the water park.
+48c6facb-f284-4711-b89b-5ef98d12557a	enjoy	thích thú, tận hưởng	/ɛnˈdʒɔɪ/	I enjoy listening to music.	động từ	I really enjoy listening to music while cooking.
+9dde2a6c-8a0a-4566-97f8-40aa33291e48	relax	thư giãn	/rɪˈlæks/	I relax with a book.	động từ	After exams, I just want to relax and do nothing.
+1f69cefe-6f1f-45f7-9d8d-22954e1f6cdf	celebrate	ăn mừng	/ˈsɛləbreɪt/	Let's celebrate together.	động từ	We went out to celebrate our victory.
+ac0df61b-8ef0-4707-a210-4934f8db17b1	league	giải đấu	/liɡ/	Our team leads the league.	danh từ	Twenty clubs play in the top football league.
+39d7018d-179d-4815-9a4e-b77b1f119fac	rival	đối thủ	/ˈraɪvəl/	They are old rivals.	danh từ	The two schools have been rivals for years, and today our team faces its greatest rival.
+c03dec5e-83ee-47fc-9020-86bb2868b6c3	crowd	đám đông	/kraʊd/	A crowd gathered outside.	danh từ	A large crowd gathered in the square to watch the fireworks.
+9e68f991-bf7c-4a99-8a6a-2d6ce49543dc	applause	tràng vỗ tay	/əˈplɔz/	The speech got loud applause.	danh từ	The singer bowed to loud applause.
+073e6d24-e59d-46bb-a153-e4810e0fc1d1	canoe	thuyền ca-nô	/kəˈnu/	We paddled a canoe.	danh từ	They paddled the narrow canoe down the river.
+6ba92ce9-4eaa-4a70-99d4-374ceeefc1a4	race	cuộc đua	/reɪs/	She finished the race first.	danh từ	She finished first in the hundred-metre race.
+c1221242-4861-4c5c-8f4b-5947947a8888	photograph	bức ảnh chụp	/ˈfoʊtəɡræf/	This photograph is very old.	danh từ	This old photograph shows my parents on their wedding day.
+6b65b4f6-f48c-452e-9fe0-210589184830	orchestra	dàn nhạc	/ˈɔrkəstrə/	The orchestra is tuning up.	danh từ	The orchestra of sixty musicians followed the conductor.
+329eaecf-2a06-43d8-a82b-45389020b4e9	choir	dàn hợp xướng	/ˈkwaɪɚ/	He sings in a choir.	danh từ	She sings soprano in the church choir.
+3443fff4-74dc-4f2a-a92a-ab91ee2fd0b8	costume	trang phục biểu diễn	/kɑˈstum/	The dancers wear bright costumes.	danh từ	The actor wore a king's costume with a golden crown.

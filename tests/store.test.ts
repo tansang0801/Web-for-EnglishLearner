@@ -41,7 +41,7 @@ afterEach(() => {
 
 const deckRow = { id: 'd1', name: 'Từ ở lớp', description: '', owner_id: 'u1', enrollments: [{ deck_id: 'd1' }], cards: [{ count: 7 }] }
 const after = { reviews: 3, dueAt: new Date('2026-12-24T01:00:00Z'), strengthDays: 2.5, fsrs: { s: 1 } }
-const card = { word: 'cat', meaning: 'con mèo', ipa: '', example: '' }
+const card = { word: 'cat', meaning: 'con mèo', ipa: '', example: '', word_class: '' }
 
 test('getDeck: tải đủ 1.500 thẻ dù máy chủ chỉ trả 1.000 dòng mỗi lần', async () => {
   const rows = Array.from({ length: 1500 }, (_, i) => ({ id: `c${i}`, ...card, position: i, card_progress: i === 1 ? [{ strength_days: 8 }] : [] }))
@@ -155,8 +155,8 @@ test('addCards: một lệnh insert, cắt khoảng trắng, thứ tự nối ti
   await store.addCards('d1', [{ ...card, word: '  cat ' }, { ...card, word: 'dog', example: ' Hi. ' }], 7)
   expect(calls).toHaveLength(1)
   expect(calls[0].body).toEqual([
-    { deck_id: 'd1', word: 'cat', meaning: 'con mèo', ipa: '', example: '', position: 7 },
-    { deck_id: 'd1', word: 'dog', meaning: 'con mèo', ipa: '', example: 'Hi.', position: 8 },
+    { deck_id: 'd1', word: 'cat', meaning: 'con mèo', ipa: '', example: '', word_class: '', position: 7 },
+    { deck_id: 'd1', word: 'dog', meaning: 'con mèo', ipa: '', example: 'Hi.', word_class: '', position: 8 },
   ])
 })
 

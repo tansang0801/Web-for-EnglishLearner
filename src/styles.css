@@ -623,3 +623,27 @@ main .flipped { transform-style: preserve-3d; animation: flip 0.5s ease-out; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
 }
+
+/* Loại từ, câu có chỗ trống */
+.word-class { display: inline-block; padding: 0 .55em; border: 1px solid; border-radius: 99px; font-size: .8125rem; opacity: .75; }
+.sentence { font-size: 1.25rem; line-height: 1.8; text-wrap: balance; }
+.gap { display: inline-block; width: 4.5em; border-bottom: 2px solid currentColor; }
+
+/* Đọc hiểu */
+.readings ul { margin: 0 0 1.5rem; padding-left: 1.25rem; }
+.readings li { padding-block: .375rem; }
+.readings small { font-weight: 400; }
+.check { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.passage { padding: 1.25rem; border-radius: 16px; background: var(--surface); font-size: 1.1875rem; line-height: 1.9; }
+.term { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted 2px; text-underline-offset: .25em; cursor: pointer; }
+.term[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); text-decoration: none; }
+.actions .listen { margin: 0; }
+/* Đoạn văn dài: nghĩa của từ vừa chạm phải thấy ngay, không nằm khuất dưới đoạn. */
+.looked { position: sticky; bottom: .5rem; min-height: 3rem; padding: .625rem .875rem; border: 1px solid var(--field); border-radius: 12px; background: var(--surface); }
+@media (max-width: 40rem) { .looked { bottom: calc(4.5rem + env(safe-area-inset-bottom)); } }
+.question { min-width: 0; margin: 0 0 1.25rem; padding: 0; border: 0; }
+.question legend { margin-bottom: .5rem; padding: 0; font-weight: 700; }
+.question label { display: flex; gap: .625rem; align-items: center; margin-bottom: .5rem; padding: .625rem .875rem; border: 2px solid transparent; border-radius: 12px; background: var(--surface); cursor: pointer; }
+.question label:has(:checked) { border-color: var(--ink); }
+.question label.right { border-color: var(--green); color: var(--green); }
+.question label.missed { border-color: var(--red); color: var(--red); }

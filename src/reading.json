@@ -1,0 +1,177 @@
+[
+{"id":"basic-1","deckId":"b900b9ab-a1fc-4a76-bb4b-5d68f5f8bc27","title":"A busy morning",
+"text":"Lan gets up [early|early] because her [office|office] is [far|far] from home. She has [breakfast|breakfast] quickly: [bread|bread] and a glass of [water|water]. [Today|today] she cannot take the usual [street|street] because workers are repairing it, so she has to [turn|turn] left at the [market|market] and go past the train [station|station]. The new way is longer. When she finally arrives, it is nine fifteen, and her boss is waiting for her. \"You are [late|late],\" he says, \"and we have many things to do.\" Lan feels [worried|worried] at first, but he smiles and gives her a cup of coffee.",
+"questions":[
+{"q":"What is the story mainly about?","options":["A morning when Lan's trip to work takes longer than usual","How Lan cooks a big breakfast","Why Lan wants to find a new job","A holiday Lan spends at the market"],"why":"Cả đoạn kể buổi sáng Lan đi làm và bị trễ vì đường sửa."},
+{"q":"Why can't Lan use her usual street?","options":["It is being repaired","It is too far","The market is closed","There is no train"],"why":"Câu \"workers are repairing it\"."},
+{"q":"What can we guess about Lan's boss?","options":["He is not very angry with her","He is going to fire her","He also arrived late","He does not drink coffee"],"why":"Ông ấy cười và đưa cà phê, nên không giận lắm."},
+{"q":"In the story, \"worried\" is closest to","options":["nervous","hungry","pleased","sleepy"],"why":"worried = lo lắng."}]},
+
+{"id":"basic-2","deckId":"b900b9ab-a1fc-4a76-bb4b-5d68f5f8bc27","title":"Learning from mistakes",
+"text":"Minh wants to [study|study] English, but he says he always [forgets|forget] new words. His [teacher|teacher] has a simple suggestion. \"Do not only read the word,\" she says. \"Use it in your own sentence. Ask a [question|question] with it, then [answer|answer] it.\" Minh tries this every evening, even when he is [tired|tired]. [Sometimes|sometimes] his sentences are wrong, and he feels [sad|sad]. But after one [week|week], he notices that he can [remember|remember] most of the words. He is [happy|happy] because he also [understands|understand] them better when he hears them.",
+"questions":[
+{"q":"What is the main idea?","options":["Using new words yourself helps you remember them","Reading a word once is enough","Studying at night is harmful","Teachers should give more tests"],"why":"Cô khuyên tự đặt câu, và cách đó giúp Minh nhớ từ."},
+{"q":"What did the teacher tell Minh to do?","options":["Make his own sentences and questions","Copy each word ten times","Watch films without subtitles","Stop studying when tired"],"why":"\"Use it in your own sentence. Ask a question with it.\""},
+{"q":"Why does Minh probably continue after making mistakes?","options":["He sees that the method is working","His teacher punishes him","He never feels sad","The words are very easy"],"why":"Sau một tuần cậu thấy mình nhớ được hầu hết từ."},
+{"q":"In the text, \"forgets\" means he","options":["cannot keep the words in his mind","cannot pronounce the words","does not like the words","writes the words too slowly"],"why":"forget = quên."}]},
+
+{"id":"food-1","deckId":"00fb1e7f-0796-425f-80bf-88216143c7e2","title":"Grandmother's soup",
+"text":"Every Sunday, my grandmother makes [soup|soup] for the whole family. She begins in the morning by boiling [pork|pork] bones to make a clear [broth|broth]. While the pot is cooking, I [slice|slice] the [onion|onion] and wash each [carrot|carrot]. She never looks at a [recipe|recipe]; she only tastes the broth and adds a little [salt|salt] when it is needed. After three hours, the [kitchen|kitchen] smells wonderful. My little brother does not like vegetables, but he always asks for a second bowl. Grandmother says the secret is not an expensive [spice|spice]. It is simply time and patience.",
+"questions":[
+{"q":"What is the passage mostly about?","options":["How a grandmother prepares a weekly family dish","How to buy vegetables at a market","A restaurant famous for its soup","Why children should eat more meat"],"why":"Cả bài tả bà nấu súp mỗi Chủ nhật."},
+{"q":"What does the writer do while the pot is cooking?","options":["Cuts and washes vegetables","Reads the recipe aloud","Boils the bones","Sets the table"],"why":"\"I slice the onion and wash each carrot.\""},
+{"q":"Why does the grandmother not need a recipe?","options":["She has made the dish many times and judges it by taste","She cannot read","The soup has no salt","The writer reads it for her"],"why":"Bà nếm rồi chỉnh, lại nấu mỗi tuần, nên đã thuộc."},
+{"q":"\"Broth\" in this passage is","options":["the liquid made by boiling bones","a kind of bread","a sharp knife","a sweet dessert"],"why":"\"boiling pork bones to make a clear broth\"."}]},
+
+{"id":"food-2","deckId":"00fb1e7f-0796-425f-80bf-88216143c7e2","title":"A new café",
+"text":"A small café opened near our school last month. The [menu|menu] is short, but everything on it is [fresh|fresh]. In the morning, students buy a [sandwich|sandwich] with [egg|egg] and [cheese|cheese]. At [lunch|lunch], the most popular dish is a [chicken|chicken] [salad|salad]. There is also [mango|mango] [juice|juice] made from [ripe|ripe] fruit. The [waiter|waiter] remembers what regular customers like, so they feel welcome. The only problem is that the café is tiny. If you arrive after half past twelve, you will probably have to take your [meal|meal] away and eat it somewhere else.",
+"questions":[
+{"q":"What is the best title for this text?","options":["A small café that students like","How to make mango juice","The problem with school food","A day in the life of a waiter"],"why":"Bài giới thiệu quán cà phê mới được học sinh thích."},
+{"q":"What is most popular at lunch?","options":["Chicken salad","Egg sandwich","Mango juice","Cheese pizza"],"why":"\"the most popular dish is a chicken salad\"."},
+{"q":"Why might someone have to eat outside after 12:30?","options":["All the seats are likely to be taken","The café closes at noon","The food is not fresh then","The waiter goes home"],"why":"Quán rất nhỏ nên giờ đó thường hết chỗ."},
+{"q":"A \"ripe\" mango is one that","options":["is ready to eat","is still green and hard","has been cooked","is very expensive"],"why":"ripe = chín."}]},
+
+{"id":"home-1","deckId":"4a5b906c-dae2-4795-81d0-9ef9478c2ceb","title":"Moving day",
+"text":"Last Saturday, our [family|family] moved to a new [apartment|apartment] on the eighth floor. My [father|father] and my [uncle|uncle] carried the heavy [furniture|furniture], while my [mother|mother] unpacked plates and cups. My job was easier: I put the books on my [desk|desk] and hung my clothes in the [wardrobe|wardrobe]. The [sofa|sofa] was too big for the lift, so they had to take it up the [stairs|stairs]. By evening, everyone was exhausted. We had no [curtain|curtain] yet, so we sat on the floor, ate noodles and watched the city lights through the [window|window]. It already felt like home.",
+"questions":[
+{"q":"What happens in the passage?","options":["A family moves into a new apartment","A family buys new clothes","An uncle repairs a lift","A girl decorates her school"],"why":"Câu đầu: gia đình chuyển đến căn hộ mới."},
+{"q":"Why was the sofa carried up the stairs?","options":["It did not fit in the lift","The lift was broken","The father wanted exercise","The apartment was on the first floor"],"why":"\"too big for the lift\"."},
+{"q":"How did the writer feel at the end of the day?","options":["Comfortable in the new place","Sorry about moving","Angry with the uncle","Bored and lonely"],"why":"\"It already felt like home.\""},
+{"q":"A \"wardrobe\" is a place to","options":["keep clothes","cook food","wash dishes","park a car"],"why":"Câu \"hung my clothes in the wardrobe\"."}]},
+
+{"id":"home-2","deckId":"4a5b906c-dae2-4795-81d0-9ef9478c2ceb","title":"Sharing the housework",
+"text":"In my house, everyone helps, even the youngest [child|child]. My [sister|sister] uses the [broom|broom] to sweep the [floor|floor] after dinner. My [brother|brother] washes each [bowl|bowl] and [spoon|spoon] in the [sink|sink], although he often splashes water everywhere. I look after the [laundry|laundry] and make sure every [towel|towel] is dry. Our [grandmother|grandmother] is not allowed to do heavy work, so she waters the plants and tells us stories. When we first made this plan, we complained a lot. Now the work takes only half an hour, and our [parent|parent] with the longest working day can rest.",
+"questions":[
+{"q":"What is the main point of the text?","options":["Sharing housework makes life easier for the family","Children should not do housework","Grandmother does most of the work","Washing dishes is the hardest job"],"why":"Mọi người cùng làm nên việc xong nhanh và bố mẹ được nghỉ."},
+{"q":"Who washes the bowls and spoons?","options":["The brother","The sister","The writer","The grandmother"],"why":"\"My brother washes each bowl and spoon\"."},
+{"q":"How did the family feel when the plan started?","options":["They did not like it much","They were very excited","They did not notice it","They were frightened"],"why":"\"we complained a lot\"."},
+{"q":"\"Laundry\" here means","options":["clothes and cloths to be washed","food to be cooked","plants to be watered","rubbish to be thrown away"],"why":"laundry = đồ giặt."}]},
+
+{"id":"health-1","deckId":"4c45e978-bf51-4980-829e-2dbda454f13b","title":"A visit to the doctor",
+"text":"Tuan woke up with a sore [throat|throat] and a [headache|headache]. His mother touched his [forehead|forehead] and said he might have a [fever|fever]. At the clinic, a [nurse|nurse] used a [thermometer|thermometer] to check him. Then the [doctor|doctor] looked into his [mouth|mouth] and listened to him [breathe|breathe]. \"It is the [flu|flu],\" she said. \"It is caused by a [virus|virus], so you do not need antibiotics. Drink warm water, [rest|rest] at home and take this [medicine|medicine] if the pain is bad.\" Tuan was secretly pleased to miss school, until he remembered that the football final was on Friday.",
+"questions":[
+{"q":"What is the passage about?","options":["A boy who is ill and sees a doctor","A nurse who catches a cold","A football match at school","How antibiotics are made"],"why":"Tuấn bị ốm và đi khám."},
+{"q":"Why does Tuan not need antibiotics?","options":["His illness is caused by a virus","He is too young","He already took them","He has no fever"],"why":"\"caused by a virus, so you do not need antibiotics\"."},
+{"q":"How does Tuan probably feel when he remembers Friday?","options":["Disappointed, because he may miss the match","Happy, because he can stay in bed","Proud of his doctor","Hungry"],"why":"Trận chung kết vào thứ Sáu, mà cậu đang phải nghỉ ở nhà."},
+{"q":"To \"rest\" means to","options":["relax and not work hard","run every morning","eat a lot","see another doctor"],"why":"rest = nghỉ ngơi."}]},
+
+{"id":"health-2","deckId":"4c45e978-bf51-4980-829e-2dbda454f13b","title":"Sitting too long",
+"text":"Many students sit for hours looking at a screen. This habit can cause [pain|pain] in the [neck|neck], [shoulder|shoulder] and [back|back]. Your [eye|eye] muscles also get tired, and poor [sleep|sleep] often follows. Experts suggest a few easy changes. Stand up every thirty minutes and move your [arm|arm] and [leg|leg]. Look at something far away for twenty seconds. [Exercise|exercise] for at least half an hour a day, and keep a regular bedtime. None of these steps costs money, but together they help your [body|body] stay [healthy|healthy] and lower your [stress|stress] before exams.",
+"questions":[
+{"q":"What is the writer's main purpose?","options":["To give advice to people who sit for a long time","To sell a new screen","To explain how to pass exams","To describe a hospital"],"why":"Bài nêu tác hại của ngồi lâu rồi đưa lời khuyên."},
+{"q":"What should you do every thirty minutes?","options":["Stand up and move","Sleep for twenty seconds","Eat something","Turn off the lights"],"why":"\"Stand up every thirty minutes\"."},
+{"q":"What can we understand about the advice?","options":["Anyone can follow it without paying","It needs a gym membership","Only doctors can do it","It works only during holidays"],"why":"\"None of these steps costs money\"."},
+{"q":"\"Stress\" in the last sentence is","options":["a feeling of worry and pressure","a kind of exercise","a part of the body","a school subject"],"why":"stress = căng thẳng."}]},
+
+{"id":"work-1","deckId":"3aa72853-3e6a-459a-9617-2d4e936eb62d","title":"The first interview",
+"text":"Ha had never had a job [interview|interview] before. The [company|company] needed an [assistant|assistant] for its sales [department|department]. She read about its main [product|product] and prepared answers the night before. In the room, the [manager|manager] asked about her [experience|experience]. Ha admitted that she had none in sales, but explained that she had run a small [business|business] selling cakes to classmates, with a simple [budget|budget] and a notebook of every [order|order]. The manager listened carefully. A week later, Ha received an email: she was not the only good [candidate|candidate], but they wanted to [hire|hire] her for a two-month trial.",
+"questions":[
+{"q":"What is the story about?","options":["A young woman's first job interview","A manager who loses his job","How to bake cakes for sale","A company closing a department"],"why":"Cả bài kể buổi phỏng vấn đầu tiên của Hà."},
+{"q":"What did Ha say about sales experience?","options":["She had none, but she had sold cakes","She had worked in sales for years","She did not like selling","Her parents had a shop"],"why":"Cô nhận là chưa có, rồi kể việc bán bánh."},
+{"q":"Why was the manager probably impressed?","options":["Her cake selling showed useful skills","She asked for a high salary","She had a degree in sales","She was the only candidate"],"why":"Có ngân sách và sổ ghi đơn cho thấy biết tổ chức việc bán."},
+{"q":"To \"hire\" someone is to","options":["give them a job","ask them to leave","pay back a loan","train them for free"],"why":"hire = tuyển dụng."}]},
+
+{"id":"work-2","deckId":"3aa72853-3e6a-459a-9617-2d4e936eb62d","title":"A meeting about losses",
+"text":"The coffee shop had been popular for years, but last spring its [profit|profit] started to fall. The [owner|owner] called a [meeting|meeting] with all the [staff|staff]. The [report|report] showed that [revenue|revenue] was almost the same as before, while every [expense|expense], especially rent and milk, had risen. One [employee|employee] suggested a smaller menu to reduce waste. Another wanted to spend more on [advertisement|advertisement]. After a long discussion, the owner made a [decision|decision]: first cut waste, then check the numbers again in three months. \"We cannot control the rent,\" she said, \"but we can control what we throw away.\"",
+"questions":[
+{"q":"What problem does the shop have?","options":["It is earning less money than before","It has no customers at all","The staff want to leave","The coffee tastes bad"],"why":"\"its profit started to fall\"."},
+{"q":"According to the report, why did profit fall?","options":["Costs went up while sales stayed similar","Sales dropped sharply","The shop moved","There were too many advertisements"],"why":"Doanh thu gần như cũ, chi phí tăng."},
+{"q":"Why did the owner choose to cut waste first?","options":["It is something the shop can control","It is what customers asked for","The rent was going down","Advertising is against the rules"],"why":"Câu cuối: không kiểm soát được tiền thuê nhưng kiểm soát được thứ bỏ đi."},
+{"q":"\"Revenue\" means","options":["all the money the business receives","money paid to the government","money borrowed from a bank","money left after all costs"],"why":"revenue = doanh thu, khác profit là lợi nhuận."}]},
+
+{"id":"study-1","deckId":"4dc85880-b56d-4bb6-b0dc-3a3b8e4d2994","title":"Why we forget",
+"text":"A [student|student] may read a [chapter|chapter] three times and still do badly on a [test|test]. Why? Reading again feels easy, so we think we [learn|learn] a lot, but our memory is not working hard. [Research|research] in [psychology|psychology] suggests a better way. Close the [textbook|textbook] and try to [explain|explain] the main [idea|idea] from memory. Then open it and [correct|correct] yourself. Do this again after one day, and again after a week. It feels harder, and you will make more than one [mistake|mistake]. That effort is exactly what helps [knowledge|knowledge] stay with you.",
+"questions":[
+{"q":"What is the main idea of the text?","options":["Recalling from memory works better than rereading","Students should read each chapter three times","Textbooks are full of mistakes","Tests should be removed"],"why":"Bài so đọc lại với tự nhớ lại."},
+{"q":"When should you repeat the practice?","options":["After one day and after a week","Only the night before the test","Every hour","Once a year"],"why":"\"after one day, and again after a week\"."},
+{"q":"Why does rereading mislead us?","options":["It feels easy, so we think we know the material","It is too difficult","It takes too little time to open a book","It makes us forget words"],"why":"\"Reading again feels easy, so we think we learn a lot\"."},
+{"q":"\"Effort\" in the last sentence is linked to the fact that the method","options":["feels harder","costs more","is boring to teachers","needs a computer"],"why":"\"It feels harder... That effort\"."}]},
+
+{"id":"study-2","deckId":"4dc85880-b56d-4bb6-b0dc-3a3b8e4d2994","title":"The class debate",
+"text":"Our [history|history] teacher likes to surprise us. Instead of giving a [lecture|lecture], she asked us to [debate|debate] whether a [university|university] [degree|degree] is necessary for success. I was [curious|curious] but nervous, because I rarely [speak|speak] in class. My group spent two days in the [library|library]. We [compared|compare] facts, wrote a short [summary|summary] and practised our [pronunciation|pronunciation]. During the debate, I forgot part of my argument, yet my friends helped me. We did not win, but the teacher praised our evidence. For the first time, I wanted to give my [opinion|opinion] again.",
+"questions":[
+{"q":"What is the passage mainly about?","options":["A debate that made a quiet student more confident","A boring history lecture","How to borrow library books","Why the writer left university"],"why":"Người viết ít phát biểu, sau tranh luận lại muốn nói tiếp."},
+{"q":"How did the group prepare?","options":["They studied in the library for two days","They watched a film","They asked the teacher for the answers","They did not prepare"],"why":"\"My group spent two days in the library.\""},
+{"q":"What does the teacher's praise suggest?","options":["Their argument was well supported even though they lost","They were the winners","The teacher did not listen","Their pronunciation was perfect"],"why":"Thua nhưng được khen dẫn chứng."},
+{"q":"If you are \"curious\", you","options":["want to know more","feel very sleepy","are angry","already know everything"],"why":"curious = tò mò."}]},
+
+{"id":"tech-1","deckId":"ec41c291-c35b-493c-a405-4c4a7e0fb12a","title":"Keep your account safe",
+"text":"Last month, someone tried to [login|login] to my email from another country. Luckily, the [system|system] sent me a [message|message] at once. I learned that my [security|security] was weak: I used the same password for every [application|application]. That evening I made some changes. I chose a longer password with at least one [digit|digit], turned on a second code sent to my [phone|phone], and did not forget to [update|update] my [browser|browser]. I also stopped clicking any [link|link] in strange emails. It took twenty minutes. Losing years of [photo|photo] collections and schoolwork would have cost much more.",
+"questions":[
+{"q":"What is the writer's main message?","options":["A little time spent on safety can prevent a big loss","Email is too dangerous to use","Phones are better than computers","Passwords should be shared with friends"],"why":"Hai câu cuối: 20 phút so với mất nhiều năm dữ liệu."},
+{"q":"How did the writer find out about the problem?","options":["The system sent a message","A friend called","The computer crashed","The bank wrote a letter"],"why":"\"the system sent me a message at once\"."},
+{"q":"Why was using one password risky?","options":["If it was stolen, many accounts could be opened","It was too long","It could not be typed on a phone","Browsers do not allow it"],"why":"Cùng mật khẩu cho mọi ứng dụng nên lộ một là lộ hết."},
+{"q":"To \"update\" a browser is to","options":["get its newest version","delete it","print its pages","sell it"],"why":"update = cập nhật."}]},
+
+{"id":"tech-2","deckId":"ec41c291-c35b-493c-a405-4c4a7e0fb12a","title":"A day without internet",
+"text":"A storm broke the [cable|cable] near our street, and there was no [internet|internet] for a whole day. At first I kept looking at my [phone|phone] [screen|screen] although nothing new appeared. I could not watch any [video|video] or [chat|chat] with friends [online|online]. Then my [battery|battery] died, and there was no [electricity|electricity] either. My father found an old [radio|radio], and we listened to the news together. We played cards by candlelight and talked until late. When the [power|power] returned the next morning, I was glad, but I also felt that I had missed less than I expected.",
+"questions":[
+{"q":"Which title fits best?","options":["What I found when the connection was gone","How to repair a cable","The history of radio","Why storms are increasing"],"why":"Bài kể một ngày mất mạng và điều người viết nhận ra."},
+{"q":"How did the family hear the news?","options":["On an old radio","On television","On a laptop","From a neighbour"],"why":"\"My father found an old radio\"."},
+{"q":"What did the writer realise?","options":["Life offline was not as bad as expected","The internet is useless","Candles are better than lamps","Phones never need charging"],"why":"\"I had missed less than I expected\"."},
+{"q":"When the \"power\" returned, what came back?","options":["Electricity","Physical strength","Permission","The storm"],"why":"Ở đây power = nguồn điện."}]},
+
+{"id":"travel-1","deckId":"7897fea4-2288-41a2-8b7d-50458ac18f6d","title":"A missed flight",
+"text":"Our [vacation|vacation] began badly. We left home late, and heavy [traffic|traffic] on the [highway|highway] made things worse. By the time our [taxi|taxi] reached the [airport|airport], the [flight|flight] was already closed. My mother held three [passports|passport] and looked ready to cry. A kind woman at the desk told us there was another [airplane|airplane] to our [destination|destination] at midnight, with two seats. There were three of us. In the end, my father agreed to follow the next day. He waved at [departure|departure] with his small [suitcase|suitcase], pretending not to mind sleeping on a bench.",
+"questions":[
+{"q":"What happened to the family?","options":["They missed their flight and could not all travel together","They lost their passports","Their taxi broke down","They cancelled the holiday"],"why":"Trễ chuyến, chuyến sau chỉ còn hai ghế."},
+{"q":"What caused them to be late?","options":["Leaving late and heavy traffic","A long queue at the hotel","Bad weather","A wrong ticket"],"why":"Hai nguyên nhân ở câu thứ hai."},
+{"q":"What can we guess about the father?","options":["He was not really happy to stay behind","He wanted to go home forever","He took the midnight plane","He was angry with the woman"],"why":"\"pretending not to mind\" nghĩa là giả vờ không sao."},
+{"q":"Your \"destination\" is","options":["the place you are going to","the place you come from","the bag you carry","the person who drives"],"why":"destination = điểm đến."}]},
+
+{"id":"travel-2","deckId":"7897fea4-2288-41a2-8b7d-50458ac18f6d","title":"An old town on foot",
+"text":"If you [travel|travel] to our [town|town], leave the [car|car] at the [hotel|hotel]. The best way to [explore|explore] the old quarter is to [walk|walk]. Start at the [temple|temple], which is quiet in the early morning. Follow the narrow [road|road] down to the stone [bridge|bridge], and turn [right|right] at the second [corner|corner]. There you will find a small [museum|museum] about the river [port|port] that once made the town rich. A [local|local] [guide|guide] can tell you stories you will not find on any [map|map]. Finish by the water at sunset, when the fishing boats come home.",
+"questions":[
+{"q":"What kind of text is this?","options":["Advice for visitors","A news report about an accident","A letter of complaint","A recipe"],"why":"Bài hướng dẫn khách đi thăm khu phố cổ."},
+{"q":"Where should visitors start?","options":["At the temple","At the museum","At the harbour","At the hotel car park"],"why":"\"Start at the temple\"."},
+{"q":"Why was the town rich in the past?","options":["It had a busy river port","It had many car factories","It had a famous school","It sold maps"],"why":"\"the river port that once made the town rich\"."},
+{"q":"A \"local\" guide is someone who","options":["comes from that area","comes from another country","works on a ship","sells train tickets"],"why":"local = thuộc địa phương."}]},
+
+{"id":"nature-1","deckId":"417cc94b-d126-429f-8b1d-d8a82ced54d9","title":"After the flood",
+"text":"Three days of heavy [rain|rain] made the [river|river] rise over its banks. The [flood|flood] covered every [field|field] around our village. We moved the [pig|pig] and the two [buffalo|buffalo] to higher ground on a [hill|hill]. Our [dog|dog] refused to leave the roof and barked at every passing boat. When the water finally went down, it left thick mud on the [soil|soil]. My grandfather was not as upset as I expected. He explained that the river takes something from us, but it also brings rich earth, and the next rice harvest is often very good.",
+"questions":[
+{"q":"What is the passage about?","options":["A village during and after a flood","A trip to the mountains","A dog that learns to swim","How to plant trees"],"why":"Lũ ngập làng và chuyện sau khi nước rút."},
+{"q":"Where were the animals taken?","options":["To a hill","To the roof","Into the river","To the market"],"why":"\"to higher ground on a hill\"."},
+{"q":"Why was the grandfather not very upset?","options":["Mud from the river can improve the next harvest","The village was not flooded","He had sold his fields","He likes rain"],"why":"Phù sa làm đất tốt."},
+{"q":"\"Soil\" is","options":["the earth that plants grow in","water from the sky","a farm animal","a wooden boat"],"why":"soil = đất trồng."}]},
+
+{"id":"nature-2","deckId":"417cc94b-d126-429f-8b1d-d8a82ced54d9","title":"Why bees matter",
+"text":"A [bee|bee] is a small [insect|insect], but [nature|nature] depends on it. As it moves from [flower|flower] to flower, it carries a fine powder that helps each plant produce [seed|seed] and fruit. Many foods we eat need this work. In some places, however, bees are disappearing. Chemicals sprayed on farms harm them, wild [meadow|meadow] land is being lost, and a warmer [climate|climate] changes the [season|season] when plants bloom. We can help by protecting the [environment|environment] near home: grow flowers, leave a little [grass|grass] uncut and avoid poisons in the garden.",
+"questions":[
+{"q":"What is the main idea?","options":["Bees are important and need our protection","Honey is better than sugar","Insects are dangerous to people","Farms should grow only grass"],"why":"Ong quan trọng, đang giảm, cần bảo vệ."},
+{"q":"Which is NOT given as a reason bees are disappearing?","options":["People catch them for zoos","Farm chemicals","Loss of wild meadows","A warmer climate"],"why":"Bài không nhắc đến vườn thú."},
+{"q":"What would probably happen with far fewer bees?","options":["Some fruits would become harder to grow","There would be more flowers","The climate would cool","Grass would stop growing"],"why":"Nhiều loại cây cần ong để kết quả."},
+{"q":"A \"meadow\" is","options":["land covered with grass and wild flowers","a tall building","a kind of chemical","a large ocean"],"why":"meadow = đồng cỏ."}]},
+
+{"id":"fun-1","deckId":"3f30539c-e8e0-4fb6-8c36-feabd5b40179","title":"The last match",
+"text":"Our school [team|team] had not managed to [win|win] a [match|match] all year. Before the last [game|game] of the season, the [coach|coach] did not talk about [victory|victory]. \"Just [enjoy|enjoy] it,\" he said. The [stadium|stadium] was small, but our classmates filled it. At half time we were two goals behind. Then something changed: we stopped being afraid to make mistakes. Nam scored with a long [kick|kick], and the [crowd|crowd] went wild. The match ended three to three. It was not a [prize|prize] or a [championship|championship], yet we went home to [celebrate|celebrate] as if it were.",
+"questions":[
+{"q":"What is the story mainly about?","options":["A weak team that plays much better in its last game","A coach who leaves the school","The building of a new stadium","A player who gets hurt"],"why":"Đội cả năm không thắng, trận cuối chơi hay hơn hẳn."},
+{"q":"What was the final result?","options":["A draw","A win by two goals","A loss by two goals","The match was cancelled"],"why":"\"ended three to three\"."},
+{"q":"Why did the players improve?","options":["They were no longer afraid of making mistakes","The other team went home","The coach shouted at them","They changed their uniforms"],"why":"\"we stopped being afraid to make mistakes\"."},
+{"q":"To \"celebrate\" is to","options":["do something special because you are happy","train very hard","complain to the referee","sleep early"],"why":"celebrate = ăn mừng."}]},
+
+{"id":"fun-2","deckId":"3f30539c-e8e0-4fb6-8c36-feabd5b40179","title":"Behind the stage",
+"text":"I thought a school [show|show] was easy until I joined one. Our [drama|drama] club had six weeks to prepare. I wanted to be an [actor|actor], but I was asked to look after each [costume|costume] behind the [stage|stage]. At first I was disappointed. Then I saw how much the [performance|performance] depended on people nobody watches. One [singer|singer] tore her dress two minutes before her [song|song], and I fixed it with pins. The [audience|audience] noticed nothing. When the [applause|applause] came, she pulled me out from the dark to share it.",
+"questions":[
+{"q":"What did the writer learn?","options":["People working out of sight are important to a show","Acting is the only job that matters","Singers should not wear dresses","Six weeks is too long"],"why":"Buổi diễn phụ thuộc vào cả người không ai thấy."},
+{"q":"What was the writer's job?","options":["Looking after the costumes","Singing the main song","Selling tickets","Writing the play"],"why":"\"look after each costume\"."},
+{"q":"Why did the singer bring the writer on stage?","options":["To thank the writer for helping her","To ask the writer to sing","Because the show had not started","To show the torn dress"],"why":"Người viết sửa váy giúp nên được chia tiếng vỗ tay."},
+{"q":"\"Applause\" is","options":["clapping to show you like something","the curtain on a stage","a short speech","a musical instrument"],"why":"applause = tràng vỗ tay."}]},
+
+{"id":"shop-1","deckId":"f9bcad91-39e1-4a77-bc39-b32365fbce3f","title":"A bargain?",
+"text":"Mai saw a [jacket|jacket] in a [store|store] window with a sign: \"Big [sale|sale], fifty percent [discount|discount].\" It was not exactly her [style|style], and the [sleeve|sleeve] was a little long, but the price was too good to ignore. She paid in [cash|cash] and felt clever. At home, she read the [label|label] and found that it had to be cleaned by a professional, which would [cost|cost] a lot each time. Three months later, the jacket was still hanging unused. Her mother smiled: \"Something is only cheap if you actually [wear|wear] it.\"",
+"questions":[
+{"q":"What lesson does the story teach?","options":["A low price does not make something a good buy","Sales are always dishonest","Jackets should be bought in summer","Paying in cash saves money"],"why":"Câu của mẹ: chỉ rẻ khi thật sự mặc."},
+{"q":"Why did Mai buy the jacket?","options":["The discount was very attractive","It fitted her perfectly","Her mother asked her to","She needed it for work that day"],"why":"\"the price was too good to ignore\"."},
+{"q":"Why did she probably not wear it?","options":["It did not suit her well and was costly to clean","Someone took it","It was too small","The store wanted it back"],"why":"Không đúng phong cách, tay dài, giặt tốn tiền."},
+{"q":"A \"discount\" is","options":["a reduction in price","an extra charge","a kind of fabric","a shopping bag"],"why":"discount = giảm giá."}]},
+
+{"id":"shop-2","deckId":"f9bcad91-39e1-4a77-bc39-b32365fbce3f","title":"The tailor on our street",
+"text":"Mr. Binh is a [tailor|tailor] who has worked in the same tiny [shop|shop] for thirty years. These days most people buy ready-made [clothes|clothes] at the [mall|mall], where they can [choose|choose] from hundreds of items. Still, customers come to him when nothing will [fit|fit]. He measures carefully, lets them touch each [fabric|fabric] and explains why [linen|linen] is cool while [wool|wool] is warm. A [suit|suit] from him takes two weeks. It is not the cheapest, but people say it stays [comfortable|comfortable] for years, and he will repair a loose [thread|thread] for nothing.",
+"questions":[
+{"q":"What is the passage mainly about?","options":["A tailor whose careful work still attracts customers","The opening of a new mall","How to wash woollen clothes","Why suits are no longer worn"],"why":"Bài tả ông thợ may và lý do khách vẫn tìm đến."},
+{"q":"How long does it take him to make a suit?","options":["Two weeks","One day","Three months","Thirty days"],"why":"\"takes two weeks\"."},
+{"q":"Why do some people choose him instead of the mall?","options":["Ready-made clothes do not fit them well","He is the cheapest","The mall is closed","He works faster than the shops"],"why":"\"when nothing will fit\"."},
+{"q":"If clothes \"fit\" you, they","options":["are the right size and shape","are very old","have bright colours","cost very little"],"why":"fit = vừa vặn."}]}
+]

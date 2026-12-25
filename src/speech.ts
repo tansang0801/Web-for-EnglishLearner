@@ -22,7 +22,7 @@ const START_MS = 4000 // quá chừng này mà chưa ra tiếng thì coi là h�
 let playing: HTMLAudioElement | undefined
 let turn = 0 // tăng mỗi lần dừng, để lần nghe cũ biết mình bị dừng chứ không phải hỏng
 
-function stopSpeaking(): void {
+export function stopSpeaking(): void {
   turn++
   playing?.pause()
   playing = undefined
@@ -36,18 +36,22 @@ function playFile(src: string): Promise<void> {
   })])
 }
 
-function readAloud(word: string): Promise<void> {
+function readAloud(text: string): Promise<void> {
   const lang = englishLang()
   if (!lang) return Promise.reject(new Error('Không có giọng tiếng Anh'))
+  // Đọc từng câu: một số giọng của Chrome tự tắt giữa chừng với đoạn dài.
+  const sentences = text.split(/(?<=[.!?]["”]?)\s+/)
   return new Promise((resolve, reject) => {
-    const speech = new SpeechSynthesisUtterance(word)
     // iPhone có thể bỏ qua lệnh đọc mà không báo sự kiện nào.
     const timer = setTimeout(() => reject(new Error('Giọng đọc không bắt đầu')), START_MS)
-    speech.lang = lang
-    speech.onstart = () => clearTimeout(timer)
-    speech.onend = () => resolve()
-    speech.onerror = ({ error }) => reject(new Error(error))
-    speechSynthesis.speak(speech)
+    sentences.forEach((sentence, i) => {
+      const speech = new SpeechSynthesisUtterance(sentence)
+      speech.lang = lang
+      speech.onstart = () => clearTimeout(timer)
+      if (i === sentences.length - 1) speech.onend = () => resolve()
+      speech.onerror = ({ error }) => reject(new Error(error))
+      speechSynthesis.speak(speech)
+    })
   })
 }
 

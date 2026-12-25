@@ -1,9 +1,10 @@
 import type { NewCard } from './importList.ts'
 import type { Progress } from './schedule.ts'
 
-export type SessionCard = NewCard & { id: string; isSample: boolean; progress: Progress | null }
+export type SessionCard = NewCard & { id: string; cloze_example: string; isSample: boolean; progress: Progress | null }
+export type Choice = { word: string; meaning: string }
 
-const REQUEUE_MS = 20 * 60_000
+export const REQUEUE_MS = 20 * 60_000
 
 export function advance(queue: SessionCard[], progress: Progress | null, now: Date): SessionCard[] {
   const [current, ...rest] = queue

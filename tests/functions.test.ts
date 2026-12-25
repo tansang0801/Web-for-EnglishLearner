@@ -88,10 +88,22 @@ test('buổi học: quá hạn lâu nhất trước, rồi thẻ mới lần lư
   const cards = await sessionCards()
   expect(cards.map((c: any) => c.word)).toEqual(['sau 1', 'trước 1', 'trước 4', 'sau 2', 'trước 3', 'sau 3'])
   expect(cards[0]).toEqual({
-    id: later.cards[0], word: 'sau 1', meaning: 'nghĩa', ipa: '', example: '', is_sample: false,
+    id: later.cards[0], word: 'sau 1', meaning: 'nghĩa', ipa: '', example: '', word_class: '', cloze_example: '', is_sample: false,
     progress: { reviews: 1, due_at: expect.any(String), strength_days: 1, fsrs: {} },
   })
   expect(cards[2]).toMatchObject({ is_sample: true, progress: null })
+})
+
+test('đáp án nhiễu: thẻ cùng bộ, cùng loại từ xếp trước, tối đa 8, không có bộ của người khác', async () => {
+  const mine = await addDeck(db, A, 'a', 12)
+  const theirs = await addDeck(db, B, 'b', 3)
+  await db.query(`update cards set word_class = 'danh từ' where word in ('a 1', 'a 2', 'a 3')`)
+  const result = await callAsA('choices($1)', [[mine.cards[0], theirs.cards[0]]])
+  expect(Object.keys(result)).toEqual([mine.cards[0]])
+  const others = result[mine.cards[0]!].map((o: any) => o.word)
+  expect(others).toHaveLength(8)
+  expect(others).not.toContain('a 1')
+  expect(others.slice(0, 2).sort()).toEqual(['a 2', 'a 3'])
 })
 
 const words = async () => (await sessionCards()).map((c: any) => c.word)

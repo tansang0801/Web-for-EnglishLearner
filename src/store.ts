@@ -1,7 +1,7 @@
 import { createClient, isAuthRetryableFetchError, type SupabaseClient } from '@supabase/supabase-js'
 import type { NewCard } from './importList.ts'
 import type { Progress } from './schedule.ts'
-import { masteryLevel, type SessionCard, weekOf } from './session.ts'
+import { type Choice, masteryLevel, type SessionCard, weekOf } from './session.ts'
 
 export type Learner = { id: string; email: string }
 export type Deck = { id: string; name: string; description: string; isSample: boolean; enrolled: boolean; cardCount: number }
@@ -94,8 +94,8 @@ async function mustChange(request: Parameters<typeof run<unknown[] | null>>[0], 
 }
 
 const trimDeck = (name: string, description: string) => ({ name: name.trim(), description: description.trim() })
-const trimCard = ({ word, meaning, ipa, example }: NewCard): NewCard =>
-  ({ word: word.trim(), meaning: meaning.trim(), ipa: ipa.trim(), example: example.trim() })
+const trimCard = ({ word, meaning, ipa, example, word_class }: NewCard): NewCard =>
+  ({ word: word.trim(), meaning: meaning.trim(), ipa: ipa.trim(), example: example.trim(), word_class: word_class.trim() })
 
 const toProgress = (row: any): Progress | null =>
   row && { reviews: row.reviews, dueAt: new Date(row.due_at), strengthDays: row.strength_days, fsrs: row.fsrs }
@@ -194,6 +194,11 @@ export async function sessionCards(day: string): Promise<SessionCard[]> {
   return rows.map(({ is_sample, progress, ...card }) => ({ ...card, isSample: is_sample, progress: toProgress(progress) }))
 }
 
+// Đáp án nhiễu cho bài chọn: mỗi thẻ vài thẻ khác cùng bộ.
+export async function choices(cardIds: string[]): Promise<Record<string, Choice[]>> {
+  return await orTimeout(signal => run(connect().rpc('choices', { p_ids: cardIds }).abortSignal(signal))) as Record<string, Choice[]>
+}
+
 export async function saveReview(
   cardId: string, before: Progress | null, after: Progress, forgot: boolean, day: string,
 ): Promise<'saved' | 'stale'> {
@@ -235,7 +240,7 @@ export async function getDeck(id: string): Promise<{ deck: Deck; cards: Card[] }
   const cards: Card[] = []
   for (;;) {
     // Giới hạn thời gian tính cho từng trang, để mạng chậm vẫn tải hết được bộ lớn.
-    const page = (await orTimeout(signal => run(db.from('cards').select('id, word, meaning, ipa, example, position, card_progress(strength_days)').eq('deck_id', id)
+    const page = (await orTimeout(signal => run(db.from('cards').select('id, word, meaning, ipa, example, word_class, position, card_progress(strength_days)').eq('deck_id', id)
       .order('position').order('id').range(cards.length, cards.length + PAGE - 1).abortSignal(signal))))!
     cards.push(...page.map(({ card_progress: [progress], ...card }) => ({ ...card, level: progress ? masteryLevel(progress.strength_days) : 0 })))
     if (page.length < PAGE) return { deck: toDeck(row), cards }

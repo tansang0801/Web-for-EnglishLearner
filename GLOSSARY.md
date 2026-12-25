@@ -20,6 +20,18 @@ _Tránh_: bộ cá nhân, bộ của tôi
 Một từ hoặc cụm từ tiếng Anh cùng nghĩa, phiên âm và câu ví dụ, thuộc đúng một **bộ từ**.
 _Tránh_: từ, mục, flashcard
 
+**Loại từ** (`word class`):
+Danh từ, động từ, tính từ... của một **thẻ**. Được để trống ở **bộ riêng**.
+_Tránh_: từ loại, part of speech
+
+**Câu luyện** (`cloze example`):
+Câu thứ hai của một **thẻ** trong **bộ mẫu**, dùng cho bài điền từ, khác câu ví dụ để người học không thuộc lòng câu.
+_Tránh_: ví dụ 2
+
+**Bài đọc** (`passage`):
+Đoạn tiếng Anh ngắn dùng từ của một **bộ mẫu**, kèm 4 câu hỏi.
+_Tránh_: bài khóa, truyện
+
 **Phát âm mẫu** (`sample audio`):
 Bản ghi giọng người thật đọc từ của một **thẻ** trong **bộ mẫu**.
 _Tránh_: audio, giọng đọc máy
@@ -65,6 +77,14 @@ _Tránh_: flashcard mode
 **Gõ từ** (`typing mode`):
 Cách học xem nghĩa rồi gõ từ tiếng Anh, web tự suy ra **mức nhớ**.
 _Tránh_: chính tả, kiểm tra
+
+**Học theo bậc** (`ladder mode`):
+Cách học trong **buổi học** mà dạng bài đổi theo **độ thuộc**: **lật thẻ**, nghe rồi chọn, điền từ vào câu, nghe câu rồi gõ.
+_Tránh_: chế độ nâng cao
+
+**Đọc hiểu** (`reading`):
+Đọc hoặc nghe một **bài đọc** rồi trả lời câu hỏi. Giống **luyện thêm**, không đổi **tiến độ**.
+_Tránh_: bài thi đọc
 
 **Buổi học** (`session`):
 Chuỗi **lượt ôn** liên tiếp, gồm **thẻ** đến hạn và **thẻ mới** trong hạn mức ngày.

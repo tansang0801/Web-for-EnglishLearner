@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises'
 export const A = 'aaaaaaaa-0000-4000-8000-000000000000'
 export const B = 'bbbbbbbb-0000-4000-8000-000000000000'
 
-const MIGRATION = new URL('../supabase/migrations/20261223000000_init.sql', import.meta.url)
+const MIGRATIONS = ['20261223000000_init', '20261225000000_word_class']
+  .map(name => new URL(`../supabase/migrations/${name}.sql`, import.meta.url))
 
 // Phần Supabase có sẵn, không nằm trong migration.
 const SUPABASE = `
@@ -26,7 +27,7 @@ export async function createDb(broadDefaults = true): Promise<PGlite> {
   const db = await PGlite.create()
   await db.exec(SUPABASE)
   if (broadDefaults) await db.exec(BROAD_DEFAULTS)
-  await db.exec(await readFile(MIGRATION, 'utf8'))
+  for (const file of MIGRATIONS) await db.exec(await readFile(file, 'utf8'))
   return db
 }
 

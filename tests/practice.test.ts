@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { makeQuiz, pickCards } from '../src/practice.ts'
 import type { Card } from '../src/store.ts'
 
-const card = (word: string, meaning: string, level = 0): Card => ({ id: `${word}-${meaning}`, word, meaning, level, ipa: '', example: '', position: 0 })
+const card = (word: string, meaning: string, level = 0): Card => ({ id: `${word}-${meaning}`, word, meaning, level, ipa: '', example: '', word_class: '', position: 0 })
 const many = Array.from({ length: 30 }, (_, i) => card(`w${i}`, `nghĩa ${i}`, i < 5 ? 2 : 0))
 
 test('pickCards: thẻ đã học trước, thiếu mới lấy thẻ chưa học', () => {

@@ -12,7 +12,7 @@ vi.mock('../src/store.ts', { spy: true })
 const DAY = 86_400_000
 const MEANINGS: Record<string, string> = { achieve: 'đạt được', tree: 'cái cây', dog: 'con chó' }
 const fresh = (word: string, over: Partial<SessionCard> = {}): SessionCard =>
-  ({ id: `id-${word}`, word, meaning: MEANINGS[word], ipa: '/ipa/', example: `Example with ${word}.`, isSample: true, progress: null, ...over })
+  ({ id: `id-${word}`, word, meaning: MEANINGS[word], ipa: '/ipa/', example: `Example with ${word}.`, word_class: '', cloze_example: '', isSample: true, progress: null, ...over })
 // Đã ôn 10 ngày trước, đến hạn khoảng 2 ngày trước. Trả lời đúng thì hẹn nhiều ngày sau, Quên thì quay lại trong buổi.
 const learned = (word: string, over: Partial<SessionCard> = {}) =>
   fresh(word, { progress: review(null, 'easy', new Date(Date.now() - 10 * DAY)), ...over })
