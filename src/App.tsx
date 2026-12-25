@@ -73,7 +73,7 @@ function Shell() {
               <Route path="/decks/:id/quiz" element={narrow('Trắc nghiệm', <Quiz />)} />
               <Route path="/reading" element={later('Đọc hiểu', <ReadingList />)} />
               <Route path="/reading/:id" element={later('Đọc hiểu', <ReadingPage />)} />
-              <Route path="/lookup" element={later('Tra từ', <Lookup />)} />
+              <Route path="/lookup" element={titled('Tra từ', <div className="lookup"><Suspense fallback={<Loading />}><Lookup /></Suspense></div>)} />
               <Route path="/study/ladder" element={study('Học theo bậc', 'ladder')} />
               <Route path="/study/flip" element={study('Lật thẻ', 'flip')} />
               <Route path="/study/type" element={study('Gõ từ', 'type')} />

@@ -1,4 +1,4 @@
-import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { type Entry, type Group, type Hint, type Lang, type Recording, recordings, search, type Sense, suggest } from '../dict.ts'
 import { Icon } from '../Icon.tsx'
@@ -177,15 +177,34 @@ function EntryView({ entry: { w, i, r, g, s, h, p, o }, lang }: { entry: Entry; 
   )
 }
 
-const Groups = ({ groups, lang }: { groups: Group[]; lang: Lang }) => groups.map(([name, senses], i) => (
-  <section key={i}>
-    {name && <h3>{name}</h3>}
-    <Senses senses={senses} lang={lang} />
-  </section>
-))
+// Mỗi lần một loại từ, để mục dài như "go" không thành một cột dài hàng chục màn hình.
+function Groups({ groups, lang }: { groups: Group[]; lang: Lang }) {
+  const [at, setAt] = useState(0)
+  const id = useId()
+  const [name, senses] = groups[at]!
+  return (
+    <>
+      {groups.length > 1 && (
+        <fieldset className="chips">
+          <legend className="hidden">Loại từ</legend>
+          {groups.map(([name], i) => (
+            <label key={i}>
+              <input type="radio" name={id} checked={i === at} onChange={() => setAt(i)} />
+              {name.split(/[,(]/)[0]!.trim() || 'Nghĩa khác'}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <section key={at}>
+        {name && <h3>{name}</h3>}
+        <Senses senses={senses} lang={lang} />
+      </section>
+    </>
+  )
+}
 
 const SENSES = 5
-const EXAMPLES = 2
+const EXAMPLES = 1
 
 function Senses({ senses, lang }: { senses: Sense[]; lang: Lang }) {
   const items = (list: Sense[]) => list.map(([meaning, examples], i) => (

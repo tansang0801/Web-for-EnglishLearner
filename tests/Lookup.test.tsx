@@ -118,3 +118,11 @@ test('mất mạng: báo lỗi, bấm Thử lại thì được', async () => {
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Thử lại' })) })
   await screen.findByRole('heading', { name: 'quixotic' })
 })
+
+test('nhiều loại từ: mỗi lần chỉ hiện một loại, bấm nút để đổi', async () => {
+  await open('/lookup?from=en&q=go')
+  const names = () => screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent)
+  expect(names()).toEqual([expect.stringMatching(/^danh từ/)])
+  fireEvent.click(screen.getByRole('radio', { name: 'nội động từ' }))
+  expect(names()).toEqual([expect.stringMatching(/^nội động từ/)])
+})
